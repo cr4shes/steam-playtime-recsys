@@ -1,0 +1,14 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10, 20], "batch_size": 256},
+  "runs": [
+    {"id": "mostpopular_W0", "model": "mostpopular", "weight": "W0"},
+    {"id": "itemknn30_W0", "model": "itemknn", "weight": "W0", "n_neighbors": 30},
+    {"id": "itemknn30_W1", "model": "itemknn", "weight": "W1", "n_neighbors": 30},
+    {"id": "itemknn30_W1_CAL", "model": "itemknn", "weight": "W1_CAL", "n_neighbors": 30},
+    {"id": "itemknn30_W2", "model": "itemknn", "weight": "W2", "n_neighbors": 30},
+    {"id": "itemknn30_W3", "model": "itemknn", "weight": "W3", "n_neighbors": 30},
+    {"id": "itemknn100_W0", "model": "itemknn", "weight": "W0", "n_neighbors": 100},
+    {"id": "itemknn100_W3", "model": "itemknn", "weight": "W3", "n_neighbors": 100}
+  ]
+}

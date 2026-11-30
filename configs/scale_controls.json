@@ -1,0 +1,14 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10, 20], "batch_size": 256},
+  "runs": [
+    {"id": "W0_scaled_fixed_shrink", "weight": "W0", "weight_scale": 0.525},
+    {"id": "W0_scaled_adjusted_shrink", "weight": "W0", "weight_scale": 0.525, "adjust_shrink_for_scale": true},
+    {"id": "W1_CAL_adjusted_shrink", "weight": "W1_CAL", "adjust_shrink_for_scale": true},
+    {"id": "cosine_W0", "weight": "W0", "shrink": 0},
+    {"id": "cosine_W1", "weight": "W1", "shrink": 0},
+    {"id": "cosine_W1_CAL", "weight": "W1_CAL", "shrink": 0},
+    {"id": "cosine_W2", "weight": "W2", "shrink": 0},
+    {"id": "cosine_W3", "weight": "W3", "shrink": 0}
+  ]
+}

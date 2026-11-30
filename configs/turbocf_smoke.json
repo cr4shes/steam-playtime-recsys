@@ -1,0 +1,8 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10, 20], "batch_size": 256},
+  "runs": [
+    {"id": "turbocf_linear_W0", "model": "turbocf", "weight": "W0", "alpha": 0.5, "power": 1, "filter_order": 1},
+    {"id": "turbocf_linear_W3", "model": "turbocf", "weight": "W3", "alpha": 0.5, "power": 1, "filter_order": 1}
+  ]
+}

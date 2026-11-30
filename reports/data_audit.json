@@ -1,0 +1,213 @@
+{
+  "provenance": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    },
+    {
+      "file": "test_data/test_game.txt",
+      "bytes": 1524869,
+      "sha256": "67af6d500bc1bba7791dc1a213dcfcef1530534c111c04d8d14111baff3dce37"
+    },
+    {
+      "file": "test_data/test_time.txt",
+      "bytes": 1304793,
+      "sha256": "d717356a2bc939bf14cb91ad6212936d99dc612123106e30cd85e1577e5a9f04"
+    }
+  ],
+  "parse": {
+    "train": {
+      "split": "train",
+      "game_lines": 149377,
+      "time_lines": 217872,
+      "game_file_truncated": true,
+      "time_file_truncated": true,
+      "kept_users": 149377,
+      "mismatched_lines": 0,
+      "unpaired_lines": 68495,
+      "bad_duration_tokens": 0,
+      "notes": [
+        "file ends without a newline: last line dropped as cut off",
+        "68495 complete lines in the longer file have no partner and are dropped"
+      ]
+    },
+    "valid": {
+      "split": "valid",
+      "game_lines": 50000,
+      "time_lines": 50000,
+      "game_file_truncated": false,
+      "time_file_truncated": false,
+      "kept_users": 50000,
+      "mismatched_lines": 0,
+      "unpaired_lines": 0,
+      "bad_duration_tokens": 0,
+      "notes": []
+    },
+    "test": {
+      "split": "test",
+      "game_lines": 50000,
+      "time_lines": 50000,
+      "game_file_truncated": false,
+      "time_file_truncated": false,
+      "kept_users": 50000,
+      "mismatched_lines": 0,
+      "unpaired_lines": 0,
+      "bad_duration_tokens": 0,
+      "notes": []
+    }
+  },
+  "splits": {
+    "train": {
+      "interactions": 3608947,
+      "missing_share": 0.3642375462981307,
+      "zero_share": 0.01648209297615066,
+      "positive_share": 0.6192803607257186,
+      "users": 149377,
+      "items": 2473,
+      "duplicate_user_item_pairs": 0
+    },
+    "valid": {
+      "interactions": 116314,
+      "missing_share": 0.36220059494127965,
+      "zero_share": 0.042110150110906686,
+      "positive_share": 0.5956892549478137,
+      "users": 50000,
+      "items": 2110,
+      "duplicate_user_item_pairs": 0
+    },
+    "test": {
+      "interactions": 116314,
+      "missing_share": 0.362028646594563,
+      "zero_share": 0.042419657134996645,
+      "positive_share": 0.5955516962704404,
+      "users": 50000,
+      "items": 2115,
+      "duplicate_user_item_pairs": 0
+    }
+  },
+  "integrity": {
+    "duplicates": {
+      "train": 0,
+      "valid": 0,
+      "test": 0
+    },
+    "negative_durations": {
+      "train": 0,
+      "valid": 0,
+      "test": 0
+    },
+    "pair_overlap": {
+      "train&valid": 0,
+      "train&test": 0,
+      "valid&test": 0
+    },
+    "cold_item_interactions": {
+      "valid": 10,
+      "test": 6
+    },
+    "ok": true,
+    "cold_user_counts": {
+      "valid": 0,
+      "test": 1
+    }
+  },
+  "joins": {
+    "valid_users_in_train": 50000,
+    "test_users_in_train": 49999,
+    "valid_interactions_unseen_item": 10,
+    "test_interactions_unseen_item": 6,
+    "evaluated_users_split_shares": {
+      "train": 0.8091847691011683,
+      "valid": 0.09540761544941585,
+      "test": 0.09540761544941585
+    },
+    "valid_cold_user_count": 0,
+    "test_cold_user_count": 1
+  },
+  "train_activity": {
+    "density": 0.009769507142457837,
+    "interactions_per_user": {
+      "min": 4,
+      "median": 10.0,
+      "mean": 24.159991163298233,
+      "max": 1295
+    },
+    "interactions_per_item": {
+      "min": 1,
+      "median": 262.0,
+      "mean": 1459.3396684189245,
+      "max": 65244
+    },
+    "top10pct_items_share": 0.6938719244145176,
+    "item_gini": 0.8055211249461293,
+    "top5_items": [
+      {
+        "item": "340",
+        "name": "Half-Life 2: Lost Coast",
+        "interactions": 65244
+      },
+      {
+        "item": "10",
+        "name": "Counter-Strike",
+        "interactions": 54055
+      },
+      {
+        "item": "400",
+        "name": "Portal",
+        "interactions": 51954
+      },
+      {
+        "item": "240",
+        "name": "Counter-Strike: Source",
+        "interactions": 50216
+      },
+      {
+        "item": "320",
+        "name": "Half-Life 2: Deathmatch",
+        "interactions": 47199
+      }
+    ]
+  },
+  "durations": {
+    "games_with_no_observed_duration": 23,
+    "games_with_fewer_than_30_observed": 599,
+    "positive_hours_quantiles": {
+      "0.5": 4.766666666666667,
+      "0.9": 67.93333333333334,
+      "0.99": 642.2003333333258,
+      "0.999": 2193.887066666844
+    },
+    "max_hours": 14603.166666666666,
+    "users_with_all_durations_missing": 1225
+  },
+  "game_relative_examples": {
+    "400": {
+      "name": "Portal",
+      "observed_durations": 38453,
+      "median_hours": 3.066666666666667,
+      "percentile_of_10_hours": 0.874080045770161
+    },
+    "72850": {
+      "name": "The Elder Scrolls V: Skyrim",
+      "observed_durations": 23875,
+      "median_hours": 75.41666666666667,
+      "percentile_of_10_hours": 0.1359371727748691
+    }
+  }
+}

@@ -1,0 +1,116 @@
+# Game-Relative Playtime Weighting for Steam Game Recommendation
+
+M.Sc. term project, Recommendation Systems (Asst. Prof. Resul Tugay), Atatürk University.
+Author: Dinç Çelik.
+
+Development of the scaffold, code and documentation used AI assistance. Automated
+tests and saved validation records document the verified behavior.
+
+Total Steam playtime is an implicit-feedback signal, but the same number of hours means different
+things in different games: in the released data, ten hours sits at about the **87th percentile for
+Portal** but the **14th for Skyrim**. This project tests whether turning playtime into a
+**within-game percentile** (and a shrinkage-stabilized version of it) is a better input weight for
+the training-free graph-filtering recommender **Turbo-CF** (SIGIR 2024) than binary or globally
+log-scaled weights.
+
+- **RQ1.** Do game-relative percentile weights improve top-K held-out game recommendation over
+  binary and globally log-scaled weights?
+- **RQ2.** Does shrinkage help games with few observed durations, and how do effects vary with
+  popularity and median playtime?
+
+| scheme | input weight |
+|---|---|
+| W0 | binary interaction (1) |
+| W1 | globally log-scaled playtime |
+| W2 | game-relative mid-rank percentile (as in SCGRec, WWW 2022) |
+| W3 | shrinkage-stabilized game-relative percentile (proposed) |
+
+Baselines: MostPop, binary Turbo-CF, implicit ALS. Metrics: Recall@10/20 and NDCG@10/20 over the
+full catalog with a binary seen-item mask, plus coverage, tail share and paired significance tests.
+
+## Status
+
+Experimental methods are specified in [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md).
+Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md).
+
+| component | status |
+|---|---|
+| Data download and parser (cut-off training files, `\N` durations) | implemented |
+| Data contract checks: duplicates, leakage, negative durations ([`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md)) | implemented and tested |
+| Data audit reproducing key dataset statistics in the proposal ([`reports/data_audit.md`](reports/data_audit.md)) | recorded |
+| Full-catalog evaluator, MostPopular and ItemKNN | implemented; train/validation-only runner |
+| W0–W3 and separate W1_CAL scale control | implemented and tested |
+| Turbo-CF | CPU equations and three filters independently checked; validation smoke configuration available |
+| iALS baseline and second-backbone check | planned |
+| Sensitivity analyses, significance tests, demo | planned |
+
+## Data
+
+Public Steam files released with CPGRec (WWW 2024), derived from the 2013–2014 crawl of
+O'Neill et al. (IMC 2016). The data is not stored in this repository.
+
+| split | users | games | interactions | > 0 min | 0 min | missing |
+|---|---:|---:|---:|---:|---:|---:|
+| train | 149,377 | 2,473 | 3,608,947 | 61.9% | 1.6% | 36.4% |
+| valid | 50,000 | 2,110 | 116,314 | 59.6% | 4.2% | 36.2% |
+| test | 50,000 | 2,115 | 116,314 | 59.6% | 4.2% | 36.2% |
+
+The released training files are cut off at a fixed size; only users whose game and time lines are
+both complete are used. See the audit for joins, sparsity, popularity and duration details.
+
+![Ten hours: high for Portal, low for Skyrim](reports/figures/game_relative_playtime_example.png)
+
+## Quick start (Windows PowerShell, CPython 3.13)
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
+.\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -m gamerel.privacy
+.\.venv\Scripts\python.exe -B -m gamerel.validation --config configs/day1_validation.json --output results/day1_validation.json
+```
+
+Use the environment executable directly; activation and execution-policy changes
+are unnecessary. No system-wide packages are required. The lock records the validated Windows
+CPython 3.13 environment; other platforms/Python versions are not yet verified.
+
+The validation runner requires the four existing train/validation files under
+`data/raw/cpgrec_steam`. It does not open or require test files. Dataset download
+is a separate, explicit setup step (`scripts/download_data.py`), not part of
+reproduction. `scripts/run_audit.py` is an **all-split integrity audit**, separate
+from the train/validation development runner.
+
+Every result records effective parameters, source/input/mapping hashes, environment
+versions, weight distributions and execution times. Config data paths are relative
+to the config file. Models are deterministic; ties follow training catalog order.
+See [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md),
+[`reports/validation_reconciliation.md`](reports/validation_reconciliation.md) and
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
+MostPopular is binary interaction count. ItemKNN is an additional diagnostic
+baseline, not Turbo-CF. W1 is the proposal's original `log(1 + minutes/c)`;
+`W1_CAL` is a separately named training-mean calibration. Neither adds epsilon to W1.
+
+## Repository layout
+
+```
+src/gamerel/      parsing, integrity, weights, models, evaluation, Turbo-CF, validation runner, privacy
+scripts/          optional download and all-split audit entry points
+configs/          declared baseline, scale-control and Turbo-CF smoke experiments
+tests/            unit/integration/reference tests with synthetic fixture files
+results/          aggregate validation JSON; raw/private outputs excluded
+reports/          historical data audit, figures and validation reconciliation
+docs/             approved proposal, data contract, protocol, reproduction guide, research plan and reference provenance
+```
+
+## Course timeline
+
+Proposal Nov 4 · Intermediate report (postponed, new date to be announced) · Demo, presentation
+and all code Dec 23 · Presentations Dec 23–30 · Final report Jan 2.
+
+## References
+
+Hu, Koren, Volinsky, ICDM 2008 (implicit ALS) · Yang et al., WWW 2022 (SCGRec) ·
+Li et al., WWW 2024 (CPGRec) and TOIS 2026 (CPGRec+) · Park, Shin, Shin, SIGIR 2024 (Turbo-CF) ·
+Krichene and Rendle, KDD 2020 (sampled metrics) · O'Neill et al., IMC 2016 (Condensing Steam).

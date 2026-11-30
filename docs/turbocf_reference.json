@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/jindeok/Turbo-CF",
+  "commit": "233f7f4d62c31f16879d5ef74e41edbc2f736503",
+  "files": {
+    "main.py": {
+      "url": "https://raw.githubusercontent.com/jindeok/Turbo-CF/233f7f4d62c31f16879d5ef74e41edbc2f736503/main.py",
+      "sha256": "7de37256098db983d783f85060eefd3dac6fb2f678b5b6baafa572ea62f5283f"
+    },
+    "utils.py": {
+      "url": "https://raw.githubusercontent.com/jindeok/Turbo-CF/233f7f4d62c31f16879d5ef74e41edbc2f736503/utils.py",
+      "sha256": "57018d0caf7266b3e269c336530f415ea486fe14513aeeb4e544012f238eb374"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/jindeok/Turbo-CF/233f7f4d62c31f16879d5ef74e41edbc2f736503/LICENSE",
+      "sha256": "16e2e7e7876e081c81ad5f671c4b4a853154df9a1dde763f43de3f0328897bfd"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+# data is downloaded by scripts/download_data.py and never committed
+data/
+*.zip
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv*/
+venv/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.env
+.env.*
+
+# large or regenerable outputs (small result tables in results/ ARE committed)
+results/raw/
+outputs/
+*.npz
+*.npy
+*.parquet
+*.pkl
+*.csv
+*.tsv
+!tests/fixtures/**/*.csv
+!tests/fixtures/**/*.tsv
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Internal working records live outside this repository; also ignore accidental copies.
+_internal_project_records/
+.agents/
+.codex/
+.claude/
+skill-observations/
+/AGENTS.md
+/CLAUDE.md
+/PLAN.md
+/docs/CHANGES.md
+/docs/VERIFICATION.md
+/docs/DAY2_PLAN.md
+/docs/daily_log.md
+/docs/IMPLEMENTATION_PLAN.md
+/docs/reconciliation_evidence.json
+
+# Scratch output and temporary logs
+/scratch/
+/tmp/
+/temp/
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+
+# Credentials and additional dataset/archive locations
+.aws/
+.ssh/
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+secrets.*
+/datasets/
+/downloads/
+/train_game.txt
+/train_time.txt
+/valid_data/
+/test_data/
+*.tar
+*.gz
+*.7z
+*.rar
