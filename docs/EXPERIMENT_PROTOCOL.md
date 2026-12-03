@@ -82,6 +82,11 @@ cohort digest and input/mapping hashes establish alignment; reject comparisons
 with mismatched provenance. Raw Steam IDs, raw-ID lookup tables and individual
 user-ID hashes are not exported. These arrays are pseudonymous numerical artifacts,
 not a claim of irreversible anonymization; original mapping files remain private.
+New metric sidecars are stored outside every Git repository. Public registries
+record relative references, SHA-256 hashes and cohort metadata; resolving a private
+reference requires the locally retained artifact. Historical Day 2 sidecars remain
+unchanged. `.gitignore` and the privacy check reject newly introduced `_users/`
+folders; previously committed paths remain subject to identifier scanning.
 
 Observed-duration counts include observed zero-minute playtimes and exclude missing
 durations. Groups n<30, 30<=n<100 and n>=100 are fitted from training alone and
@@ -97,6 +102,32 @@ The runner loads train/validation once. It retains one active weighted matrix,
 one graph and reusable polynomial powers, evicting them whenever data/weight,
 normalization or graph-power keys change. The graph is immutable. Cache reuse and
 phase timings are explicit. Existing outputs are not overwritten.
+This cache policy applies within one validation invocation. The bounded comparison
+deliberately isolates configurations in fresh processes instead of sharing memory
+across them, making time/memory limits attributable to individual runs. Its public
+master registry checks identical input/mapping/source/evaluation/environment/data
+metadata and user cohorts, and checkpoints completed runs before proceeding.
+
+The Day 3 comparison fixes alpha=0.5, power=1, c=60 minutes, lambda=15,
+epsilon=0.05, batch=256 and K={10,20}. W0/W1/W2/W3 each receive the same three
+filter choices. W1_EPS is a separate sensitivity variant and is absent from these
+12 primary runs. Coverage@20 is distinct recommended training-catalog items divided
+by the full training-catalog size. Select preliminary best filters by validation
+NDCG@20, breaking an exact tie by the lower filter order; this is not significance
+testing or broad hyperparameter optimization.
+
+Each process is monitored every 50 ms using the actual Python worker PID, with a
+120-second parent wall-time budget including loading/output and the same 1792 MiB
+ceiling for OS peak working set and private committed memory (current samples and
+Windows peak pagefile usage). A run is refused if that budget exceeds half the
+currently available RAM. Limits are polling safeguards, not OS allocation quotas;
+brief overshoot before termination is possible. Exceeding a limit or failing
+provenance/artifact checks stops the batch.
+The initial 4096 MiB preflight was refused before any worker launched because it
+exceeded half the available RAM. Its failed registry is preserved; the revised
+2048 MiB attempt stopped at the third preflight after two completed runs. Both
+diagnostic attempts are preserved. The full primary batch is restarted at the
+uniform 1792 MiB ceiling; model/weight/evaluation settings stay fixed.
 
 ## Turbo-CF verification and scope
 

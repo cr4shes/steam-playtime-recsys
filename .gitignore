@@ -61,6 +61,7 @@ skill-observations/
 *.rej
 *.swp
 *.partial
+*_users/
 
 # Credentials and additional dataset/archive locations
 .aws/

@@ -235,20 +235,47 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
 
 
 def code_revision(base_dir):
+    # Sweep inputs live in temporary directories. Prefer the source checkout,
+    # then configuration/calling directory for a separately installed package.
+    for directory in (Path(__file__).parent, Path(base_dir), Path.cwd()):
+        try:
+            command = ['git', '--no-optional-locks', '-C', str(directory.resolve())]
+            head = subprocess.check_output([*command, 'rev-parse', 'HEAD'], stderr=subprocess.DEVNULL, text=True).strip()
+            status = subprocess.check_output([*command, 'status', '--porcelain=v1'], stderr=subprocess.DEVNULL, text=True)
+            return {'head': head, 'dirty': bool(status), 'source_hashes_are_authoritative': True}
+        except (OSError, subprocess.CalledProcessError):
+            continue
+    return {'head': None, 'dirty': None, 'source_hashes_are_authoritative': True}
+
+
+def repository_root(path):
+    """Discover Git membership even when the requested destination is not created."""
+    path = Path(path).resolve()
+    while not path.exists():
+        path = path.parent
+    if path.is_file():
+        path = path.parent
     try:
-        command = ['git', '--no-optional-locks', '-C', str(Path(base_dir).resolve())]
-        head = subprocess.check_output([*command, 'rev-parse', 'HEAD'], stderr=subprocess.DEVNULL, text=True).strip()
-        status = subprocess.check_output([*command, 'status', '--porcelain=v1'], stderr=subprocess.DEVNULL, text=True)
-        return {'head': head, 'dirty': bool(status), 'source_hashes_are_authoritative': True}
+        value = subprocess.check_output(['git', '--no-optional-locks', '-C', str(path),
+                                         'rev-parse', '--show-toplevel'], stderr=subprocess.DEVNULL, text=True)
+        return Path(value.strip()).resolve()
     except (OSError, subprocess.CalledProcessError):
-        return {'head': None, 'dirty': None, 'source_hashes_are_authoritative': True}
+        return None
 
 
-def save_validation_result(result, output: Path):
+def save_validation_result(result, output: Path, *, private_dir: Path | None = None):
     """Save aligned anonymous arrays separately; never overwrite existing artifacts."""
     result = copy.deepcopy(result)
     output = Path(output)
-    sidecar_dir = output.parent / (output.stem + '_users')
+    has_users = any('user_metrics' in row for row in result['runs'])
+    if private_dir is not None:
+        sidecar_dir = Path(private_dir).resolve()
+        if repository_root(sidecar_dir) is not None:
+            raise ValueError('Private sidecar destination must remain outside every Git repository')
+    else:
+        if has_users and repository_root(output.parent) is not None:
+            raise ValueError('Results inside Git require an external private sidecar directory')
+        sidecar_dir = output.parent / (output.stem + '_users')
     targets = [sidecar_dir / (row['id'] + '.json') for row in result['runs'] if 'user_metrics' in row]
     if output.exists() or any(target.exists() for target in targets):
         raise FileExistsError('Result or user-metric artifact already exists')
@@ -269,7 +296,8 @@ def save_validation_result(result, output: Path):
         with target.open('x', encoding='utf-8') as stream:
             json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
             stream.write('\n')
-        row['per_user_artifact'] = {'file': target.relative_to(output.parent).as_posix(),
+        row['per_user_artifact'] = {'file': Path(os.path.relpath(target, output.parent.resolve())).as_posix(),
+                                    'storage': 'external_private' if private_dir is not None else 'adjacent_non_git',
                                     'sha256': sha256(target), 'cohort': anonymous['cohort']}
     with output.open('x', encoding='utf-8') as stream:
         json.dump(result, stream, indent=2, allow_nan=False); stream.write('\n')
@@ -279,12 +307,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--private-dir', type=Path, help='Per-user sidecars must be outside Git')
     args = parser.parse_args(argv)
     if args.output.exists():
         raise FileExistsError('Output already exists; choose a new path to preserve prior results')
     config = json.loads(args.config.read_text(encoding='utf-8'))
     result = run_validation(config, base_dir=args.config.resolve().parent, progress=True)
-    save_validation_result(result, args.output)
+    save_validation_result(result, args.output, private_dir=args.private_dir)
     print(f'Saved {len(result["runs"])} validation runs to {args.output}')
 
 

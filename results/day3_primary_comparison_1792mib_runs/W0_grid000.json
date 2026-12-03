@@ -1,0 +1,341 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-12-03T15:20:29.903898+00:00",
+  "purpose": "Fixed declared validation experiments; no test evaluation or automatic selection",
+  "requested_configuration": {
+    "data_dir": "C:\\Users\\Serge\\Desktop\\RecSys\\steam-playtime-recsys\\data\\raw\\cpgrec_steam",
+    "evaluation": {
+      "k_values": [
+        10,
+        20
+      ],
+      "batch_size": 256,
+      "save_per_user": true,
+      "item_groups": false
+    },
+    "runs": [
+      {
+        "id": "W0_grid000",
+        "model": "turbocf",
+        "weight": "W0",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      }
+    ]
+  },
+  "configuration_sha256": "db2398a6d3bd1c8956f02c9d774c7bf0842639b7dd6a562bfba406f4bf3ec9ed",
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "b989a29bfb40374ab584062755fb273c7616747363c0dcf9573d9f0e6346ddb0",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "2a107f6b729643bd13864fcedcd4a32682d709a7a8715055948b82a32d1a1bde",
+    "grouping.py": "1ce750e9649472bf68209ae444b89974acd8338512684eed99cf8081910d1eda",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "privacy.py": "06a44c5a72f939d517b86cf455a6ea64a26b79986173ad8cc907e30f99a96903",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "62e777336fb08b7e84f9209d59569e89722687c30c743be7a0a2b23de7a49210",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "2021c188f94fd5c7a754b2bbe6c7796d185d08644e42e04a4d0cca0eb212b017",
+    "weighting.py": "49b08105293dd0e88bf87b73faeea2a41141e32ca198010f0c01303d9825162a"
+  },
+  "code_revision": {
+    "head": "937a59f0350e0a1f8921857e16ad33a998f7836b",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "packages": {
+      "steam-playtime-recsys": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2"
+    }
+  },
+  "data": {
+    "train_users": 149377,
+    "train_items": 2473,
+    "train_interactions": 3608947,
+    "valid_users": 50000,
+    "valid_interactions": 116314,
+    "train_missing_durations": 1314514,
+    "integrity": {
+      "duplicates": {
+        "train": 0,
+        "valid": 0
+      },
+      "negative_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "nonfinite_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "blank_identifiers": {
+        "train": 0,
+        "valid": 0
+      },
+      "pair_overlap": {
+        "train&valid": 0
+      },
+      "cold_user_counts": {
+        "valid": 0
+      },
+      "cold_item_interactions": {
+        "valid": 10
+      },
+      "cold_user_interactions": {
+        "valid": 0
+      },
+      "cold_item_counts": {
+        "valid": 9
+      },
+      "ok": true
+    },
+    "parse": {
+      "train": {
+        "split": "train",
+        "game_lines": 149377,
+        "time_lines": 217872,
+        "game_file_truncated": true,
+        "time_file_truncated": true,
+        "kept_users": 149377,
+        "mismatched_lines": 0,
+        "unpaired_lines": 68495,
+        "bad_duration_tokens": 0,
+        "notes": [
+          "file ends without a newline: last line dropped as cut off",
+          "68495 complete lines in the longer file have no partner and are dropped"
+        ]
+      },
+      "valid": {
+        "split": "valid",
+        "game_lines": 50000,
+        "time_lines": 50000,
+        "game_file_truncated": false,
+        "time_file_truncated": false,
+        "kept_users": 50000,
+        "mismatched_lines": 0,
+        "unpaired_lines": 0,
+        "bad_duration_tokens": 0,
+        "notes": []
+      }
+    }
+  },
+  "mapping": {
+    "order": "first_occurrence_in_training",
+    "users_sha256": "f220a71360682bd0bc105df63f92697db6595a3596d064a7affd26559d855864",
+    "items_sha256": "1ef0ecd29b1c7196c2d2d725b6166e8f71ecafe85930264b4c68f1fa6887311e"
+  },
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": false,
+    "split": "valid",
+    "candidate_catalog": "all_training_items",
+    "seen_mask": "independent_binary_training_ownership",
+    "tie_break": "stable_training_catalog_order",
+    "aggregation": "macro_per_warm_user",
+    "cold_user_policy": "exclude_and_report",
+    "cold_item_policy": "retain_as_misses",
+    "relevance": "all_heldout_interactions_binary"
+  },
+  "timings_seconds": {
+    "load_check_and_binary_matrix": 8.042726100014988,
+    "total": 28.22903290000977
+  },
+  "runs": [
+    {
+      "id": "W0_grid000",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W0",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "W0_grid000",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W0_grid000",
+          "model": "turbocf",
+          "weight": "W0",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 1,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "binary",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "quantiles": {
+          "0.1": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.99": 1.0
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6106644544074352,
+        "recall@20": 0.6836999294402476,
+        "ndcg@10": 0.4636871256649365,
+        "ndcg@20": 0.48535959939330275,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5200161746866154
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.3850879000092391,
+        "fit": 1.136282100022072,
+        "evaluate": 18.28625929998816,
+        "total": 19.907720799994422,
+        "graph_construction": 1.1247280000243336,
+        "filtering": 0.008637599996291101,
+        "scoring": 6.40601160004735,
+        "evaluation_excluding_scoring": 11.88024769994081
+      },
+      "per_user_artifact": {
+        "file": "../../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W0_grid000.json",
+        "storage": "external_private",
+        "sha256": "a918db3235d3b9aac854d1bbe23ca5542138be6ebf4eba36538277f39ad3f660",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      }
+    }
+  ],
+  "cache_policy": "one active weighted matrix and graph with polynomial powers; evict on key change",
+  "benchmark": {
+    "worker_wall_seconds": 28.294834200001787,
+    "phase_seconds": {
+      "graph_construction": 1.1247280000243336,
+      "filtering": 0.008637599996291101,
+      "scoring": 6.40601160004735,
+      "evaluation_excluding_scoring": 11.88024769994081
+    },
+    "prediction_batches": 196,
+    "os_memory": {
+      "peak_working_set_bytes": 758566912,
+      "working_set_bytes": 230879232,
+      "private_bytes": 943349760,
+      "peak_pagefile_usage_bytes": 1521569792
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+    "external_reference": {
+      "seconds_approximately": 28,
+      "memory_MB_approximately": 851,
+      "verified_locally": false
+    },
+    "resource_gate": {
+      "passed": true,
+      "failure_reason": null,
+      "worker_exit_code": 0,
+      "timeout_seconds": 120.0,
+      "memory_ceiling_bytes": 1879048192,
+      "parent_wall_seconds": 31.439789500000188,
+      "sampled_peak_private_bytes": 1521569792,
+      "sampled_peak_working_set_bytes": 758566912,
+      "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+      "machine_memory_before": {
+        "total_physical_bytes": 33667375104,
+        "available_physical_bytes": 4206280704
+      },
+      "sample_interval_seconds": 0.05,
+      "monitored_actual_worker": true,
+      "monitoring_error": null
+    }
+  }
+}

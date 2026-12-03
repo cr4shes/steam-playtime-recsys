@@ -1,0 +1,2177 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "requested_configuration": {
+    "data_dir": "../data/raw/cpgrec_steam",
+    "evaluation": {
+      "k_values": [
+        10,
+        20
+      ],
+      "batch_size": 256,
+      "save_per_user": true,
+      "item_groups": false
+    },
+    "runs": [
+      {
+        "id": "W0_grid000",
+        "model": "turbocf",
+        "weight": "W0",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W0_grid001",
+        "model": "turbocf",
+        "weight": "W0",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W0_grid002",
+        "model": "turbocf",
+        "weight": "W0",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W1_grid003",
+        "model": "turbocf",
+        "weight": "W1",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W1_grid004",
+        "model": "turbocf",
+        "weight": "W1",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W1_grid005",
+        "model": "turbocf",
+        "weight": "W1",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W2_grid006",
+        "model": "turbocf",
+        "weight": "W2",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W2_grid007",
+        "model": "turbocf",
+        "weight": "W2",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W2_grid008",
+        "model": "turbocf",
+        "weight": "W2",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W3_grid009",
+        "model": "turbocf",
+        "weight": "W3",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W3_grid010",
+        "model": "turbocf",
+        "weight": "W3",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      },
+      {
+        "id": "W3_grid011",
+        "model": "turbocf",
+        "weight": "W3",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "w1_floor": 0.05
+      }
+    ]
+  },
+  "configuration_sha256": "02b7e2e34389e7567841cea4b964d839c742468afc5e3498fcb898d891d87cc0",
+  "limits": {
+    "per_run_timeout_seconds": 120.0,
+    "per_run_memory_limit_mib": 1792.0
+  },
+  "execution_policy": "fresh guarded subprocess per run, includes data loading; stop on first failure",
+  "completed_runs": 12,
+  "runs": [
+    {
+      "id": "W0_grid000",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W0",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "W0_grid000",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W0_grid000",
+          "model": "turbocf",
+          "weight": "W0",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 1,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "binary",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "quantiles": {
+          "0.1": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.99": 1.0
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6106644544074352,
+        "recall@20": 0.6836999294402476,
+        "ndcg@10": 0.4636871256649365,
+        "ndcg@20": 0.48535959939330275,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5200161746866154
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.3850879000092391,
+        "fit": 1.136282100022072,
+        "evaluate": 18.28625929998816,
+        "total": 19.907720799994422,
+        "graph_construction": 1.1247280000243336,
+        "filtering": 0.008637599996291101,
+        "scoring": 6.40601160004735,
+        "evaluation_excluding_scoring": 11.88024769994081
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W0_grid000.json",
+        "storage": "external_private",
+        "sha256": "a918db3235d3b9aac854d1bbe23ca5542138be6ebf4eba36538277f39ad3f660",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 28.294834200001787,
+        "phase_seconds": {
+          "graph_construction": 1.1247280000243336,
+          "filtering": 0.008637599996291101,
+          "scoring": 6.40601160004735,
+          "evaluation_excluding_scoring": 11.88024769994081
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 758566912,
+          "working_set_bytes": 230879232,
+          "private_bytes": 943349760,
+          "peak_pagefile_usage_bytes": 1521569792
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 31.439789500000188,
+          "sampled_peak_private_bytes": 1521569792,
+          "sampled_peak_working_set_bytes": 758566912,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4206280704
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W0_grid000.json",
+        "sha256": "fde761f73515cfcda9d78ddc0adad68a7d7c9c9f62515b0838c7eff17ec7892c"
+      }
+    },
+    {
+      "id": "W0_grid001",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W0",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "w1_floor": 0.05,
+        "id": "W0_grid001",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W0_grid001",
+          "model": "turbocf",
+          "weight": "W0",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 2,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "binary",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "quantiles": {
+          "0.1": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.99": 1.0
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6439040492493013,
+        "recall@20": 0.7204646646840536,
+        "ndcg@10": 0.49124813501687303,
+        "ndcg@20": 0.5141474068902654,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.6150424585523655
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.3515973000030499,
+        "fit": 1.370798999996623,
+        "evaluate": 13.248974099988118,
+        "total": 15.067285900004208,
+        "graph_construction": 1.1615993999876082,
+        "filtering": 0.20631479998701252,
+        "scoring": 1.1599634002195671,
+        "evaluation_excluding_scoring": 12.08901069976855
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W0_grid001.json",
+        "storage": "external_private",
+        "sha256": "cf95a2178e0c96765ef92bb517e639502bbbb7af1aa7513ab1350e3f5c2a2156",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 23.365759599982994,
+        "phase_seconds": {
+          "graph_construction": 1.1615993999876082,
+          "filtering": 0.20631479998701252,
+          "scoring": 1.1599634002195671,
+          "evaluation_excluding_scoring": 12.08901069976855
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 769175552,
+          "working_set_bytes": 336125952,
+          "private_bytes": 1075716096,
+          "peak_pagefile_usage_bytes": 1522429952
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 26.490984399977606,
+          "sampled_peak_private_bytes": 1522429952,
+          "sampled_peak_working_set_bytes": 769175552,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4238442496
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W0_grid001.json",
+        "sha256": "cd398d35d51f18e065551d36698081163a58d6c9dc7821295d269c07bb0ecfd2"
+      }
+    },
+    {
+      "id": "W0_grid002",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W0",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "w1_floor": 0.05,
+        "id": "W0_grid002",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W0_grid002",
+          "model": "turbocf",
+          "weight": "W0",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 3,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "binary",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "quantiles": {
+          "0.1": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.99": 1.0
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6043375368884585,
+        "recall@20": 0.67723903926315,
+        "ndcg@10": 0.4585176186269881,
+        "ndcg@20": 0.480075580835881,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5002021835826931
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.35418990001198836,
+        "fit": 1.5152680999890435,
+        "evaluate": 13.300227700005053,
+        "total": 15.314454600011231,
+        "graph_construction": 1.1189134999876842,
+        "filtering": 0.39346749999094754,
+        "scoring": 1.1793662999407388,
+        "evaluation_excluding_scoring": 12.120861400064314
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W0_grid002.json",
+        "storage": "external_private",
+        "sha256": "b98b542405d6d41427ed00120ed5a8c3543c89ddfaeb0aef8df4059fcd9ee0bb",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 23.371041500009596,
+        "phase_seconds": {
+          "graph_construction": 1.1189134999876842,
+          "filtering": 0.39346749999094754,
+          "scoring": 1.1793662999407388,
+          "evaluation_excluding_scoring": 12.120861400064314
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 855289856,
+          "working_set_bytes": 385245184,
+          "private_bytes": 1124589568,
+          "peak_pagefile_usage_bytes": 1596518400
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 26.727855000004638,
+          "sampled_peak_private_bytes": 1596518400,
+          "sampled_peak_working_set_bytes": 855289856,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4249718784
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W0_grid002.json",
+        "sha256": "011d830ea123759b7a2839bd9ecace2649a40833f089121cd12a87104e6e5bf0"
+      }
+    },
+    {
+      "id": "W1_grid003",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W1",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "W1_grid003",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W1_grid003",
+          "model": "turbocf",
+          "weight": "W1",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 1,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "global_training_median_then_transform",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.0,
+        "max": 9.589061737060547,
+        "mean": 1.8581566146647617,
+        "std": 1.283908404504211,
+        "quantiles": {
+          "0.1": 0.27510330080986023,
+          "0.5": 1.686398983001709,
+          "0.9": 3.633190631866455,
+          "0.99": 6.089594202041628
+        },
+        "zero_count": 59483
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3549464,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 59483,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 38,
+      "zero_weight_items": 9,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.5825544927121733,
+        "recall@20": 0.6518685517869816,
+        "ndcg@10": 0.4255110817335688,
+        "ndcg@20": 0.4456946930125734,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5600485240598463
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.4304200999904424,
+        "fit": 1.1583906000014395,
+        "evaluate": 18.10796099997242,
+        "total": 19.860045499983244,
+        "graph_construction": 1.1467997999861836,
+        "filtering": 0.008953499986091629,
+        "scoring": 6.302036100008991,
+        "evaluation_excluding_scoring": 11.80592489996343
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W1_grid003.json",
+        "storage": "external_private",
+        "sha256": "988d2746893cb6d6e2c5f1d0f14d8c4fc33df9f89aab1a9d013d5fac446ae942",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 29.06751749999239,
+        "phase_seconds": {
+          "graph_construction": 1.1467997999861836,
+          "filtering": 0.008953499986091629,
+          "scoring": 6.302036100008991,
+          "evaluation_excluding_scoring": 11.80592489996343
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 756084736,
+          "working_set_bytes": 230735872,
+          "private_bytes": 943550464,
+          "peak_pagefile_usage_bytes": 1521303552
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 32.59396589998505,
+          "sampled_peak_private_bytes": 1521303552,
+          "sampled_peak_working_set_bytes": 756084736,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4094296064
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W1_grid003.json",
+        "sha256": "1af8fe3c36a6c6f5bd046a8e15cdb55f415ef614248a69bbf489e1a45e44b24e"
+      }
+    },
+    {
+      "id": "W1_grid004",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W1",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "w1_floor": 0.05,
+        "id": "W1_grid004",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W1_grid004",
+          "model": "turbocf",
+          "weight": "W1",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 2,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "global_training_median_then_transform",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.0,
+        "max": 9.589061737060547,
+        "mean": 1.8581566146647617,
+        "std": 1.283908404504211,
+        "quantiles": {
+          "0.1": 0.27510330080986023,
+          "0.5": 1.686398983001709,
+          "0.9": 3.633190631866455,
+          "0.99": 6.089594202041628
+        },
+        "zero_count": 59483
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3549464,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 59483,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 38,
+      "zero_weight_items": 9,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6061892891715772,
+        "recall@20": 0.6842885996023438,
+        "ndcg@10": 0.4478824440253993,
+        "ndcg@20": 0.47109940581784865,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.6696320258794985
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.4208142000134103,
+        "fit": 1.3202969999983907,
+        "evaluate": 13.122338300017873,
+        "total": 15.026434800005518,
+        "graph_construction": 1.1217990999866743,
+        "filtering": 0.19559499999741092,
+        "scoring": 1.092186400317587,
+        "evaluation_excluding_scoring": 12.030151899700286
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W1_grid004.json",
+        "storage": "external_private",
+        "sha256": "4a1eddd81408353cca4906f8ef8214aeb17ecc437cd559e73d4e4d32cfe5a5de",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 23.04817799999728,
+        "phase_seconds": {
+          "graph_construction": 1.1217990999866743,
+          "filtering": 0.19559499999741092,
+          "scoring": 1.092186400317587,
+          "evaluation_excluding_scoring": 12.030151899700286
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 768880640,
+          "working_set_bytes": 336756736,
+          "private_bytes": 1076109312,
+          "peak_pagefile_usage_bytes": 1521664000
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 26.137704399996437,
+          "sampled_peak_private_bytes": 1521664000,
+          "sampled_peak_working_set_bytes": 768880640,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4178935808
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W1_grid004.json",
+        "sha256": "ffb1fe803445941321ec0f579794074dd88b752770d0c6aa5b1d92bd1d16e0fe"
+      }
+    },
+    {
+      "id": "W1_grid005",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W1",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "w1_floor": 0.05,
+        "id": "W1_grid005",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W1_grid005",
+          "model": "turbocf",
+          "weight": "W1",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 3,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "global_training_median_then_transform",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.0,
+        "max": 9.589061737060547,
+        "mean": 1.8581566146647617,
+        "std": 1.283908404504211,
+        "quantiles": {
+          "0.1": 0.27510330080986023,
+          "0.5": 1.686398983001709,
+          "0.9": 3.633190631866455,
+          "0.99": 6.089594202041628
+        },
+        "zero_count": 59483
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3549464,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 59483,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 38,
+      "zero_weight_items": 9,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.5784369733765765,
+        "recall@20": 0.646276403762447,
+        "ndcg@10": 0.42141490742977195,
+        "ndcg@20": 0.4411172932180905,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5333602911443591
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.4523058000195306,
+        "fit": 1.749372400023276,
+        "evaluate": 13.333419299975503,
+        "total": 15.707183100021211,
+        "graph_construction": 1.273294699989492,
+        "filtering": 0.4726737999881152,
+        "scoring": 1.2027999998827,
+        "evaluation_excluding_scoring": 12.130619300092803
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W1_grid005.json",
+        "storage": "external_private",
+        "sha256": "495f5c86f47782654c720b6ce7b47ebfed67a3d671b63a5849edefd28be09685",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 24.41101619999972,
+        "phase_seconds": {
+          "graph_construction": 1.273294699989492,
+          "filtering": 0.4726737999881152,
+          "scoring": 1.2027999998827,
+          "evaluation_excluding_scoring": 12.130619300092803
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 856051712,
+          "working_set_bytes": 385081344,
+          "private_bytes": 1124835328,
+          "peak_pagefile_usage_bytes": 1597181952
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 27.630093000014313,
+          "sampled_peak_private_bytes": 1597181952,
+          "sampled_peak_working_set_bytes": 856051712,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4249088000
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W1_grid005.json",
+        "sha256": "6a8a4a72ea4294984b92743f8460277d4ca5edcedb839e6c0dbd4b8837056c71"
+      }
+    },
+    {
+      "id": "W2_grid006",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W2",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "W2_grid006",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W2_grid006",
+          "model": "turbocf",
+          "weight": "W2",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 1,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05002450570464134,
+        "max": 0.9999898672103882,
+        "mean": 0.5249999913133637,
+        "std": 0.2184143274305915,
+        "quantiles": {
+          "0.1": 0.19988931715488434,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.85049751996994,
+          "0.99": 0.9850185513496399
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6098352322001064,
+        "recall@20": 0.6842246534822171,
+        "ndcg@10": 0.4595462246937092,
+        "ndcg@20": 0.4816362753751635,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5762232106752931
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 1.854140900017228,
+        "fit": 1.1136020999983884,
+        "evaluate": 18.694882900017546,
+        "total": 21.83135590000893,
+        "graph_construction": 1.1023093999829143,
+        "filtering": 0.008153700007824227,
+        "scoring": 6.566706699872157,
+        "evaluation_excluding_scoring": 12.12817620014539
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W2_grid006.json",
+        "storage": "external_private",
+        "sha256": "66d6c49f683a35ca0ccd0673cc5967255b2928486e6100d70f034940d6b11718",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 30.0121560000116,
+        "phase_seconds": {
+          "graph_construction": 1.1023093999829143,
+          "filtering": 0.008153700007824227,
+          "scoring": 6.566706699872157,
+          "evaluation_excluding_scoring": 12.12817620014539
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 813789184,
+          "working_set_bytes": 230711296,
+          "private_bytes": 943181824,
+          "peak_pagefile_usage_bytes": 1558802432
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 33.12978479999583,
+          "sampled_peak_private_bytes": 1558802432,
+          "sampled_peak_working_set_bytes": 813789184,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4160987136
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W2_grid006.json",
+        "sha256": "5cb8f1286107f011366d51eeebfbdba5669c4ddf2cfb0223660f0b64ae6ace76"
+      }
+    },
+    {
+      "id": "W2_grid007",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W2",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "w1_floor": 0.05,
+        "id": "W2_grid007",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W2_grid007",
+          "model": "turbocf",
+          "weight": "W2",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 2,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05002450570464134,
+        "max": 0.9999898672103882,
+        "mean": 0.5249999913133637,
+        "std": 0.2184143274305915,
+        "quantiles": {
+          "0.1": 0.19988931715488434,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.85049751996994,
+          "0.99": 0.9850185513496399
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6413495350348474,
+        "recall@20": 0.7193089811316182,
+        "ndcg@10": 0.4852307947643359,
+        "ndcg@20": 0.5084717954614806,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.6926809543065103
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 1.9533356000029016,
+        "fit": 1.7123564000066835,
+        "evaluate": 13.913512200000696,
+        "total": 17.765465900010895,
+        "graph_construction": 1.4989417999750003,
+        "filtering": 0.21065079999971204,
+        "scoring": 1.2212833001685794,
+        "evaluation_excluding_scoring": 12.692228899832116
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W2_grid007.json",
+        "storage": "external_private",
+        "sha256": "eff5b957ad521e7ecf00d632b032e6ebef41c4f7a5dcf2aebae88b35062317a2",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 25.879833299986785,
+        "phase_seconds": {
+          "graph_construction": 1.4989417999750003,
+          "filtering": 0.21065079999971204,
+          "scoring": 1.2212833001685794,
+          "evaluation_excluding_scoring": 12.692228899832116
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 813723648,
+          "working_set_bytes": 335773696,
+          "private_bytes": 1076383744,
+          "peak_pagefile_usage_bytes": 1559621632
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 29.01521519999369,
+          "sampled_peak_private_bytes": 1559621632,
+          "sampled_peak_working_set_bytes": 813723648,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4132835328
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W2_grid007.json",
+        "sha256": "a35ff9c72e39c41183beb30fff7e24ee422288cd69cb4ad29963316db80cfd36"
+      }
+    },
+    {
+      "id": "W2_grid008",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W2",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "w1_floor": 0.05,
+        "id": "W2_grid008",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W2_grid008",
+          "model": "turbocf",
+          "weight": "W2",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 3,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05002450570464134,
+        "max": 0.9999898672103882,
+        "mean": 0.5249999913133637,
+        "std": 0.2184143274305915,
+        "quantiles": {
+          "0.1": 0.19988931715488434,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.85049751996994,
+          "0.99": 0.9850185513496399
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6034923241386498,
+        "recall@20": 0.6778453237458633,
+        "ndcg@10": 0.45464388927580607,
+        "ndcg@20": 0.47666173227802283,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5604528912252326
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 2.0031702000123914,
+        "fit": 1.922228500014171,
+        "evaluate": 13.388892599992687,
+        "total": 17.498918800003594,
+        "graph_construction": 1.3417860000045039,
+        "filtering": 0.5769633000018075,
+        "scoring": 1.1859669999685138,
+        "evaluation_excluding_scoring": 12.202925600024173
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W2_grid008.json",
+        "storage": "external_private",
+        "sha256": "1d726d438af9faa6bd346d738875594097677cde477ac7012d851c78d234a106",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 25.629365600005258,
+        "phase_seconds": {
+          "graph_construction": 1.3417860000045039,
+          "filtering": 0.5769633000018075,
+          "scoring": 1.1859669999685138,
+          "evaluation_excluding_scoring": 12.202925600024173
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 854691840,
+          "working_set_bytes": 386064384,
+          "private_bytes": 1125322752,
+          "peak_pagefile_usage_bytes": 1595428864
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 28.80395309999585,
+          "sampled_peak_private_bytes": 1595428864,
+          "sampled_peak_working_set_bytes": 854691840,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 4104871936
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W2_grid008.json",
+        "sha256": "cdb64f657f39315ce4f31fcb9a42d0eb31ee101e122e5d1b866f76524b31535a"
+      }
+    },
+    {
+      "id": "W3_grid009",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W3",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "W3_grid009",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W3_grid009",
+          "model": "turbocf",
+          "weight": "W3",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 1,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05003667250275612,
+        "max": 0.9999898672103882,
+        "mean": 0.5240637526335644,
+        "std": 0.2177426211991725,
+        "quantiles": {
+          "0.1": 0.19976353645324707,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.8478283643722534,
+          "0.99": 0.9837898063659668
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6097626155389898,
+        "recall@20": 0.6838622106201679,
+        "ndcg@10": 0.45938765234304657,
+        "ndcg@20": 0.48139433813653565,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5677315002021835
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 2.609690599987516,
+        "fit": 1.915411199996015,
+        "evaluate": 24.36020669998834,
+        "total": 29.103406700014602,
+        "graph_construction": 1.8995134999859147,
+        "filtering": 0.013065500010270625,
+        "scoring": 8.62634269989212,
+        "evaluation_excluding_scoring": 15.733864000096219
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W3_grid009.json",
+        "storage": "external_private",
+        "sha256": "8491c13bad0a9b9735aa12eb81782c2de75a433e1a41fd5386b710aca823f8d3",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 39.63808569998946,
+        "phase_seconds": {
+          "graph_construction": 1.8995134999859147,
+          "filtering": 0.013065500010270625,
+          "scoring": 8.62634269989212,
+          "evaluation_excluding_scoring": 15.733864000096219
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 821538816,
+          "working_set_bytes": 231960576,
+          "private_bytes": 944480256,
+          "peak_pagefile_usage_bytes": 1558118400
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 43.50136759999441,
+          "sampled_peak_private_bytes": 1558118400,
+          "sampled_peak_working_set_bytes": 821538816,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 3997790208
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W3_grid009.json",
+        "sha256": "1c2a94b3e44f2e3a1949af789625059ae7c3d110ffe93192d50830f03b5f389f"
+      }
+    },
+    {
+      "id": "W3_grid010",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W3",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 2,
+        "w1_floor": 0.05,
+        "id": "W3_grid010",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W3_grid010",
+          "model": "turbocf",
+          "weight": "W3",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 2,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05003667250275612,
+        "max": 0.9999898672103882,
+        "mean": 0.5240637526335644,
+        "std": 0.2177426211991725,
+        "quantiles": {
+          "0.1": 0.19976353645324707,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.8478283643722534,
+          "0.99": 0.9837898063659668
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6410019550414533,
+        "recall@20": 0.7191558699274627,
+        "ndcg@10": 0.48502168329615847,
+        "ndcg@20": 0.5083101609688939,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.6813586736756976
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 2.692014799977187,
+        "fit": 2.5868607999873348,
+        "evaluate": 18.866746399988187,
+        "total": 24.38750249997247,
+        "graph_construction": 2.271063799998956,
+        "filtering": 0.31186519999755546,
+        "scoring": 1.7717346998106223,
+        "evaluation_excluding_scoring": 17.095011700177565
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W3_grid010.json",
+        "storage": "external_private",
+        "sha256": "b47616f7f6eadce7fa1b56c1180c0dafa9c6d1467bfb2415f22505747829a9ab",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 35.1752889000054,
+        "phase_seconds": {
+          "graph_construction": 2.271063799998956,
+          "filtering": 0.31186519999755546,
+          "scoring": 1.7717346998106223,
+          "evaluation_excluding_scoring": 17.095011700177565
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 821350400,
+          "working_set_bytes": 336953344,
+          "private_bytes": 1076396032,
+          "peak_pagefile_usage_bytes": 1557704704
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 39.1923223999911,
+          "sampled_peak_private_bytes": 1557704704,
+          "sampled_peak_working_set_bytes": 821350400,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 3853533184
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W3_grid010.json",
+        "sha256": "68e8f30f7dc7191d964b47b5acff30f70f84fa9d1b256c083d6156117d4081bf"
+      }
+    },
+    {
+      "id": "W3_grid011",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W3",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "w1_floor": 0.05,
+        "id": "W3_grid011",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "W3_grid011",
+          "model": "turbocf",
+          "weight": "W3",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 3,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05003667250275612,
+        "max": 0.9999898672103882,
+        "mean": 0.5240637526335644,
+        "std": 0.2177426211991725,
+        "quantiles": {
+          "0.1": 0.19976353645324707,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.8478283643722534,
+          "0.99": 0.9837898063659668
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6034527533841846,
+        "recall@20": 0.6777522852798619,
+        "ndcg@10": 0.454489661969049,
+        "ndcg@20": 0.47649039909073615,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5491306105944197
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 2.7847775999980513,
+        "fit": 2.5551357999793254,
+        "evaluate": 20.470405000000028,
+        "total": 26.0674039000005,
+        "graph_construction": 1.9472383999964222,
+        "filtering": 0.6046057000057772,
+        "scoring": 1.8292562999413349,
+        "evaluation_excluding_scoring": 18.641148700058693
+      },
+      "per_user_artifact": {
+        "file": "../../_internal_project_records/Day03/paired_metrics/primary_1792mib/W3_grid011.json",
+        "storage": "external_private",
+        "sha256": "05da2365e788911fdd8933fcd8754428f58ba0dec5b22a4a84995d8ca68b4e56",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      },
+      "bounded_run": {
+        "worker_wall_seconds": 37.78950239997357,
+        "phase_seconds": {
+          "graph_construction": 1.9472383999964222,
+          "filtering": 0.6046057000057772,
+          "scoring": 1.8292562999413349,
+          "evaluation_excluding_scoring": 18.641148700058693
+        },
+        "prediction_batches": 196,
+        "os_memory": {
+          "peak_working_set_bytes": 854384640,
+          "working_set_bytes": 386002944,
+          "private_bytes": 1125605376,
+          "peak_pagefile_usage_bytes": 1595330560
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null
+        },
+        "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+        "external_reference": {
+          "seconds_approximately": 28,
+          "memory_MB_approximately": 851,
+          "verified_locally": false
+        },
+        "resource_gate": {
+          "passed": true,
+          "failure_reason": null,
+          "worker_exit_code": 0,
+          "timeout_seconds": 120.0,
+          "memory_ceiling_bytes": 1879048192,
+          "parent_wall_seconds": 42.46602029999485,
+          "sampled_peak_private_bytes": 1595330560,
+          "sampled_peak_working_set_bytes": 854384640,
+          "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+          "machine_memory_before": {
+            "total_physical_bytes": 33667375104,
+            "available_physical_bytes": 3868164096
+          },
+          "sample_interval_seconds": 0.05,
+          "monitored_actual_worker": true,
+          "monitoring_error": null
+        }
+      },
+      "run_artifact": {
+        "file": "day3_primary_comparison_1792mib_runs/W3_grid011.json",
+        "sha256": "87b168fd3792920dadc72e8c063fc42d68cb83ec867f64f8f5b8fd3270c4bb5a"
+      }
+    }
+  ],
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "mapping": {
+    "order": "first_occurrence_in_training",
+    "users_sha256": "f220a71360682bd0bc105df63f92697db6595a3596d064a7affd26559d855864",
+    "items_sha256": "1ef0ecd29b1c7196c2d2d725b6166e8f71ecafe85930264b4c68f1fa6887311e"
+  },
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": false,
+    "split": "valid",
+    "candidate_catalog": "all_training_items",
+    "seen_mask": "independent_binary_training_ownership",
+    "tie_break": "stable_training_catalog_order",
+    "aggregation": "macro_per_warm_user",
+    "cold_user_policy": "exclude_and_report",
+    "cold_item_policy": "retain_as_misses",
+    "relevance": "all_heldout_interactions_binary"
+  },
+  "source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "b989a29bfb40374ab584062755fb273c7616747363c0dcf9573d9f0e6346ddb0",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "2a107f6b729643bd13864fcedcd4a32682d709a7a8715055948b82a32d1a1bde",
+    "grouping.py": "1ce750e9649472bf68209ae444b89974acd8338512684eed99cf8081910d1eda",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "privacy.py": "06a44c5a72f939d517b86cf455a6ea64a26b79986173ad8cc907e30f99a96903",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "62e777336fb08b7e84f9209d59569e89722687c30c743be7a0a2b23de7a49210",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "2021c188f94fd5c7a754b2bbe6c7796d185d08644e42e04a4d0cca0eb212b017",
+    "weighting.py": "49b08105293dd0e88bf87b73faeea2a41141e32ca198010f0c01303d9825162a"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "packages": {
+      "steam-playtime-recsys": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2"
+    }
+  },
+  "data": {
+    "train_users": 149377,
+    "train_items": 2473,
+    "train_interactions": 3608947,
+    "valid_users": 50000,
+    "valid_interactions": 116314,
+    "train_missing_durations": 1314514,
+    "integrity": {
+      "duplicates": {
+        "train": 0,
+        "valid": 0
+      },
+      "negative_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "nonfinite_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "blank_identifiers": {
+        "train": 0,
+        "valid": 0
+      },
+      "pair_overlap": {
+        "train&valid": 0
+      },
+      "cold_user_counts": {
+        "valid": 0
+      },
+      "cold_item_interactions": {
+        "valid": 10
+      },
+      "cold_user_interactions": {
+        "valid": 0
+      },
+      "cold_item_counts": {
+        "valid": 9
+      },
+      "ok": true
+    },
+    "parse": {
+      "train": {
+        "split": "train",
+        "game_lines": 149377,
+        "time_lines": 217872,
+        "game_file_truncated": true,
+        "time_file_truncated": true,
+        "kept_users": 149377,
+        "mismatched_lines": 0,
+        "unpaired_lines": 68495,
+        "bad_duration_tokens": 0,
+        "notes": [
+          "file ends without a newline: last line dropped as cut off",
+          "68495 complete lines in the longer file have no partner and are dropped"
+        ]
+      },
+      "valid": {
+        "split": "valid",
+        "game_lines": 50000,
+        "time_lines": 50000,
+        "game_file_truncated": false,
+        "time_file_truncated": false,
+        "kept_users": 50000,
+        "mismatched_lines": 0,
+        "unpaired_lines": 0,
+        "bad_duration_tokens": 0,
+        "notes": []
+      }
+    }
+  },
+  "code_revision": {
+    "head": "937a59f0350e0a1f8921857e16ad33a998f7836b",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "elapsed_seconds": 388.18208699999377,
+  "cohort": {
+    "count": 50000,
+    "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+    "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+  }
+}

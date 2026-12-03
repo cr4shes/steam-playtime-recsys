@@ -11,15 +11,16 @@ IDENTIFIER = re.compile(r'(?<![\w.])\d{17}(?!\w)')
 TEXT_SUFFIXES = {'.py', '.md', '.json', '.toml', '.txt', '.ps1', '.yml', '.yaml', '.cfg'}
 
 
-def scan_public_files(root: Path, paths: list[Path]) -> list[dict]:
+def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozenset()) -> list[dict]:
     findings = []
     for path in sorted(set(paths)):
         parts = path.parts
         forbidden = (not parts or path.is_absolute() or '..' in parts
-                     or parts[0] in {'data', 'outputs', 'venv', '.env'}
+                     or parts[0] in {'data', 'outputs', 'venv', '.env', '_internal_project_records'}
                      or parts[0].startswith('.venv') or 'private' in parts
                      or path.suffix in {'.zip', '.npz', '.npy', '.parquet', '.pkl'}
-                     or (path.suffix in {'.csv', '.tsv'} and parts[:2] != ('tests', 'fixtures')))
+                     or (path.suffix in {'.csv', '.tsv'} and parts[:2] != ('tests', 'fixtures'))
+                     or (any(part.endswith('_users') for part in parts) and path not in historical_paths))
         if forbidden:
             findings.append({'file': path.as_posix(), 'kind': 'forbidden_git_path'})
             continue
@@ -37,7 +38,15 @@ def main():
     raw = subprocess.check_output(['git', '--no-optional-locks', 'ls-files', '-z',
                                    '--cached', '--others', '--exclude-standard'], cwd=root)
     paths = [Path(name) for name in raw.decode('utf-8').split('\0') if name]
-    findings = scan_public_files(root, paths)
+    # Preserve previously committed indexed results; new sidecars are private.
+    # HEAD, rather than the index, prevents a newly staged sidecar bypassing this.
+    try:
+        historical = subprocess.check_output(['git', '--no-optional-locks', 'ls-tree', '-r',
+                                               '--name-only', '-z', 'HEAD'], cwd=root)
+        historical_paths = {Path(name) for name in historical.decode('utf-8').split('\0') if name}
+    except subprocess.CalledProcessError:
+        historical_paths = set()
+    findings = scan_public_files(root, paths, historical_paths=historical_paths)
     print(json.dumps({'files_checked': len(set(paths)), 'findings': findings}, indent=2))
     raise SystemExit(bool(findings))
 

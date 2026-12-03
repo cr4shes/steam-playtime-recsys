@@ -22,3 +22,17 @@ def test_generated_datasets_and_environments_cannot_enter_git(tmp_path):
 def test_decimal_metrics_and_hashes_are_not_mistaken_for_identifiers(tmp_path):
     (tmp_path / 'metrics.json').write_text('{"metric":0.19367069932448325}', encoding='utf-8')
     assert scan_public_files(tmp_path, [Path('metrics.json')]) == []
+
+
+def test_new_user_sidecars_and_internal_records_are_rejected(tmp_path):
+    paths = [Path('results/new_users/run.json'), Path('_internal_project_records/Day03/work_log.md')]
+    assert len(scan_public_files(tmp_path, paths)) == 2
+
+
+def test_historical_committed_sidecar_is_scanned_for_identifiers(tmp_path):
+    path = Path('results/old_users/run.json')
+    (tmp_path/path).parent.mkdir(parents=True)
+    (tmp_path/path).write_text('{"evaluation_index":[0]}')
+    assert scan_public_files(tmp_path, [path], historical_paths={path}) == []
+    (tmp_path/path).write_text(str(10**16+23))
+    assert scan_public_files(tmp_path, [path], historical_paths={path})[0]['kind'] == 'possible_private_identifier'

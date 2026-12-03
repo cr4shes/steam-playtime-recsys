@@ -65,14 +65,21 @@ No real held-out test evaluation is performed in this report preparation.
   epsilon=0.05. The corrected pre-extension run measured 30.33 s worker wall time,
   33.12 s including launch, and 908,161,024 bytes peak working set. An external
   approximately 28 s/851 MB report is not local ground truth.
+- [Controlled 12-run RQ1 preliminary table](../reports/rq1_preliminary.md): W0–W3
+  each receive three filters at fixed alpha=0.5/power=1. Second-order has the highest
+  NDCG@20 for each scheme; W0 has the highest NDCG@20 and W2 the highest coverage.
+  These are validation observations, with no significance claim.
+- [Comparison verification](../reports/day3_verification.md) records resource
+  limits, preserved diagnostic attempts and aligned external metric artifacts.
 - Automated tests cover weights, metric denominators, output alignment, training
   group assignment, caching and small-reference filter calculations.
 
-**Pending:** the equal-budget three-filter comparison, paired significance,
-group-effect findings, iALS comparison and a final interpretation. A planning-only
-[15-configuration declaration](../configs/day2_filter_sweep.json) is prepared;
-the full sweep has not been launched. Results from integration smoke runs verify
-software behavior and must not be presented as the completed research study.
+**Pending:** paired significance, W1_EPS sensitivity, group-effect findings, iALS
+comparison and final interpretation. The
+[primary declaration](../configs/day3_primary_sweep.json) has completed 12 runs;
+the earlier optional 15-configuration plan was not used for the primary table.
+Integration smoke results remain separate software checks. No broad search or
+held-out test model selection has been performed.
 
 ## Conclusion
 

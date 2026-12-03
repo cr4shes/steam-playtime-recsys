@@ -1,0 +1,10 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10, 20], "batch_size": 256, "save_per_user": true, "item_groups": false},
+  "core_variants": ["W0", "W1", "W2", "W3"],
+  "sensitivity_variants": [],
+  "alpha": [0.5],
+  "power": [1.0],
+  "filters": [1, 2, 3],
+  "weight_parameters": {"c_minutes": 60.0, "lambda": 15.0, "epsilon": 0.05, "w1_floor": 0.05}
+}

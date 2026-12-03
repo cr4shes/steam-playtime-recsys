@@ -47,7 +47,7 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | W0–W3, W1_EPS sensitivity and separate W1_CAL scale control | implemented and tested |
 | Turbo-CF | CPU equations and three filters independently checked; validation smoke configuration available |
 | Per-user metrics and observed-playtime item groups | implemented; pseudonymous indices and full-catalog group metrics |
-| Controlled filter sweep | equal-budget plan prepared; grid execution disabled pending per-run resource guards |
+| Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
 | iALS baseline and second-backbone check | planned |
 | Sensitivity analyses, significance tests, demo | planned |
 
@@ -104,12 +104,26 @@ the same separate binary ownership mask and training-median missing-duration pol
 
 New validation configs may set `save_per_user` and `item_groups` in `evaluation`.
 Indexed metric sidecars contain no raw user identifiers; pair models only after
-checking identical cohort and input hashes. See [the protocol](docs/EXPERIMENT_PROTOCOL.md).
+checking identical cohort and input hashes. New sidecars must stay outside Git;
+pass `--private-dir` when saving them. Historical committed sidecars are preserved.
+See [the protocol](docs/EXPERIMENT_PROTOCOL.md).
 The planning command performs no data loading or experiments:
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m gamerel.sweep --config configs/day2_filter_sweep.json
 ```
+
+The Day 3 primary comparison uses 12 configurations (W0–W3, three filters each)
+and no sensitivity arm. To reproduce it, choose a new output name and an external
+private directory, preserving existing results:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m gamerel.sweep --config configs/day3_primary_sweep.json --execute --output results/day3_reproduction.json --private-dir ..\_internal_project_records\Day03\reproduction_metrics --timeout-seconds 120 --memory-limit-mib 1792
+```
+
+Execution permits only one alpha and power with all three filters. Each run uses
+a fresh guarded process, includes loading, and stops the comparison on failure.
+The fixed memory budget must also fit within half the available physical RAM.
 
 ## Repository layout
 
