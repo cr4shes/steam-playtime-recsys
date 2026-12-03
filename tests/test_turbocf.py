@@ -67,3 +67,19 @@ def test_no_full_user_catalog_dense_allocation_and_zero_degrees(monkeypatch):
 def test_invalid_turbo_parameters(kwargs):
     with pytest.raises(ValueError):
         TurboCF(**kwargs)
+
+
+def test_constant_positive_scaling_preserves_turbocf_rankings():
+    matrix = sparse.csr_matrix([[1, 0, 2], [0, 3, 1], [2, 1, 0]], dtype=float)
+    a = TurboCF(alpha=0.6, power=0.7, filter_order=3).fit(matrix)
+    b = TurboCF(alpha=0.6, power=0.7, filter_order=3).fit(7 * matrix)
+    np.testing.assert_allclose(a.graph, b.graph, rtol=1e-12, atol=1e-12)
+    np.testing.assert_allclose(7 * a.predict(matrix), b.predict(7 * matrix), rtol=1e-12, atol=1e-12)
+    np.testing.assert_array_equal(np.argsort(-a.predict(matrix), axis=1), np.argsort(-b.predict(7 * matrix), axis=1))
+
+
+def test_linear_filter_does_not_report_unused_square_as_reused():
+    matrix = sparse.csr_matrix([[1, 0, 2], [0, 3, 1], [2, 1, 0]], dtype=float)
+    a = TurboCF(filter_order=2).fit(matrix)
+    b = TurboCF(filter_order=1).fit_from_graph(a.graph, a.polynomial_cache_)
+    assert not b.polynomial_square_reused_

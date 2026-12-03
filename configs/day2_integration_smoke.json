@@ -1,0 +1,8 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10, 20], "batch_size": 256, "save_per_user": true, "item_groups": true},
+  "runs": [
+    {"id": "day2_mostpopular_W0", "model": "mostpopular", "weight": "W0"},
+    {"id": "day2_turbocf_W1_EPS_linear", "model": "turbocf", "weight": "W1_EPS", "alpha": 0.5, "power": 1.0, "filter_order": 1, "w1_floor": 0.05}
+  ]
+}

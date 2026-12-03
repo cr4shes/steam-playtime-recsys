@@ -1,0 +1,474 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-12-03T14:19:15.666118+00:00",
+  "purpose": "Fixed declared validation experiments; no test evaluation or automatic selection",
+  "requested_configuration": {
+    "data_dir": "../data/raw/cpgrec_steam",
+    "evaluation": {
+      "k_values": [
+        10,
+        20
+      ],
+      "batch_size": 256,
+      "save_per_user": true,
+      "item_groups": true
+    },
+    "runs": [
+      {
+        "id": "day2_mostpopular_W0",
+        "model": "mostpopular",
+        "weight": "W0"
+      },
+      {
+        "id": "day2_turbocf_W1_EPS_linear",
+        "model": "turbocf",
+        "weight": "W1_EPS",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05
+      }
+    ]
+  },
+  "configuration_sha256": "552110e89ec35ecf15331d29c654d0a2f09af23ce2edbd9f6d802db58071e1b8",
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "9067018e2a76c1765b6a2ba5cb1af639af10662afb3690480c66fba5bdd1645d",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "2a107f6b729643bd13864fcedcd4a32682d709a7a8715055948b82a32d1a1bde",
+    "grouping.py": "1ce750e9649472bf68209ae444b89974acd8338512684eed99cf8081910d1eda",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "privacy.py": "e287e9fc6fc49ccd151545b581166e758140c763073d814d32c98f89ad7666a8",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "1d62d9e70bb12e26df5f32e43fec05c25df97d78f124eb4a963ce9499c7b751a",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "ceb28e988190e4f05e4ce6d8de28bd387a1059160acecd129553a070700fb0b6",
+    "weighting.py": "49b08105293dd0e88bf87b73faeea2a41141e32ca198010f0c01303d9825162a"
+  },
+  "code_revision": {
+    "head": "5e78b5bcb0633b09b983c5be9cd512ff2138f007",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "packages": {
+      "steam-playtime-recsys": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2"
+    }
+  },
+  "data": {
+    "train_users": 149377,
+    "train_items": 2473,
+    "train_interactions": 3608947,
+    "valid_users": 50000,
+    "valid_interactions": 116314,
+    "train_missing_durations": 1314514,
+    "integrity": {
+      "duplicates": {
+        "train": 0,
+        "valid": 0
+      },
+      "negative_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "nonfinite_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "blank_identifiers": {
+        "train": 0,
+        "valid": 0
+      },
+      "pair_overlap": {
+        "train&valid": 0
+      },
+      "cold_user_counts": {
+        "valid": 0
+      },
+      "cold_item_interactions": {
+        "valid": 10
+      },
+      "cold_user_interactions": {
+        "valid": 0
+      },
+      "cold_item_counts": {
+        "valid": 9
+      },
+      "ok": true
+    },
+    "parse": {
+      "train": {
+        "split": "train",
+        "game_lines": 149377,
+        "time_lines": 217872,
+        "game_file_truncated": true,
+        "time_file_truncated": true,
+        "kept_users": 149377,
+        "mismatched_lines": 0,
+        "unpaired_lines": 68495,
+        "bad_duration_tokens": 0,
+        "notes": [
+          "file ends without a newline: last line dropped as cut off",
+          "68495 complete lines in the longer file have no partner and are dropped"
+        ]
+      },
+      "valid": {
+        "split": "valid",
+        "game_lines": 50000,
+        "time_lines": 50000,
+        "game_file_truncated": false,
+        "time_file_truncated": false,
+        "kept_users": 50000,
+        "mismatched_lines": 0,
+        "unpaired_lines": 0,
+        "bad_duration_tokens": 0,
+        "notes": []
+      }
+    }
+  },
+  "mapping": {
+    "order": "first_occurrence_in_training",
+    "users_sha256": "f220a71360682bd0bc105df63f92697db6595a3596d064a7affd26559d855864",
+    "items_sha256": "1ef0ecd29b1c7196c2d2d725b6166e8f71ecafe85930264b4c68f1fa6887311e"
+  },
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": true,
+    "split": "valid",
+    "candidate_catalog": "all_training_items",
+    "seen_mask": "independent_binary_training_ownership",
+    "tie_break": "stable_training_catalog_order",
+    "aggregation": "macro_per_warm_user",
+    "cold_user_policy": "exclude_and_report",
+    "cold_item_policy": "retain_as_misses",
+    "relevance": "all_heldout_interactions_binary"
+  },
+  "timings_seconds": {
+    "load_check_and_binary_matrix": 9.409734899993055,
+    "total": 49.62840350001352
+  },
+  "runs": [
+    {
+      "id": "day2_mostpopular_W0",
+      "configuration": {
+        "model": "mostpopular",
+        "weight": "W0",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "day2_mostpopular_W0",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "day2_mostpopular_W0",
+          "model": "mostpopular",
+          "weight": "W0"
+        },
+        "missing_duration_policy": "binary",
+        "dtype_similarity": "not_applicable",
+        "similarity": "binary_interaction_counts",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink",
+          "alpha",
+          "power",
+          "filter_order"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "quantiles": {
+          "0.1": 1.0,
+          "0.5": 1.0,
+          "0.9": 1.0,
+          "0.99": 1.0
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.3510846022236094,
+        "recall@20": 0.4580450757176811,
+        "ndcg@10": 0.19367069932448325,
+        "ndcg@20": 0.2232650307270953,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.03517994338859685,
+        "item_group_metrics": {
+          "groups": {
+            "n_lt_30": {
+              "catalog_items": 599,
+              "relevant_interactions": 516,
+              "hits@10": 0,
+              "hits@20": 0,
+              "recall@10": 0.0,
+              "recall@20": 0.0,
+              "coverage_at_max_k": 0.0
+            },
+            "n_30_99": {
+              "catalog_items": 530,
+              "relevant_interactions": 2395,
+              "hits@10": 0,
+              "hits@20": 0,
+              "recall@10": 0.0,
+              "recall@20": 0.0,
+              "coverage_at_max_k": 0.0
+            },
+            "n_ge_100": {
+              "catalog_items": 1344,
+              "relevant_interactions": 113393,
+              "hits@10": 25297,
+              "hits@20": 35421,
+              "recall@10": 0.22309137248331026,
+              "recall@20": 0.31237377968657676,
+              "coverage_at_max_k": 0.06473214285714286
+            }
+          },
+          "ranking_universe": "full_training_catalog",
+          "recall_aggregation": "micro_relevant_interactions_of_evaluated_warm_users",
+          "coverage_denominator": "training_catalog_items_in_group",
+          "ungrouped_relevant_interactions": 10
+        }
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.3780409999890253,
+        "fit": 0.01808599999640137,
+        "evaluate": 14.885272099985741,
+        "total": 15.378667799988762
+      },
+      "per_user_artifact": {
+        "file": "day2_integration_smoke_users/day2_mostpopular_W0.json",
+        "sha256": "b3276fd78ee24bf174ecb2479bbd1681404860c79dde0b2add0db617a75f5ab8",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      }
+    },
+    {
+      "id": "day2_turbocf_W1_EPS_linear",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W1_EPS",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 1,
+        "w1_floor": 0.05,
+        "id": "day2_turbocf_W1_EPS_linear",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "day2_turbocf_W1_EPS_linear",
+          "model": "turbocf",
+          "weight": "W1_EPS",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 1,
+          "w1_floor": 0.05
+        },
+        "missing_duration_policy": "global_training_median_then_transform",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05000000074505806,
+        "max": 9.589061737060547,
+        "mean": 1.8594160364393455,
+        "std": 1.2821119980595588,
+        "quantiles": {
+          "0.1": 0.27510330080986023,
+          "0.5": 1.686398983001709,
+          "0.9": 3.633190631866455,
+          "0.99": 6.089594202041628
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.5837938884975221,
+        "recall@20": 0.6530802958682765,
+        "ndcg@10": 0.42655014215541387,
+        "ndcg@20": 0.446741642516304,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.549939344925192,
+        "item_group_metrics": {
+          "groups": {
+            "n_lt_30": {
+              "catalog_items": 599,
+              "relevant_interactions": 516,
+              "hits@10": 25,
+              "hits@20": 37,
+              "recall@10": 0.04844961240310078,
+              "recall@20": 0.07170542635658915,
+              "coverage_at_max_k": 0.4557595993322204
+            },
+            "n_30_99": {
+              "catalog_items": 530,
+              "relevant_interactions": 2395,
+              "hits@10": 117,
+              "hits@20": 159,
+              "recall@10": 0.0488517745302714,
+              "recall@20": 0.06638830897703549,
+              "coverage_at_max_k": 0.44716981132075473
+            },
+            "n_ge_100": {
+              "catalog_items": 1344,
+              "relevant_interactions": 113393,
+              "hits@10": 42324,
+              "hits@20": 51381,
+              "recall@10": 0.3732505533851296,
+              "recall@20": 0.4531232086636741,
+              "coverage_at_max_k": 0.6324404761904762
+            }
+          },
+          "ranking_universe": "full_training_catalog",
+          "recall_aggregation": "micro_relevant_interactions_of_evaluated_warm_users",
+          "coverage_denominator": "training_catalog_items_in_group",
+          "ungrouped_relevant_interactions": 10
+        }
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 0.45133420001366176,
+        "fit": 1.1247580000199378,
+        "evaluate": 22.78720570000587,
+        "total": 24.575979400018696,
+        "graph_construction": 1.1134055999864358,
+        "filtering": 0.00862740000593476,
+        "scoring": 7.228076099941973,
+        "evaluation_excluding_scoring": 15.559129600063898
+      },
+      "per_user_artifact": {
+        "file": "day2_integration_smoke_users/day2_turbocf_W1_EPS_linear.json",
+        "sha256": "8bd8054c89c72466477f9c339aa1c157964d907f80818ef0b852a646cc5dab57",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      }
+    }
+  ],
+  "item_group_definition": {
+    "fitted_on": "observed_training_durations_including_zero",
+    "bands": [
+      "n<30",
+      "30<=n<100",
+      "n>=100"
+    ],
+    "catalog_items": {
+      "n_lt_30": 599,
+      "n_30_99": 530,
+      "n_ge_100": 1344
+    },
+    "assignment_sha256": "fce768cb911c8e726d3943a10cb2ffa312ef779ebad1f6c0168672bab6989909"
+  },
+  "cache_policy": "one active weighted matrix and graph with polynomial powers; evict on key change"
+}

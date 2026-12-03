@@ -19,10 +19,11 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The existing suite contains 45 tests, including parsing, leakage/duplicates,
+The current suite contains 76 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
-privacy checks, an installed CLI invocation from a temporary directory, and 12
-Turbo-CF parameter/reference cases. Dataset-like test files are small synthetic
+privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
+benchmark failure paths, planning-only grids and independent Turbo-CF calculations.
+Dataset-like test files are small synthetic
 fixtures; they are not the held-out CPGRec test split.
 
 ## Experiment records
@@ -39,8 +40,10 @@ cold-target counts, weight distributions, metrics and phase timings. Weight-cach
 reuse is recorded. Configuration data paths are relative to the configuration file.
 Scientific definitions are centralized in [the protocol](EXPERIMENT_PROTOCOL.md).
 
-These are existing measured validation results, not a tuned final study. Their
-wall times were not isolated hardware benchmarks, and peak memory was not measured.
+These are historical measured validation results, not a tuned final study. Their
+wall times were not isolated hardware benchmarks and their source hashes identify
+the earlier implementation. Preserve them rather than silently replacing them
+after source changes. New December 3 benchmark records are separate artifacts.
 The historical data audit includes all-split integrity statistics; the validation
 runner opens only training and validation files and offers no test-split option.
 
@@ -71,4 +74,6 @@ Markdown and TOML use explicit LF rules.
 The submitted proposal is retained unchanged; its checksum and pinned Turbo-CF
 reference provenance are specified in the protocol and `turbocf_reference.json`.
 Other operating systems/Python versions, published benchmark replication, peak
-memory, iALS, group/sensitivity analyses and significance remain unverified work.
+memory across a full sweep, iALS, group/sensitivity effects and significance remain
+unverified work. The Windows cost profiler measures actual worker peak working
+set and samples private memory; units and scope are recorded in each result.

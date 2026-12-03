@@ -4,23 +4,42 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from scipy import sparse
+import hashlib
+import json
 
 
 def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
              users: pd.Index, items: pd.Index, *, seen_matrix: sparse.csr_matrix,
-             k_values=(10, 20), batch_size=256) -> dict:
+             k_values=(10, 20), batch_size=256, return_per_user=False,
+             item_groups: dict[str, set] | None = None) -> dict:
     if not k_values or any(not isinstance(k, int) or k <= 0 for k in k_values):
         raise ValueError('k_values must contain positive integers')
     if not isinstance(batch_size, int) or batch_size < 1:
         raise ValueError('batch_size must be a positive integer')
     k_values = tuple(sorted(set(k_values)))
     shape = (len(users), len(items))
+    catalog = set(items)
     if not len(items) or train_matrix.shape != shape or seen_matrix.shape != shape:
         raise ValueError('Nonempty catalog and matching history/mask/mapping shapes required')
     relevant = {}
     for user, item in zip(holdout.user_id, holdout.item_id):
         relevant.setdefault(user, set()).add(item)
-    user_ids = list(relevant)
+    # This ordering is independent of holdout row order, model, and batch size.
+    user_ids = [u for u in users if u in relevant]
+    cold_users_total = len(set(relevant) - set(users))
+    cohort = {'count': len(user_ids), 'index_definition': 'zero_based_ascending_training_row_among_warm_validation_users',
+              'sha256': hashlib.sha256(json.dumps(list(map(str, user_ids)), separators=(',', ':')).encode()).hexdigest()}
+    user_values = {'evaluation_index': []}
+    user_values.update({f'{metric}@{k}': [] for metric in ('recall', 'ndcg') for k in k_values})
+    group_metrics = None
+    if item_groups is not None:
+        all_members = [item for members in item_groups.values() for item in members]
+        if len(all_members) != len(set(all_members)) or set(all_members) != set(items):
+            raise ValueError('Item groups must partition the full training catalog')
+        group_metrics = {name: {'catalog_items': len(members), 'relevant_interactions': 0,
+                               **{f'hits@{k}': 0 for k in k_values}}
+                         for name, members in item_groups.items()}
+    ungrouped = 0
     cold_users = n_eval = 0
     per_user = {f'{metric}@{k}': [] for metric in ('recall', 'ndcg') for k in k_values}
     recommended = set()
@@ -48,20 +67,45 @@ def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
             truth = relevant[user]
             hits = np.array([item in truth for item in predicted], dtype=float)
             n_eval += 1
+            user_values['evaluation_index'].append(n_eval - 1)
             recommended.update(predicted.tolist())
             for k in k_values:
-                per_user[f'recall@{k}'].append(float(hits[:k].sum()) / len(truth))
+                recall = float(hits[:k].sum()) / len(truth)
+                per_user[f'recall@{k}'].append(recall)
                 discounts = 1 / np.log2(np.arange(2, min(k, len(hits)) + 2))
                 dcg = float((hits[:k] * discounts).sum())
                 ideal = float((1 / np.log2(np.arange(2, min(k, len(truth)) + 2))).sum())
                 per_user[f'ndcg@{k}'].append(dcg / ideal)
+                if return_per_user:
+                    user_values[f'recall@{k}'].append(recall)
+                    user_values[f'ndcg@{k}'].append(dcg / ideal)
+            if group_metrics is not None:
+                ungrouped += len(truth - catalog)
+                for name, members in item_groups.items():
+                    group_truth = truth & members
+                    group_metrics[name]['relevant_interactions'] += len(group_truth)
+                    for k in k_values:
+                        group_metrics[name][f'hits@{k}'] += sum(item in group_truth for item in predicted[:k])
     result = {key: float(np.mean(values)) if values else None for key, values in per_user.items()}
     warm = holdout.user_id.isin(users)
     cold_items = ~holdout.item_id.isin(items)
-    result.update(evaluated_users=n_eval, cold_users_excluded=cold_users,
+    result.update(evaluated_users=n_eval, cold_users_excluded=cold_users_total,
                   heldout_interactions=int(len(holdout)),
                   evaluated_heldout_interactions=int(warm.sum()),
                   cold_items_counted_as_misses=int((warm & cold_items).sum()),
                   cold_item_interactions_total=int(cold_items.sum()),
                   coverage_at_max_k=len(recommended) / len(items))
+    if return_per_user:
+        result.update(per_user=user_values, cohort=cohort)
+    if group_metrics is not None:
+        for name, group in group_metrics.items():
+            denominator = group['relevant_interactions']
+            for k in k_values:
+                group[f'recall@{k}'] = group[f'hits@{k}'] / denominator if denominator else None
+            group['coverage_at_max_k'] = len(recommended & item_groups[name]) / group['catalog_items'] if group['catalog_items'] else None
+        result['item_group_metrics'] = {'groups': group_metrics,
+            'ranking_universe': 'full_training_catalog',
+            'recall_aggregation': 'micro_relevant_interactions_of_evaluated_warm_users',
+            'coverage_denominator': 'training_catalog_items_in_group',
+            'ungrouped_relevant_interactions': ungrouped}
     return result

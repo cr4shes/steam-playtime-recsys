@@ -5,29 +5,35 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-VARIANTS = ('W0', 'W1', 'W1_CAL', 'W2', 'W3')
+VARIANTS = ('W0', 'W1', 'W1_EPS', 'W1_CAL', 'W2', 'W3')
 
 
 def weights(train: pd.DataFrame, variant: str = 'W0', *, c: float = 60.0,
-            lam: float = 15.0, eps: float = 0.05) -> np.ndarray:
+            lam: float = 15.0, eps: float = 0.05, floor: float = 0.05) -> np.ndarray:
     if variant not in VARIANTS:
         raise ValueError(f'Unknown weight variant: {variant}')
     if not np.isfinite([c, lam, eps]).all() or c <= 0 or lam < 0 or not 0 < eps < 1:
         raise ValueError('Require finite c>0, lambda>=0 and 0<epsilon<1')
+    with np.errstate(over='ignore', under='ignore'):
+        stored_floor = np.float32(floor)
+    if not np.isfinite(floor) or not np.isfinite(stored_floor) or stored_floor <= 0:
+        raise ValueError('W1_EPS floor must be finite and strictly positive')
     minutes = pd.to_numeric(train['playtime_minutes'], errors='raise').to_numpy(dtype=float)
     observed = ~np.isnan(minutes)
     if not np.isfinite(minutes[observed]).all() or (minutes[observed] < 0).any():
         raise ValueError('Observed durations must be finite and nonnegative')
     if variant == 'W0':
         return np.ones(len(train), dtype=np.float32)
-    if variant in ('W1', 'W1_CAL'):
+    if variant in ('W1', 'W1_EPS', 'W1_CAL'):
         # Preserve proposal W1 exactly; zero-minute ownership has zero graph weight.
         # A separate binary mask retains ownership even when this graph edge is zero.
         if not observed.any():
-            value = 1.0 if variant == 'W1' else eps + (1 - eps) * 0.5
+            value = eps + (1 - eps) * 0.5 if variant == 'W1_CAL' else max(1.0, floor) if variant == 'W1_EPS' else 1.0
             return np.full(len(train), value, dtype=np.float32)
         median = float(np.median(minutes[observed]))
         raw = np.log1p(np.where(observed, minutes, median) / c)
+        if variant == 'W1_EPS':
+            raw = np.maximum(raw, floor)
         if variant == 'W1_CAL':
             target = eps + (1 - eps) * 0.5  # W2's training mean, including neutral missing rows
             mean = float(raw.mean())

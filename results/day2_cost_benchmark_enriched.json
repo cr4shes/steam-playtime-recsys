@@ -1,0 +1,385 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-12-03T14:18:42.372678+00:00",
+  "purpose": "Fixed declared validation experiments; no test evaluation or automatic selection",
+  "requested_configuration": {
+    "data_dir": "../data/raw/cpgrec_steam",
+    "evaluation": {
+      "k_values": [
+        10,
+        20
+      ],
+      "batch_size": 256,
+      "save_per_user": true,
+      "item_groups": true
+    },
+    "runs": [
+      {
+        "id": "day2_W3_cubic_enriched",
+        "model": "turbocf",
+        "weight": "W3",
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05
+      }
+    ]
+  },
+  "configuration_sha256": "90b3a87bd3234a9102b1a46b8852b8457639e535b3494c355f014ab2d97e51af",
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "9067018e2a76c1765b6a2ba5cb1af639af10662afb3690480c66fba5bdd1645d",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "2a107f6b729643bd13864fcedcd4a32682d709a7a8715055948b82a32d1a1bde",
+    "grouping.py": "1ce750e9649472bf68209ae444b89974acd8338512684eed99cf8081910d1eda",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "privacy.py": "e287e9fc6fc49ccd151545b581166e758140c763073d814d32c98f89ad7666a8",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "1d62d9e70bb12e26df5f32e43fec05c25df97d78f124eb4a963ce9499c7b751a",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "ceb28e988190e4f05e4ce6d8de28bd387a1059160acecd129553a070700fb0b6",
+    "weighting.py": "49b08105293dd0e88bf87b73faeea2a41141e32ca198010f0c01303d9825162a"
+  },
+  "code_revision": {
+    "head": "5e78b5bcb0633b09b983c5be9cd512ff2138f007",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "packages": {
+      "steam-playtime-recsys": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2"
+    }
+  },
+  "data": {
+    "train_users": 149377,
+    "train_items": 2473,
+    "train_interactions": 3608947,
+    "valid_users": 50000,
+    "valid_interactions": 116314,
+    "train_missing_durations": 1314514,
+    "integrity": {
+      "duplicates": {
+        "train": 0,
+        "valid": 0
+      },
+      "negative_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "nonfinite_durations": {
+        "train": 0,
+        "valid": 0
+      },
+      "blank_identifiers": {
+        "train": 0,
+        "valid": 0
+      },
+      "pair_overlap": {
+        "train&valid": 0
+      },
+      "cold_user_counts": {
+        "valid": 0
+      },
+      "cold_item_interactions": {
+        "valid": 10
+      },
+      "cold_user_interactions": {
+        "valid": 0
+      },
+      "cold_item_counts": {
+        "valid": 9
+      },
+      "ok": true
+    },
+    "parse": {
+      "train": {
+        "split": "train",
+        "game_lines": 149377,
+        "time_lines": 217872,
+        "game_file_truncated": true,
+        "time_file_truncated": true,
+        "kept_users": 149377,
+        "mismatched_lines": 0,
+        "unpaired_lines": 68495,
+        "bad_duration_tokens": 0,
+        "notes": [
+          "file ends without a newline: last line dropped as cut off",
+          "68495 complete lines in the longer file have no partner and are dropped"
+        ]
+      },
+      "valid": {
+        "split": "valid",
+        "game_lines": 50000,
+        "time_lines": 50000,
+        "game_file_truncated": false,
+        "time_file_truncated": false,
+        "kept_users": 50000,
+        "mismatched_lines": 0,
+        "unpaired_lines": 0,
+        "bad_duration_tokens": 0,
+        "notes": []
+      }
+    }
+  },
+  "mapping": {
+    "order": "first_occurrence_in_training",
+    "users_sha256": "f220a71360682bd0bc105df63f92697db6595a3596d064a7affd26559d855864",
+    "items_sha256": "1ef0ecd29b1c7196c2d2d725b6166e8f71ecafe85930264b4c68f1fa6887311e"
+  },
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": true,
+    "split": "valid",
+    "candidate_catalog": "all_training_items",
+    "seen_mask": "independent_binary_training_ownership",
+    "tie_break": "stable_training_catalog_order",
+    "aggregation": "macro_per_warm_user",
+    "cold_user_policy": "exclude_and_report",
+    "cold_item_policy": "retain_as_misses",
+    "relevance": "all_heldout_interactions_binary"
+  },
+  "timings_seconds": {
+    "load_check_and_binary_matrix": 10.181485500012059,
+    "total": 30.903645400016103
+  },
+  "runs": [
+    {
+      "id": "day2_W3_cubic_enriched",
+      "configuration": {
+        "model": "turbocf",
+        "weight": "W3",
+        "n_neighbors": 30,
+        "shrink": 10.0,
+        "c_minutes": 60.0,
+        "lambda": 15.0,
+        "epsilon": 0.05,
+        "weight_scale": 1.0,
+        "adjust_shrink_for_scale": false,
+        "alpha": 0.5,
+        "power": 1.0,
+        "filter_order": 3,
+        "w1_floor": 0.05,
+        "id": "day2_W3_cubic_enriched",
+        "w1_calibration_factor": 1.0,
+        "dtype_weights": "float32",
+        "dtype_gram": "float64",
+        "all_duration_statistics_fit_on": "train",
+        "requested": {
+          "id": "day2_W3_cubic_enriched",
+          "model": "turbocf",
+          "weight": "W3",
+          "alpha": 0.5,
+          "power": 1.0,
+          "filter_order": 3,
+          "c_minutes": 60.0,
+          "lambda": 15.0,
+          "epsilon": 0.05
+        },
+        "missing_duration_policy": "neutral_percentile_0.5",
+        "dtype_similarity": "float64",
+        "similarity": "degree_normalized_gram_elementwise_power",
+        "neighbor_pruning": "none",
+        "unused_parameters": [
+          "n_neighbors",
+          "shrink"
+        ]
+      },
+      "weight_distribution": {
+        "count": 3608947,
+        "min": 0.05003667250275612,
+        "max": 0.9999898672103882,
+        "mean": 0.5240637526335644,
+        "std": 0.2177426211991725,
+        "quantiles": {
+          "0.1": 0.19976353645324707,
+          "0.5": 0.5249999761581421,
+          "0.9": 0.8478283643722534,
+          "0.99": 0.9837898063659668
+        },
+        "zero_count": 0
+      },
+      "weight_support": {
+        "training_interactions": 3608947,
+        "graph_interactions": 3608947,
+        "zero_duration_interactions": 59483,
+        "zero_duration_zero_weights": 0,
+        "missing_duration_interactions": 1314514
+      },
+      "zero_weight_users": 0,
+      "zero_weight_items": 0,
+      "weights_reused_from_cache": false,
+      "metrics": {
+        "recall@10": 0.6034527533841846,
+        "recall@20": 0.6777522852798619,
+        "ndcg@10": 0.454489661969049,
+        "ndcg@20": 0.47649039909073615,
+        "evaluated_users": 50000,
+        "cold_users_excluded": 0,
+        "heldout_interactions": 116314,
+        "evaluated_heldout_interactions": 116314,
+        "cold_items_counted_as_misses": 10,
+        "cold_item_interactions_total": 10,
+        "coverage_at_max_k": 0.5491306105944197,
+        "item_group_metrics": {
+          "groups": {
+            "n_lt_30": {
+              "catalog_items": 599,
+              "relevant_interactions": 516,
+              "hits@10": 33,
+              "hits@20": 41,
+              "recall@10": 0.06395348837209303,
+              "recall@20": 0.07945736434108527,
+              "coverage_at_max_k": 0.4323873121869783
+            },
+            "n_30_99": {
+              "catalog_items": 530,
+              "relevant_interactions": 2395,
+              "hits@10": 173,
+              "hits@20": 229,
+              "recall@10": 0.0722338204592902,
+              "recall@20": 0.09561586638830898,
+              "coverage_at_max_k": 0.4490566037735849
+            },
+            "n_ge_100": {
+              "catalog_items": 1344,
+              "relevant_interactions": 113393,
+              "hits@10": 44939,
+              "hits@20": 55162,
+              "recall@10": 0.3963119416542467,
+              "recall@20": 0.48646741862372456,
+              "coverage_at_max_k": 0.640625
+            }
+          },
+          "ranking_universe": "full_training_catalog",
+          "recall_aggregation": "micro_relevant_interactions_of_evaluated_warm_users",
+          "coverage_denominator": "training_catalog_items_in_group",
+          "ungrouped_relevant_interactions": 10
+        }
+      },
+      "cache": {
+        "matrix_reused": false,
+        "graph_reused": false,
+        "polynomial_square_reused": false
+      },
+      "timings_seconds": {
+        "prepare_weights_and_matrix": 2.1514977000188082,
+        "fit": 1.6169706000073347,
+        "evaluate": 16.41991510000662,
+        "total": 20.42210380002507,
+        "graph_construction": 1.1624374999955762,
+        "filtering": 0.4507240999955684,
+        "scoring": 1.3279627999290824,
+        "evaluation_excluding_scoring": 15.091952300077537
+      },
+      "per_user_artifact": {
+        "file": "day2_cost_benchmark_enriched_users/day2_W3_cubic_enriched.json",
+        "sha256": "d898a89e5e38dc3ddc1f8be2529636c700f022989236802cf19f5258557a0cb2",
+        "cohort": {
+          "count": 50000,
+          "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+          "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+        }
+      }
+    }
+  ],
+  "item_group_definition": {
+    "fitted_on": "observed_training_durations_including_zero",
+    "bands": [
+      "n<30",
+      "30<=n<100",
+      "n>=100"
+    ],
+    "catalog_items": {
+      "n_lt_30": 599,
+      "n_30_99": 530,
+      "n_ge_100": 1344
+    },
+    "assignment_sha256": "fce768cb911c8e726d3943a10cb2ffa312ef779ebad1f6c0168672bab6989909"
+  },
+  "cache_policy": "one active weighted matrix and graph with polynomial powers; evict on key change",
+  "benchmark": {
+    "worker_wall_seconds": 30.978748099994846,
+    "phase_seconds": {
+      "graph_construction": 1.1624374999955762,
+      "filtering": 0.4507240999955684,
+      "scoring": 1.3279627999290824,
+      "evaluation_excluding_scoring": 15.091952300077537
+    },
+    "prediction_batches": 196,
+    "os_memory": {
+      "peak_working_set_bytes": 854712320,
+      "working_set_bytes": 385368064,
+      "private_bytes": 1125036032,
+      "peak_pagefile_usage_bytes": 1595572224
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "memory_definition": "Windows GetProcessMemoryInfo absolute process peak working set, bytes",
+    "external_reference": {
+      "seconds_approximately": 28,
+      "memory_MB_approximately": 851,
+      "verified_locally": false
+    },
+    "resource_gate": {
+      "passed": true,
+      "failure_reason": null,
+      "worker_exit_code": 0,
+      "timeout_seconds": 120,
+      "memory_ceiling_bytes": 4294967296,
+      "parent_wall_seconds": 34.04622339998605,
+      "sampled_peak_private_bytes": 1595527168,
+      "machine_memory_before": {
+        "total_physical_bytes": 33667375104,
+        "available_physical_bytes": 12504440832
+      },
+      "sample_interval_seconds": 0.05,
+      "monitored_actual_worker": true,
+      "monitoring_error": null
+    }
+  }
+}

@@ -25,6 +25,11 @@ log-scaled weights.
 | W2 | game-relative mid-rank percentile (as in SCGRec, WWW 2022) |
 | W3 | shrinkage-stabilized game-relative percentile (proposed) |
 
+Sensitivity variant `W1_EPS` applies a declared positive floor to original W1.
+Original W1 remains the primary logarithmic baseline. `W1_CAL` remains a separate
+scale control; it is excluded from the Turbo-CF filter sweep because a constant
+positive rescaling leaves the normalized graph/rankings unchanged in exact arithmetic.
+
 Baselines: MostPop, binary Turbo-CF, implicit ALS. Metrics: Recall@10/20 and NDCG@10/20 over the
 full catalog with a binary seen-item mask, plus coverage, tail share and paired significance tests.
 
@@ -39,8 +44,10 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Data contract checks: duplicates, leakage, negative durations ([`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md)) | implemented and tested |
 | Data audit reproducing key dataset statistics in the proposal ([`reports/data_audit.md`](reports/data_audit.md)) | recorded |
 | Full-catalog evaluator, MostPopular and ItemKNN | implemented; train/validation-only runner |
-| W0–W3 and separate W1_CAL scale control | implemented and tested |
+| W0–W3, W1_EPS sensitivity and separate W1_CAL scale control | implemented and tested |
 | Turbo-CF | CPU equations and three filters independently checked; validation smoke configuration available |
+| Per-user metrics and observed-playtime item groups | implemented; pseudonymous indices and full-catalog group metrics |
+| Controlled filter sweep | equal-budget plan prepared; grid execution disabled pending per-run resource guards |
 | iALS baseline and second-backbone check | planned |
 | Sensitivity analyses, significance tests, demo | planned |
 
@@ -91,6 +98,18 @@ See [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md),
 MostPopular is binary interaction count. ItemKNN is an additional diagnostic
 baseline, not Turbo-CF. W1 is the proposal's original `log(1 + minutes/c)`;
 `W1_CAL` is a separately named training-mean calibration. Neither adds epsilon to W1.
+`W1_EPS` uses `max(log(1 + minutes/c), w1_floor)` with default floor 0.05.
+Zero-duration graph weights are zero under W1 and positive under W1_EPS; both use
+the same separate binary ownership mask and training-median missing-duration policy.
+
+New validation configs may set `save_per_user` and `item_groups` in `evaluation`.
+Indexed metric sidecars contain no raw user identifiers; pair models only after
+checking identical cohort and input hashes. See [the protocol](docs/EXPERIMENT_PROTOCOL.md).
+The planning command performs no data loading or experiments:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m gamerel.sweep --config configs/day2_filter_sweep.json
+```
 
 ## Repository layout
 
@@ -106,7 +125,7 @@ docs/             approved proposal, data contract, protocol, reproduction guide
 
 ## Course timeline
 
-Proposal Nov 4 · Intermediate report (postponed, new date to be announced) · Demo, presentation
+Proposal Nov 4 · Intermediate report December 11, 2026 · Demo, presentation
 and all code Dec 23 · Presentations Dec 23–30 · Final report Jan 2.
 
 ## References

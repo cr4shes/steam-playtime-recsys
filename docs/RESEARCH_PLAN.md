@@ -2,7 +2,7 @@
 
 This is a prospective experimental protocol, not a record of completed runs.
 Proposal v5 remains the scientific specification. The intermediate report has
-been postponed; its replacement date is unconfirmed.
+been rescheduled to December 11, 2026.
 
 ## Profile before searching
 
@@ -31,8 +31,9 @@ silently dropping runs or giving variants different search budgets.
 
 Fix alpha=0.5, power=1, c=60 minutes, lambda=15, epsilon=0.05 and batch size 256.
 Compare filters {1,2,3} for each primary variant W0, W1, W2 and W3: exactly three
-configurations per variant. Include the explicitly named W1_CAL scale-control arm
-with the same three configurations, for 15 sweep runs in total. The sizing run
+configurations per variant. Include W1_EPS as a separately labelled sensitivity arm
+with the same three configurations, for 15 sweep runs in total. W1_CAL is omitted
+because positive constant rescaling preserves Turbo-CF rankings. The sizing run
 does not add a hyperparameter choice or justify favoring one variant.
 
 Use validation NDCG@20 to select a filter, with the lower filter number breaking
@@ -44,8 +45,16 @@ Their numerical handling and the other weights are defined once in
 
 Save complete configurations, source/input/mapping hashes, environment, durations,
 memory observations and results. Keep private per-user outputs outside public
-artifacts. Record failures explicitly and preserve negative results. Aggregate
+artifacts when they contain raw identifiers or lookup mappings. Stable-index
+metric arrays may be committed as pseudonymous numerical evidence. Record failures
+explicitly and preserve negative results. Aggregate
 differences alone are not significance evidence.
+
+The grid expansion and load-once/caching infrastructure are prepared. The sweep
+CLI defaults to planning only and refuses `--execute` until per-configuration
+timeout/memory enforcement is integrated. No full grid is launched in the
+December 3 implementation task. A limited integration smoke checks output
+alignment and group reporting; it is not a tuning study.
 
 ## Remaining research
 

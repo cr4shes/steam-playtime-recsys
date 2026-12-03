@@ -6,6 +6,10 @@ import hashlib
 import importlib.metadata
 import json
 import platform
+import os
+import re
+import subprocess
+import copy
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -18,6 +22,7 @@ from .evaluation import evaluate
 from .models import ItemKNN, MostPopular
 from .turbocf import TurboCF
 from .weighting import VARIANTS, weight_summary, weights
+from .grouping import observed_playtime_groups
 
 
 def sha256(path: Path) -> str:
@@ -42,20 +47,21 @@ def _effective_runs(config):
     defaults = {'model': 'itemknn', 'weight': 'W0', 'n_neighbors': 30, 'shrink': 10.0,
                 'c_minutes': 60.0, 'lambda': 15.0, 'epsilon': 0.05,
                 'weight_scale': 1.0, 'adjust_shrink_for_scale': False,
-                'alpha': 0.5, 'power': 1.0, 'filter_order': 1}
+                'alpha': 0.5, 'power': 1.0, 'filter_order': 1, 'w1_floor': 0.05}
     for row in requested:
         _check_keys(row, {*defaults, 'id'}, 'run')
         run = {**defaults, **row}
         identifier = run.get('id')
-        if not isinstance(identifier, str) or not identifier or identifier in ids:
-            raise ValueError('Every run needs a unique nonempty string id')
-        ids.add(identifier)
+        reserved = {'con', 'prn', 'aux', 'nul'} | {f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10)}
+        if not isinstance(identifier, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,79}', identifier) or identifier.casefold() in ids or identifier.casefold() in reserved:
+            raise ValueError('Run id must be unique and contain only safe filename characters')
+        ids.add(identifier.casefold())
         if run['model'] not in ('mostpopular', 'itemknn', 'turbocf') or run['weight'] not in VARIANTS:
             raise ValueError('Unsupported model or weight')
         if run['model'] == 'mostpopular' and (run['weight'] != 'W0' or run['weight_scale'] != 1):
             raise ValueError('MostPopular is defined using binary W0 ownership')
-        values = [run[key] for key in ('shrink', 'c_minutes', 'lambda', 'epsilon', 'weight_scale')]
-        if not np.isfinite(values).all() or run['weight_scale'] <= 0:
+        values = [run[key] for key in ('shrink', 'c_minutes', 'lambda', 'epsilon', 'weight_scale', 'w1_floor')]
+        if not np.isfinite(values).all() or run['weight_scale'] <= 0 or run['w1_floor'] <= 0:
             raise ValueError('Run parameters must be finite; weight_scale must be positive')
         ItemKNN(run['n_neighbors'], run['shrink'])  # validate before accessing data
         TurboCF(run['alpha'], run['power'], run['filter_order'])
@@ -72,19 +78,25 @@ def _effective_runs(config):
 def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) -> dict:
     _check_keys(config, {'data_dir', 'evaluation', 'runs'}, 'top-level')
     runs = _effective_runs(config)
-    evaluation = {'k_values': [10, 20], 'batch_size': 256, **config.get('evaluation', {})}
-    _check_keys(evaluation, {'k_values', 'batch_size'}, 'evaluation')
+    evaluation = {'k_values': [10, 20], 'batch_size': 256, 'save_per_user': False,
+                  'item_groups': False, **config.get('evaluation', {})}
+    _check_keys(evaluation, {'k_values', 'batch_size', 'save_per_user', 'item_groups'}, 'evaluation')
     ks = evaluation['k_values']; batch = evaluation['batch_size']
     if not isinstance(ks, list) or not ks or any(not isinstance(k, int) or k < 1 for k in ks):
         raise ValueError('k_values must be a nonempty list of positive integers')
     if not isinstance(batch, int) or batch < 1:
         raise ValueError('batch_size must be a positive integer')
+    if any(not isinstance(evaluation[key], bool) for key in ('save_per_user', 'item_groups')):
+        raise ValueError('save_per_user and item_groups must be boolean')
+    if evaluation['save_per_user'] and 20 not in ks:
+        raise ValueError('Per-user output requires Recall@20 and NDCG@20')
     if 'data_dir' not in config:
         raise ValueError('data_dir is required')
     data_dir = Path(base_dir) / config['data_dir']
     started = time.perf_counter()
     data = load_validation(data_dir)
     binary = matrix_from_train(data.train, data.users, data.items)
+    groups = observed_playtime_groups(data.train, data.items) if evaluation['item_groups'] else None
     load_seconds = time.perf_counter() - started
     input_files = []
     for split in ('train', 'valid'):
@@ -94,14 +106,18 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
     package_dir = Path(__file__).parent
     mapping_hash = lambda index: hashlib.sha256('\n'.join(map(str, index)).encode('utf-8')).hexdigest()
     result = {
-        'schema_version': 1,
+        'schema_version': 2,
         'created_utc': datetime.now(timezone.utc).isoformat(),
         'purpose': 'Fixed declared validation experiments; no test evaluation or automatic selection',
         'requested_configuration': config,
         'configuration_sha256': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
         'input_files': input_files,
         'source_sha256': {p.name: sha256(p) for p in sorted(package_dir.glob('*.py'))},
+        'code_revision': code_revision(base_dir),
         'environment': {'python': platform.python_version(), 'platform': platform.platform(),
+                        'cpu_count': os.cpu_count(), 'processor': platform.processor(),
+                        'thread_environment': {name: os.environ.get(name) for name in
+                                               ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS')},
                         'packages': {name: importlib.metadata.version(name) for name in
                                      ('steam-playtime-recsys', 'numpy', 'scipy', 'pandas')}},
         'data': {'train_users': len(data.users), 'train_items': len(data.items),
@@ -118,40 +134,64 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
                        'relevance': 'all_heldout_interactions_binary'},
         'timings_seconds': {'load_check_and_binary_matrix': load_seconds}, 'runs': [],
     }
-    cache = {}
+    if groups is not None:
+        assignments = [next(name for name, members in groups.items() if item in members) for item in data.items]
+        result['item_group_definition'] = {'fitted_on': 'observed_training_durations_including_zero',
+            'bands': ['n<30', '30<=n<100', 'n>=100'],
+            'catalog_items': {name: len(members) for name, members in groups.items()},
+            'assignment_sha256': hashlib.sha256(json.dumps(assignments, separators=(',', ':')).encode()).hexdigest()}
+    result['cache_policy'] = 'one active weighted matrix and graph with polynomial powers; evict on key change'
+    matrix_key = graph_key = None
+    matrix = graph = powers = None
+    dataset_identity = hashlib.sha256(json.dumps([input_files, result['mapping']], sort_keys=True).encode()).hexdigest()
     for run in runs:
+        model = None
         run_start = time.perf_counter()
-        key = (run['weight'], run['c_minutes'], run['lambda'], run['epsilon'])
-        cached = key in cache
+        key = (dataset_identity, run['weight'], run['c_minutes'], run['lambda'], run['epsilon'], run['w1_floor'], run['weight_scale'])
+        cached = key == matrix_key
         if not cached:
-            w = weights(data.train, key[0], c=key[1], lam=key[2], eps=key[3])
+            matrix = graph = powers = None
+            graph_key = None
+            w = weights(data.train, run['weight'], c=run['c_minutes'], lam=run['lambda'],
+                        eps=run['epsilon'], floor=run['w1_floor'])
             calibration = 1.0
             if run['weight'] == 'W1_CAL':
-                raw = weights(data.train, 'W1', c=key[1], lam=key[2], eps=key[3])
+                raw = weights(data.train, 'W1', c=run['c_minutes'], lam=run['lambda'], eps=run['epsilon'])
                 calibration = float(w.mean(dtype=float) / raw.mean(dtype=float))
-            cache[key] = (w, calibration)
-        base_weights, calibration = cache[key]
-        w = (base_weights * run['weight_scale']).astype(np.float32)
-        matrix = matrix_from_train(data.train, data.users, data.items, w)
+            w = (w * run['weight_scale']).astype(np.float32)
+            matrix = matrix_from_train(data.train, data.users, data.items, w)
+            matrix_key = key
         actual_shrink = run['shrink']
         if run['adjust_shrink_for_scale']:
             actual_shrink *= (calibration * run['weight_scale']) ** 2
         preparation_seconds = time.perf_counter() - run_start
         fit_start = time.perf_counter()
+        graph_reused = False
         if run['model'] == 'mostpopular':
             model = MostPopular().fit(binary)
         elif run['model'] == 'itemknn':
             model = ItemKNN(run['n_neighbors'], actual_shrink).fit(matrix)
         else:
-            model = TurboCF(run['alpha'], run['power'], run['filter_order']).fit(matrix)
+            model = TurboCF(run['alpha'], run['power'], run['filter_order'])
+            requested_graph = (key, run['alpha'], run['power'], 'float64')
+            graph_reused = requested_graph == graph_key
+            if graph_reused:
+                model.fit_from_graph(graph, powers)
+            else:
+                graph = powers = None
+                model.fit(matrix)
+                graph, powers, graph_key = model.graph, model.polynomial_cache_, requested_graph
         fit_seconds = time.perf_counter() - fit_start
         eval_start = time.perf_counter()
         metrics = evaluate(model, matrix, data.valid, data.users, data.items,
-                           seen_matrix=binary, k_values=ks, batch_size=batch)
+                           seen_matrix=binary, k_values=ks, batch_size=batch,
+                           return_per_user=evaluation['save_per_user'], item_groups=groups)
         eval_seconds = time.perf_counter() - eval_start
         actual = {**run, 'shrink': actual_shrink, 'w1_calibration_factor': calibration,
                   'dtype_weights': 'float32', 'dtype_gram': 'float64',
-                  'all_duration_statistics_fit_on': 'train'}
+                  'all_duration_statistics_fit_on': 'train',
+                  'requested': next(row for row in config['runs'] if row['id'] == run['id']),
+                  'missing_duration_policy': 'global_training_median_then_transform' if run['weight'] in ('W1', 'W1_EPS', 'W1_CAL') else 'neutral_percentile_0.5' if run['weight'] in ('W2', 'W3') else 'binary'}
         if run['model'] == 'itemknn':
             actual.update(dtype_similarity='float32',
                           similarity='weighted_column_cosine_with_additive_denominator_shrinkage',
@@ -164,13 +204,29 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
             actual.update(dtype_similarity='not_applicable', similarity='binary_interaction_counts',
                           neighbor_pruning='none',
                           unused_parameters=['n_neighbors', 'shrink', 'alpha', 'power', 'filter_order'])
+        user_metrics = None
+        if evaluation['save_per_user']:
+            user_metrics = {'cohort': metrics.pop('cohort'), 'values': metrics.pop('per_user')}
+        zero_duration = data.train.playtime_minutes.eq(0).to_numpy()
         row = {'id': run['id'], 'configuration': actual, 'weight_distribution': weight_summary(w),
+               'weight_support': {'training_interactions': len(data.train), 'graph_interactions': int(matrix.nnz),
+                                  'zero_duration_interactions': int(zero_duration.sum()),
+                                  'zero_duration_zero_weights': int((zero_duration & (w == 0)).sum()),
+                                  'missing_duration_interactions': int(data.train.playtime_minutes.isna().sum())},
                'zero_weight_users': int((np.asarray(matrix.sum(axis=1)).ravel() == 0).sum()),
                'zero_weight_items': int((np.asarray(matrix.sum(axis=0)).ravel() == 0).sum()),
                'weights_reused_from_cache': cached, 'metrics': metrics,
+               'cache': {'matrix_reused': cached, 'graph_reused': graph_reused,
+                         'polynomial_square_reused': bool(getattr(model, 'polynomial_square_reused_', False))},
                'timings_seconds': {'prepare_weights_and_matrix': preparation_seconds,
                                    'fit': fit_seconds, 'evaluate': eval_seconds,
                                    'total': time.perf_counter() - run_start}}
+        if user_metrics is not None:
+            row['user_metrics'] = user_metrics
+        if run['model'] == 'turbocf':
+            row['timings_seconds'].update(model.fit_timings_)
+            row['timings_seconds']['scoring'] = model.scoring_seconds_
+            row['timings_seconds']['evaluation_excluding_scoring'] = max(0, eval_seconds - model.scoring_seconds_)
         result['runs'].append(row)
         if progress:
             print(json.dumps({'id': run['id'], 'metrics': metrics, 'seconds': row['timings_seconds']['total']}), flush=True)
@@ -178,15 +234,57 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
     return result
 
 
+def code_revision(base_dir):
+    try:
+        command = ['git', '--no-optional-locks', '-C', str(Path(base_dir).resolve())]
+        head = subprocess.check_output([*command, 'rev-parse', 'HEAD'], stderr=subprocess.DEVNULL, text=True).strip()
+        status = subprocess.check_output([*command, 'status', '--porcelain=v1'], stderr=subprocess.DEVNULL, text=True)
+        return {'head': head, 'dirty': bool(status), 'source_hashes_are_authoritative': True}
+    except (OSError, subprocess.CalledProcessError):
+        return {'head': None, 'dirty': None, 'source_hashes_are_authoritative': True}
+
+
+def save_validation_result(result, output: Path):
+    """Save aligned anonymous arrays separately; never overwrite existing artifacts."""
+    result = copy.deepcopy(result)
+    output = Path(output)
+    sidecar_dir = output.parent / (output.stem + '_users')
+    targets = [sidecar_dir / (row['id'] + '.json') for row in result['runs'] if 'user_metrics' in row]
+    if output.exists() or any(target.exists() for target in targets):
+        raise FileExistsError('Result or user-metric artifact already exists')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    for row in result['runs']:
+        if 'user_metrics' not in row:
+            continue
+        anonymous = row.pop('user_metrics')
+        target = sidecar_dir / (row['id'] + '.json')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        payload = {'schema_version': 1, 'run_id': row['id'], 'user_count': row['metrics']['evaluated_users'],
+                   'cohort': anonymous['cohort'], 'configuration': row['configuration'],
+                   'input_files': result['input_files'], 'source_sha256': result['source_sha256'],
+                   'code_revision': result['code_revision'], 'environment': result['environment'],
+                   'policy': result['evaluation'], 'runtime_seconds': row['timings_seconds'],
+                   'aggregate_metrics': row['metrics'],
+                   'values': {key: anonymous['values'][key] for key in ('evaluation_index', 'recall@20', 'ndcg@20')}}
+        with target.open('x', encoding='utf-8') as stream:
+            json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
+            stream.write('\n')
+        row['per_user_artifact'] = {'file': target.relative_to(output.parent).as_posix(),
+                                    'sha256': sha256(target), 'cohort': anonymous['cohort']}
+    with output.open('x', encoding='utf-8') as stream:
+        json.dump(result, stream, indent=2, allow_nan=False); stream.write('\n')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.output.exists():
+        raise FileExistsError('Output already exists; choose a new path to preserve prior results')
     config = json.loads(args.config.read_text(encoding='utf-8'))
     result = run_validation(config, base_dir=args.config.resolve().parent, progress=True)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    save_validation_result(result, args.output)
     print(f'Saved {len(result["runs"])} validation runs to {args.output}')
 
 

@@ -1,0 +1,7 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10, 20], "batch_size": 256, "save_per_user": true, "item_groups": true},
+  "runs": [
+    {"id": "day2_W3_cubic_enriched", "model": "turbocf", "weight": "W3", "alpha": 0.5, "power": 1.0, "filter_order": 3, "c_minutes": 60.0, "lambda": 15.0, "epsilon": 0.05}
+  ]
+}
