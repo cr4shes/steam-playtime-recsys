@@ -71,11 +71,18 @@ No real held-out test evaluation is performed in this report preparation.
   These are validation observations, with no significance claim.
 - [Comparison verification](../reports/day3_verification.md) records resource
   limits, preserved diagnostic attempts and aligned external metric artifacts.
+- [Research fact sheet](../reports/dec04_fact_sheet.md) adds all six core paired
+  comparisons, user bootstrap intervals, exploratory Wilcoxon/effects, matched RQ2
+  target comparisons, three within-game shuffle controls, one W1_EPS sensitivity
+  and the explicitly approved least-popular-tercile Tail Share. All new arrays
+  remain private; aggregate evidence and artifact hashes are recorded.
 - Automated tests cover weights, metric denominators, output alignment, training
   group assignment, caching and small-reference filter calculations.
 
-**Pending:** paired significance, W1_EPS sensitivity, group-effect findings, iALS
-comparison and final interpretation. The
+**Pending:** confirmatory inference under a separately locked protocol, broader
+group-effect generalization, iALS comparison and final interpretation. Exploratory
+paired analysis, fixed-setting groups and a matched W1_EPS sensitivity are recorded
+in the fact sheet. The
 [primary declaration](../configs/day3_primary_sweep.json) has completed 12 runs;
 the earlier optional 15-configuration plan was not used for the primary table.
 Integration smoke results remain separate software checks. No broad search or

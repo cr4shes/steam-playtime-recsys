@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "scope": "exploratory_validation_after_filter_selection",
+  "primary_registry": {
+    "file": "day3_primary_comparison_1792mib.json",
+    "sha256": "032e1b7d0dba5f301ec1b77abec65048dd6b04f0b7d4767a5334efe64ce33a11"
+  },
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "mapping": {
+    "order": "first_occurrence_in_training",
+    "users_sha256": "f220a71360682bd0bc105df63f92697db6595a3596d064a7affd26559d855864",
+    "items_sha256": "1ef0ecd29b1c7196c2d2d725b6166e8f71ecafe85930264b4c68f1fa6887311e"
+  },
+  "cohort": {
+    "count": 50000,
+    "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+    "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+  },
+  "bootstrap_settings": {
+    "n_resamples": 10000,
+    "seed": 20261204,
+    "batch_size": 16
+  },
+  "code_revision": {
+    "head": "70f6fd125d2ffc3b1fceb6e1738890aeadd58849",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "packages": {
+      "steam-playtime-recsys": "0.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2"
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "d784b143fbec908a4d2c9f931cdde2a0af4e11a2d7fa1eba3c847c84dc2ab49a",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "32eb461db497dfb713c77c31754442051024b8a1d97f58fa3198844baa3f5cf5",
+    "grouping.py": "3f9832a60e45f5c358c8244a0b865efa66323050af03291f02fad9c6d10dad24",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "paired.py": "5cead940f2fe3ad9c1386d473800ffbe8106e50cc8fb2c95f619efb5e99202a2",
+    "privacy.py": "06a44c5a72f939d517b86cf455a6ea64a26b79986173ad8cc907e30f99a96903",
+    "research_analysis.py": "69519b122218e8ea7185715173d7609b89ef8f17f990169c855ec4f9af51337c",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "4c68b79df38d006c90c91c080de73a70cc933165c1ba842c30d2fe447e00560b",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "c0e4e8ec46660de796ba2666592e9722cc5ee4ee6828fc08871aac1340b3989b",
+    "weighting.py": "b70789abbe6ee282f9e309e37dc4053ae00c4e73ea1f3eee5321bf74f8cd5f9f"
+  },
+  "historical_core_source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "b989a29bfb40374ab584062755fb273c7616747363c0dcf9573d9f0e6346ddb0",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "2a107f6b729643bd13864fcedcd4a32682d709a7a8715055948b82a32d1a1bde",
+    "grouping.py": "1ce750e9649472bf68209ae444b89974acd8338512684eed99cf8081910d1eda",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "privacy.py": "06a44c5a72f939d517b86cf455a6ea64a26b79986173ad8cc907e30f99a96903",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "62e777336fb08b7e84f9209d59569e89722687c30c743be7a0a2b23de7a49210",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "2021c188f94fd5c7a754b2bbe6c7796d185d08644e42e04a4d0cca0eb212b017",
+    "weighting.py": "49b08105293dd0e88bf87b73faeea2a41141e32ca198010f0c01303d9825162a"
+  },
+  "rq1_pairs": [
+    {
+      "a": "W1",
+      "b": "W0",
+      "metric": "ndcg@20",
+      "n_users": 50000,
+      "mean_difference": -0.04304800107241664,
+      "improved": 10625,
+      "worsened": 17159,
+      "tied": 22216,
+      "mean_ci": {
+        "estimate": -0.04304800107241664,
+        "ci_low": -0.0449682005379061,
+        "ci_high": -0.041127358835563725,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.1979934468499115,
+      "rank_biserial": -0.30156579243327053,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 134794037.5,
+        "p": 0.0,
+        "log10_p": -413.8157106012463,
+        "zstatistic": -43.56249240680488,
+        "n_zero": 22216,
+        "n_nonzero": 27784,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.0
+      }
+    },
+    {
+      "a": "W1",
+      "b": "W0",
+      "metric": "recall@20",
+      "n_users": 50000,
+      "mean_difference": -0.03617606508171003,
+      "improved": 1848,
+      "worsened": 5825,
+      "tied": 42327,
+      "mean_ci": {
+        "estimate": -0.03617606508171003,
+        "ci_low": -0.03826232068709177,
+        "ci_high": -0.03407035668060378,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.1538285701023312,
+      "rank_biserial": -0.4941764971595515,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 7446051.0,
+        "p": 5.90957380541374e-310,
+        "log10_p": -309.22844383902253,
+        "zstatistic": -37.634303314962736,
+        "n_zero": 42327,
+        "n_nonzero": 7673,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 4.13670166378962e-309
+      }
+    },
+    {
+      "a": "W2",
+      "b": "W0",
+      "metric": "ndcg@20",
+      "n_users": 50000,
+      "mean_difference": -0.005675611428784846,
+      "improved": 10303,
+      "worsened": 9990,
+      "tied": 29707,
+      "mean_ci": {
+        "estimate": -0.005675611428784846,
+        "ci_low": -0.0068699034495215226,
+        "ci_high": -0.004496956480508288,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.041775959194821674,
+      "rank_biserial": -0.035715731712825556,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 99279367.5,
+        "p": 1.0479834915913135e-05,
+        "log10_p": -4.9796455585424315,
+        "zstatistic": -4.407028612032903,
+        "n_zero": 29707,
+        "n_nonzero": 20293,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 4.191933966365254e-05
+      }
+    },
+    {
+      "a": "W2",
+      "b": "W0",
+      "metric": "recall@20",
+      "n_users": 50000,
+      "mean_difference": -0.00115568355243561,
+      "improved": 1934,
+      "worsened": 1834,
+      "tied": 46232,
+      "mean_ci": {
+        "estimate": -0.00115568355243561,
+        "ci_low": -0.0025659064551924174,
+        "ci_high": 0.00022281169725132496,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.007374842846163471,
+      "rank_biserial": -0.02337864656300505,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 3467394.5,
+        "p": 0.21258975218937637,
+        "log10_p": -0.6724576743135343,
+        "zstatistic": -1.246475843815626,
+        "n_zero": 46232,
+        "n_nonzero": 3768,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.2568043263167613
+      }
+    },
+    {
+      "a": "W3",
+      "b": "W0",
+      "metric": "ndcg@20",
+      "n_users": 50000,
+      "mean_difference": -0.005837245921371484,
+      "improved": 10296,
+      "worsened": 10012,
+      "tied": 29692,
+      "mean_ci": {
+        "estimate": -0.005837245921371484,
+        "ci_low": -0.007033382790388905,
+        "ci_high": -0.004667968990235055,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.04298336505892581,
+      "rank_biserial": -0.037761667911290556,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 99215233.0,
+        "p": 3.1437742376166335e-06,
+        "log10_p": -5.50254864929858,
+        "zstatistic": -4.661195826474909,
+        "n_zero": 29692,
+        "n_nonzero": 20308,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 1.5718871188083168e-05
+      }
+    },
+    {
+      "a": "W3",
+      "b": "W0",
+      "metric": "recall@20",
+      "n_users": 50000,
+      "mean_difference": -0.0013087947565909321,
+      "improved": 1922,
+      "worsened": 1847,
+      "tied": 46231,
+      "mean_ci": {
+        "estimate": -0.0013087947565909321,
+        "ci_low": -0.0027075647373445582,
+        "ci_high": 6.882561903711975e-05,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.008335535754032952,
+      "rank_biserial": -0.02851223122034917,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 3450999.0,
+        "p": 0.12840216315838066,
+        "log10_p": -0.8914276597575485,
+        "zstatistic": -1.5204330904266021,
+        "n_zero": 46231,
+        "n_nonzero": 3769,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.2568043263167613
+      }
+    },
+    {
+      "a": "W2",
+      "b": "W1",
+      "metric": "ndcg@20",
+      "n_users": 50000,
+      "mean_difference": 0.03737238964363179,
+      "improved": 16670,
+      "worsened": 9279,
+      "tied": 24051,
+      "mean_ci": {
+        "estimate": 0.03737238964363179,
+        "ci_low": 0.035773456010607774,
+        "ci_high": 0.03898562120613904,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": 0.20396440628420012,
+      "rank_biserial": 0.3444182931526202,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 110363337.0,
+        "p": 0.0,
+        "log10_p": -503.6215427806741,
+        "zstatistic": -48.073537449665366,
+        "n_zero": 24051,
+        "n_nonzero": 25949,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.0
+      }
+    },
+    {
+      "a": "W2",
+      "b": "W1",
+      "metric": "recall@20",
+      "n_users": 50000,
+      "mean_difference": 0.03502038152927442,
+      "improved": 5575,
+      "worsened": 1405,
+      "tied": 43020,
+      "mean_ci": {
+        "estimate": 0.03502038152927442,
+        "ci_low": 0.03315831538424829,
+        "ci_high": 0.036837327603007675,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": 0.1658032353100182,
+      "rank_biserial": 0.5700533868227678,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 5237543.0,
+        "p": 0.0,
+        "log10_p": -373.165929521633,
+        "zstatistic": -41.359343154560165,
+        "n_zero": 43020,
+        "n_nonzero": 6980,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.0
+      }
+    },
+    {
+      "a": "W3",
+      "b": "W1",
+      "metric": "ndcg@20",
+      "n_users": 50000,
+      "mean_difference": 0.037210755151045154,
+      "improved": 16656,
+      "worsened": 9275,
+      "tied": 24069,
+      "mean_ci": {
+        "estimate": 0.037210755151045154,
+        "ci_low": 0.03560743535808536,
+        "ci_high": 0.03881978681649391,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": 0.203571514898841,
+      "rank_biserial": 0.3441743166419898,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 110251297.0,
+        "p": 0.0,
+        "log10_p": -502.5634890705445,
+        "zstatistic": -48.0228549063276,
+        "n_zero": 24069,
+        "n_nonzero": 25931,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.0
+      }
+    },
+    {
+      "a": "W3",
+      "b": "W1",
+      "metric": "recall@20",
+      "n_users": 50000,
+      "mean_difference": 0.0348672703251191,
+      "improved": 5553,
+      "worsened": 1399,
+      "tied": 43048,
+      "mean_ci": {
+        "estimate": 0.0348672703251191,
+        "ci_low": 0.03299838015872528,
+        "ci_high": 0.03666167502154453,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": 0.16543887493009388,
+      "rank_biserial": 0.5702562843037676,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 5193158.0,
+        "p": 0.0,
+        "log10_p": -371.93849029891504,
+        "zstatistic": -41.29099179940176,
+        "n_zero": 43048,
+        "n_nonzero": 6952,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.0
+      }
+    },
+    {
+      "a": "W3",
+      "b": "W2",
+      "metric": "ndcg@20",
+      "n_users": 50000,
+      "mean_difference": -0.00016163449258663974,
+      "improved": 391,
+      "worsened": 655,
+      "tied": 48954,
+      "mean_ci": {
+        "estimate": -0.00016163449258663974,
+        "ci_low": -0.0002640453746513993,
+        "ci_high": -6.1003920485342705e-05,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.013976688554144481,
+      "rank_biserial": -0.24236779581468312,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 207432.5,
+        "p": 1.1203437674258632e-11,
+        "log10_p": -10.95064869751852,
+        "zstatistic": -6.790127643391602,
+        "n_zero": 48954,
+        "n_nonzero": 1046,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 6.722062604555179e-11
+      }
+    },
+    {
+      "a": "W3",
+      "b": "W2",
+      "metric": "recall@20",
+      "n_users": 50000,
+      "mean_difference": -0.0001531112041553218,
+      "improved": 22,
+      "worsened": 52,
+      "tied": 49926,
+      "mean_ci": {
+        "estimate": -0.0001531112041553218,
+        "ci_low": -0.00033409379950115244,
+        "ci_high": 2.158231160179688e-05,
+        "defined_resamples": 10000,
+        "undefined_resamples": 0,
+        "n_users": 50000,
+        "settings": {
+          "n_resamples": 10000,
+          "seed": 20261204,
+          "batch_size": 16,
+          "confidence_level": 0.95,
+          "method": "percentile",
+          "quantile_method": "linear",
+          "rng": "PCG64",
+          "resampling_unit": "user",
+          "undefined_replicate_policy": "exclude_and_count",
+          "numpy_version": "2.5.5"
+        }
+      },
+      "cohen_dz": -0.007586463430959575,
+      "rank_biserial": -0.3293693693693694,
+      "settings": {
+        "difference": "A-B",
+        "mean_and_sign_counts": "unrounded_differences",
+        "cohen_dz_standard_deviation_ddof": 1,
+        "rank_biserial": "(W_plus-W_minus)/(W_plus+W_minus)",
+        "inference_role": "exploratory"
+      },
+      "wilcoxon": {
+        "statistic": 930.5,
+        "p": 0.013621551088045724,
+        "log10_p": -1.8657734364302356,
+        "zstatistic": -2.4670915900094825,
+        "n_zero": 49926,
+        "n_nonzero": 74,
+        "settings": {
+          "zero_method": "wilcox",
+          "method": "asymptotic",
+          "correction": false,
+          "alternative": "two-sided",
+          "difference_round_decimals": 12,
+          "rank_ties": "average",
+          "scipy_version": "1.18.1"
+        },
+        "holm_p_family_12": 0.04086465326413717
+      }
+    }
+  ],
+  "limitations": [
+    "validation_filter_selection",
+    "fixed_models_not_refitted_in_bootstrap",
+    "user_clusters_assumed_independent_conditional_on_fixed_catalog",
+    "pointwise_CIs_not_simultaneous"
+  ],
+  "elapsed_seconds": 72.28440279999631
+}

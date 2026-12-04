@@ -5,10 +5,22 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from .paths import is_local_absolute_path
 
 # Exclude decimal fractions and substrings of hashes; do not echo matching text.
 IDENTIFIER = re.compile(r'(?<![\w.])\d{17}(?!\w)')
 TEXT_SUFFIXES = {'.py', '.md', '.json', '.toml', '.txt', '.ps1', '.yml', '.yaml', '.cfg'}
+
+
+def _absolute_locations(value,location='$'):
+    if isinstance(value,dict):
+        for key,child in value.items():
+            yield from _absolute_locations(child,location+'.'+key)
+    elif isinstance(value,list):
+        for index,child in enumerate(value):
+            yield from _absolute_locations(child,f'{location}[{index}]')
+    elif is_local_absolute_path(value):
+        yield location
 
 
 def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozenset()) -> list[dict]:
@@ -30,6 +42,12 @@ def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozens
         for n, line in enumerate(full.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
             if IDENTIFIER.search(line):
                 findings.append({'file': path.as_posix(), 'line': n, 'kind': 'possible_private_identifier'})
+        # Historical measured records stay byte-exact. Reject local paths in new
+        # public JSON even if someone bypasses the normal result serializer.
+        if path.suffix=='.json' and path not in historical_paths:
+            payload=json.loads(full.read_text(encoding='utf-8'))
+            for location in _absolute_locations(payload):
+                findings.append({'file':path.as_posix(),'json_path':location,'kind':'absolute_local_path'})
     return findings
 
 

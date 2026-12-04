@@ -115,12 +115,12 @@ def main(argv=None):
         raise FileExistsError('Benchmark output already exists; choose a new output path')
     if args.worker:
         return worker(args.config, args.output, args.pid_file, args.private_dir)
-    from .validation import repository_root
+    from .validation import validate_private_dir
     config = json.loads(args.config.read_text(encoding='utf-8'))
     if config.get('evaluation', {}).get('save_per_user') and args.private_dir is None:
         raise ValueError('Per-user benchmark output requires an external private directory')
-    if args.private_dir is not None and repository_root(args.private_dir) is not None:
-        raise ValueError('Private artifacts must be outside Git')
+    if args.private_dir is not None:
+        validate_private_dir(args.private_dir)
     machine = available_memory()
     ceiling = min(4 * 1024**3, machine['available_physical_bytes'] // 2)
     if args.memory_limit_mib is not None:
@@ -200,9 +200,12 @@ def main(argv=None):
             gate.update(passed=False, failure_reason='memory_ceiling')
         result['benchmark']['resource_gate'] = gate
     else:
-        from .validation import code_revision, sha256
+        from .validation import code_revision, sha256, repository_root
+        from .paths import public_configuration
+        failed_config=json.loads(args.config.read_text(encoding='utf-8'))
         result = {'benchmark': {'resource_gate': gate}, 'status': 'benchmark_failed',
-                  'requested_configuration': json.loads(args.config.read_text(encoding='utf-8')),
+                  **public_configuration(failed_config,repository=repository_root(Path(__file__).parent)
+                                         if 'data_dir' in failed_config else None),
                   'code_revision': code_revision(args.config.parent),
                   'source_sha256': {p.name: sha256(p) for p in Path(__file__).parent.glob('*.py')}}
     args.output.parent.mkdir(parents=True, exist_ok=True)

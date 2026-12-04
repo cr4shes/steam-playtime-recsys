@@ -18,6 +18,7 @@ dist/
 
 # large or regenerable outputs (small result tables in results/ ARE committed)
 results/raw/
+/results/private/
 outputs/
 *.npz
 *.npy

@@ -21,8 +21,9 @@ from .data import SPLIT_FILES, load_validation, matrix_from_train
 from .evaluation import evaluate
 from .models import ItemKNN, MostPopular
 from .turbocf import TurboCF
-from .weighting import VARIANTS, weight_summary, weights
-from .grouping import observed_playtime_groups
+from .weighting import VARIANTS, weight_summary, weights, shuffle_w2_weights
+from .grouping import observed_playtime_groups, popularity_tail
+from .paths import is_local_absolute_path, public_configuration, resolve_data_dir
 
 
 def sha256(path: Path) -> str:
@@ -47,7 +48,7 @@ def _effective_runs(config):
     defaults = {'model': 'itemknn', 'weight': 'W0', 'n_neighbors': 30, 'shrink': 10.0,
                 'c_minutes': 60.0, 'lambda': 15.0, 'epsilon': 0.05,
                 'weight_scale': 1.0, 'adjust_shrink_for_scale': False,
-                'alpha': 0.5, 'power': 1.0, 'filter_order': 1, 'w1_floor': 0.05}
+                'alpha': 0.5, 'power': 1.0, 'filter_order': 1, 'w1_floor': 0.05, 'permutation_seed':None}
     for row in requested:
         _check_keys(row, {*defaults, 'id'}, 'run')
         run = {**defaults, **row}
@@ -58,6 +59,12 @@ def _effective_runs(config):
         ids.add(identifier.casefold())
         if run['model'] not in ('mostpopular', 'itemknn', 'turbocf') or run['weight'] not in VARIANTS:
             raise ValueError('Unsupported model or weight')
+        seed = run['permutation_seed']
+        if run['weight']=='W2_SHUF':
+            if isinstance(seed,bool) or not isinstance(seed,int) or not 0 <= seed <= 2**32-1:
+                raise ValueError('W2_SHUF requires an explicit nonnegative integer permutation_seed')
+        elif seed is not None:
+            raise ValueError('permutation_seed is only defined for W2_SHUF')
         if run['model'] == 'mostpopular' and (run['weight'] != 'W0' or run['weight_scale'] != 1):
             raise ValueError('MostPopular is defined using binary W0 ownership')
         values = [run[key] for key in ('shrink', 'c_minutes', 'lambda', 'epsilon', 'weight_scale', 'w1_floor')]
@@ -79,24 +86,29 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
     _check_keys(config, {'data_dir', 'evaluation', 'runs'}, 'top-level')
     runs = _effective_runs(config)
     evaluation = {'k_values': [10, 20], 'batch_size': 256, 'save_per_user': False,
-                  'item_groups': False, **config.get('evaluation', {})}
-    _check_keys(evaluation, {'k_values', 'batch_size', 'save_per_user', 'item_groups'}, 'evaluation')
+                  'item_groups': False, 'save_targets': False, 'tail_share': False, **config.get('evaluation', {})}
+    _check_keys(evaluation, {'k_values', 'batch_size', 'save_per_user', 'item_groups','save_targets','tail_share'}, 'evaluation')
     ks = evaluation['k_values']; batch = evaluation['batch_size']
     if not isinstance(ks, list) or not ks or any(not isinstance(k, int) or k < 1 for k in ks):
         raise ValueError('k_values must be a nonempty list of positive integers')
     if not isinstance(batch, int) or batch < 1:
         raise ValueError('batch_size must be a positive integer')
-    if any(not isinstance(evaluation[key], bool) for key in ('save_per_user', 'item_groups')):
+    if any(not isinstance(evaluation[key], bool) for key in ('save_per_user', 'item_groups','save_targets','tail_share')):
         raise ValueError('save_per_user and item_groups must be boolean')
     if evaluation['save_per_user'] and 20 not in ks:
         raise ValueError('Per-user output requires Recall@20 and NDCG@20')
+    if evaluation['save_targets'] and not (evaluation['save_per_user'] and evaluation['item_groups'] and 20 in ks):
+        raise ValueError('Target output requires per-user output, item groups and K=20')
+    if evaluation['tail_share'] and 20 not in ks:
+        raise ValueError('Tail Share requires K=20')
     if 'data_dir' not in config:
         raise ValueError('data_dir is required')
-    data_dir = Path(base_dir) / config['data_dir']
+    data_dir = resolve_data_dir(config['data_dir'],base_dir)
     started = time.perf_counter()
     data = load_validation(data_dir)
     binary = matrix_from_train(data.train, data.users, data.items)
     groups = observed_playtime_groups(data.train, data.items) if evaluation['item_groups'] else None
+    tail, tail_definition = popularity_tail(data.train,data.items) if evaluation['tail_share'] else (None,None)
     load_seconds = time.perf_counter() - started
     input_files = []
     for split in ('train', 'valid'):
@@ -109,8 +121,8 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
         'schema_version': 2,
         'created_utc': datetime.now(timezone.utc).isoformat(),
         'purpose': 'Fixed declared validation experiments; no test evaluation or automatic selection',
-        'requested_configuration': config,
-        'configuration_sha256': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
+        **public_configuration(config,repository=repository_root(package_dir) or repository_root(base_dir),
+                               runtime_data_dir=data_dir),
         'input_files': input_files,
         'source_sha256': {p.name: sha256(p) for p in sorted(package_dir.glob('*.py'))},
         'code_revision': code_revision(base_dir),
@@ -140,20 +152,26 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
             'bands': ['n<30', '30<=n<100', 'n>=100'],
             'catalog_items': {name: len(members) for name, members in groups.items()},
             'assignment_sha256': hashlib.sha256(json.dumps(assignments, separators=(',', ':')).encode()).hexdigest()}
+    if tail_definition is not None:
+        result['tail_definition'] = tail_definition
     result['cache_policy'] = 'one active weighted matrix and graph with polynomial powers; evict on key change'
     matrix_key = graph_key = None
     matrix = graph = powers = None
+    permutation = None
     dataset_identity = hashlib.sha256(json.dumps([input_files, result['mapping']], sort_keys=True).encode()).hexdigest()
     for run in runs:
         model = None
         run_start = time.perf_counter()
-        key = (dataset_identity, run['weight'], run['c_minutes'], run['lambda'], run['epsilon'], run['w1_floor'], run['weight_scale'])
+        key = (dataset_identity, run['weight'], run['c_minutes'], run['lambda'], run['epsilon'], run['w1_floor'], run['weight_scale'],run['permutation_seed'])
         cached = key == matrix_key
         if not cached:
             matrix = graph = powers = None
             graph_key = None
-            w = weights(data.train, run['weight'], c=run['c_minutes'], lam=run['lambda'],
+            w = weights(data.train, 'W2' if run['weight']=='W2_SHUF' else run['weight'], c=run['c_minutes'], lam=run['lambda'],
                         eps=run['epsilon'], floor=run['w1_floor'])
+            permutation = None
+            if run['weight']=='W2_SHUF':
+                w,permutation = shuffle_w2_weights(data.train,w,run['permutation_seed'])
             calibration = 1.0
             if run['weight'] == 'W1_CAL':
                 raw = weights(data.train, 'W1', c=run['c_minutes'], lam=run['lambda'], eps=run['epsilon'])
@@ -185,13 +203,14 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
         eval_start = time.perf_counter()
         metrics = evaluate(model, matrix, data.valid, data.users, data.items,
                            seen_matrix=binary, k_values=ks, batch_size=batch,
-                           return_per_user=evaluation['save_per_user'], item_groups=groups)
+                           return_per_user=evaluation['save_per_user'], item_groups=groups,
+                           return_targets=evaluation['save_targets'], tail_items=tail)
         eval_seconds = time.perf_counter() - eval_start
         actual = {**run, 'shrink': actual_shrink, 'w1_calibration_factor': calibration,
                   'dtype_weights': 'float32', 'dtype_gram': 'float64',
                   'all_duration_statistics_fit_on': 'train',
                   'requested': next(row for row in config['runs'] if row['id'] == run['id']),
-                  'missing_duration_policy': 'global_training_median_then_transform' if run['weight'] in ('W1', 'W1_EPS', 'W1_CAL') else 'neutral_percentile_0.5' if run['weight'] in ('W2', 'W3') else 'binary'}
+                  'missing_duration_policy': 'global_training_median_then_transform' if run['weight'] in ('W1', 'W1_EPS', 'W1_CAL') else 'neutral_percentile_0.5' if run['weight'] in ('W2', 'W3','W2_SHUF') else 'binary'}
         if run['model'] == 'itemknn':
             actual.update(dtype_similarity='float32',
                           similarity='weighted_column_cosine_with_additive_denominator_shrinkage',
@@ -207,6 +226,10 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
         user_metrics = None
         if evaluation['save_per_user']:
             user_metrics = {'cohort': metrics.pop('cohort'), 'values': metrics.pop('per_user')}
+        target_metrics = None
+        if evaluation['save_targets']:
+            target_metrics = {'cohort': user_metrics['cohort'], 'target_identity':metrics.pop('target_identity'),
+                              'values':metrics.pop('per_target')}
         zero_duration = data.train.playtime_minutes.eq(0).to_numpy()
         row = {'id': run['id'], 'configuration': actual, 'weight_distribution': weight_summary(w),
                'weight_support': {'training_interactions': len(data.train), 'graph_interactions': int(matrix.nnz),
@@ -223,6 +246,10 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
                                    'total': time.perf_counter() - run_start}}
         if user_metrics is not None:
             row['user_metrics'] = user_metrics
+        if target_metrics is not None:
+            row['target_metrics'] = target_metrics
+        if permutation is not None:
+            row['permutation_control'] = permutation
         if run['model'] == 'turbocf':
             row['timings_seconds'].update(model.fit_timings_)
             row['timings_seconds']['scoring'] = model.scoring_seconds_
@@ -263,42 +290,73 @@ def repository_root(path):
         return None
 
 
+def validate_private_dir(directory):
+    """Allow external storage or an ignored, untracked results/private subtree."""
+    directory = Path(directory).resolve()
+    root = repository_root(directory)
+    if root is None:
+        return 'external_private'
+    if not directory.is_relative_to(root/'results/private'):
+        raise ValueError('Private artifacts must be outside Git or in ignored results/private')
+    relative = directory.relative_to(root).as_posix()
+    command = ['git','--no-optional-locks','-C',str(root)]
+    ignored = subprocess.run([*command,'check-ignore','--no-index','--quiet',relative+'/__privacy_probe__.json'],
+                             capture_output=True).returncode == 0
+    if not ignored:
+        raise ValueError('Repository private directory must be Git-ignored')
+    tracked = subprocess.check_output([*command,'ls-files','-z','--',relative])
+    if tracked:
+        raise ValueError('Private destination contains tracked files')
+    return 'ignored_repository_private'
+
+
 def save_validation_result(result, output: Path, *, private_dir: Path | None = None):
     """Save aligned anonymous arrays separately; never overwrite existing artifacts."""
     result = copy.deepcopy(result)
     output = Path(output)
-    has_users = any('user_metrics' in row for row in result['runs'])
+    config=result.get('requested_configuration')
+    if config and is_local_absolute_path(config.get('data_dir')):
+        result.update(public_configuration(config,repository=repository_root(Path(__file__).parent)))
+    has_users = any('user_metrics' in row or 'target_metrics' in row for row in result['runs'])
     if private_dir is not None:
         sidecar_dir = Path(private_dir).resolve()
-        if repository_root(sidecar_dir) is not None:
-            raise ValueError('Private sidecar destination must remain outside every Git repository')
+        storage = validate_private_dir(sidecar_dir)
     else:
         if has_users and repository_root(output.parent) is not None:
             raise ValueError('Results inside Git require an external private sidecar directory')
         sidecar_dir = output.parent / (output.stem + '_users')
+        storage = 'adjacent_non_git'
     targets = [sidecar_dir / (row['id'] + '.json') for row in result['runs'] if 'user_metrics' in row]
+    targets += [sidecar_dir / (row['id']+'_targets.json') for row in result['runs'] if 'target_metrics' in row]
+    if len({str(target.resolve()).casefold() for target in targets})!=len(targets):
+        raise ValueError('Private sidecar filename collision')
     if output.exists() or any(target.exists() for target in targets):
         raise FileExistsError('Result or user-metric artifact already exists')
     output.parent.mkdir(parents=True, exist_ok=True)
     for row in result['runs']:
-        if 'user_metrics' not in row:
-            continue
-        anonymous = row.pop('user_metrics')
-        target = sidecar_dir / (row['id'] + '.json')
-        target.parent.mkdir(parents=True, exist_ok=True)
-        payload = {'schema_version': 1, 'run_id': row['id'], 'user_count': row['metrics']['evaluated_users'],
-                   'cohort': anonymous['cohort'], 'configuration': row['configuration'],
-                   'input_files': result['input_files'], 'source_sha256': result['source_sha256'],
-                   'code_revision': result['code_revision'], 'environment': result['environment'],
-                   'policy': result['evaluation'], 'runtime_seconds': row['timings_seconds'],
-                   'aggregate_metrics': row['metrics'],
-                   'values': {key: anonymous['values'][key] for key in ('evaluation_index', 'recall@20', 'ndcg@20')}}
-        with target.open('x', encoding='utf-8') as stream:
-            json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
-            stream.write('\n')
-        row['per_user_artifact'] = {'file': Path(os.path.relpath(target, output.parent.resolve())).as_posix(),
-                                    'storage': 'external_private' if private_dir is not None else 'adjacent_non_git',
-                                    'sha256': sha256(target), 'cohort': anonymous['cohort']}
+        for field, artifact_key, suffix in (('user_metrics','per_user_artifact',''),('target_metrics','per_target_artifact','_targets')):
+            if field not in row:
+                continue
+            anonymous = row.pop(field)
+            target = sidecar_dir / (row['id'] + suffix + '.json')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            payload = {'schema_version': 1, 'run_id': row['id'], 'user_count': row['metrics']['evaluated_users'],
+                       'cohort': anonymous['cohort'], 'configuration': row['configuration'],
+                       'input_files': result['input_files'], 'source_sha256': result['source_sha256'],
+                       'code_revision': result['code_revision'], 'environment': result['environment'],
+                       'policy': result['evaluation'], 'runtime_seconds': row['timings_seconds'],
+                       'aggregate_metrics': row['metrics'],
+                       'values': ({key: anonymous['values'][key] for key in ('evaluation_index', 'recall@20', 'ndcg@20')}
+                                  if field=='user_metrics' else anonymous['values'])}
+            if field == 'target_metrics':
+                payload['target_identity'] = anonymous['target_identity']
+            with target.open('x', encoding='utf-8') as stream:
+                json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
+                stream.write('\n')
+            row[artifact_key] = {'file': Path(os.path.relpath(target, output.parent.resolve())).as_posix(),
+                                'storage': storage, 'sha256': sha256(target), 'cohort': anonymous['cohort']}
+            if field == 'target_metrics':
+                row[artifact_key]['target_identity'] = anonymous['target_identity']
     with output.open('x', encoding='utf-8') as stream:
         json.dump(result, stream, indent=2, allow_nan=False); stream.write('\n')
 
@@ -307,7 +365,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--private-dir', type=Path, help='Per-user sidecars must be outside Git')
+    parser.add_argument('--private-dir', type=Path, help='Private sidecars: external or ignored results/private')
     args = parser.parse_args(argv)
     if args.output.exists():
         raise FileExistsError('Output already exists; choose a new path to preserve prior results')

@@ -1,0 +1,15 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {"k_values": [10,20], "batch_size": 256, "save_per_user": true,
+                 "item_groups": true, "save_targets": true, "tail_share": true},
+  "runs": [
+    {"id":"dec04_W0", "model":"turbocf", "weight":"W0", "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_W1", "model":"turbocf", "weight":"W1", "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_W2", "model":"turbocf", "weight":"W2", "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_W3", "model":"turbocf", "weight":"W3", "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_W1_EPS", "model":"turbocf", "weight":"W1_EPS", "w1_floor":0.05, "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_SHUF0", "model":"turbocf", "weight":"W2_SHUF", "permutation_seed":0, "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_SHUF1", "model":"turbocf", "weight":"W2_SHUF", "permutation_seed":1, "alpha":0.5, "power":1, "filter_order":2},
+    {"id":"dec04_SHUF2", "model":"turbocf", "weight":"W2_SHUF", "permutation_seed":2, "alpha":0.5, "power":1, "filter_order":2}
+  ]
+}

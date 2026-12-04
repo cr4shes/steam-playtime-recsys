@@ -48,6 +48,7 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Turbo-CF | CPU equations and three filters independently checked; validation smoke configuration available |
 | Per-user metrics and observed-playtime item groups | implemented; pseudonymous indices and full-catalog group metrics |
 | Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
+| Paired analysis, RQ2, W2_SHUF and W1_EPS | matched second-order validation evidence; exploratory intervals/tests and private target alignment |
 | iALS baseline and second-backbone check | planned |
 | Sensitivity analyses, significance tests, demo | planned |
 
@@ -104,8 +105,9 @@ the same separate binary ownership mask and training-median missing-duration pol
 
 New validation configs may set `save_per_user` and `item_groups` in `evaluation`.
 Indexed metric sidecars contain no raw user identifiers; pair models only after
-checking identical cohort and input hashes. New sidecars must stay outside Git;
-pass `--private-dir` when saving them. Historical committed sidecars are preserved.
+checking identical cohort and input hashes. New sidecars must stay untracked;
+pass `--private-dir` when saving them. Ignored `results/private/` is also supported
+for new research outputs; forced tracking is rejected. Historical committed sidecars are preserved.
 See [the protocol](docs/EXPERIMENT_PROTOCOL.md).
 The planning command performs no data loading or experiments:
 
@@ -124,6 +126,20 @@ private directory, preserving existing results:
 Execution permits only one alpha and power with all three filters. Each run uses
 a fresh guarded process, includes loading, and stops the comparison on failure.
 The fixed memory budget must also fit within half the available physical RAM.
+
+The December 4 analysis uses the existing second-order user metrics and a matched
+eight-run batch for item groups, Tail Share, W1_EPS and three W2_SHUF controls:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m gamerel.research_analysis --config configs/dec04_analysis.json --rq1-only --output results/reproduction_rq1.json
+.\.venv\Scripts\python.exe -B -m gamerel.sweep --validation-config configs/dec04_validation.json --execute --output results/reproduction_dec04.json --private-dir results/private/reproduction_dec04 --timeout-seconds 120 --memory-limit-mib 1792
+```
+
+For full paired/RQ2 reproduction, copy the analysis config and point its research
+registry to the new output (paths resolve relative to the config). Run
+`gamerel.research_analysis` without `--rq1-only`, supplying a new `--output` and
+`--private-dir results/private/...`. Existing outputs are never overwritten.
+Settings, results, uncertainty and limitations: [research fact sheet](reports/dec04_fact_sheet.md).
 
 ## Repository layout
 

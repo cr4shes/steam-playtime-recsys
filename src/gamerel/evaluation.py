@@ -11,12 +11,17 @@ import json
 def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
              users: pd.Index, items: pd.Index, *, seen_matrix: sparse.csr_matrix,
              k_values=(10, 20), batch_size=256, return_per_user=False,
-             item_groups: dict[str, set] | None = None) -> dict:
+             item_groups: dict[str, set] | None = None, return_targets=False,
+             tail_items: set | None = None) -> dict:
     if not k_values or any(not isinstance(k, int) or k <= 0 for k in k_values):
         raise ValueError('k_values must contain positive integers')
     if not isinstance(batch_size, int) or batch_size < 1:
         raise ValueError('batch_size must be a positive integer')
     k_values = tuple(sorted(set(k_values)))
+    if return_targets and (item_groups is None or 20 not in k_values):
+        raise ValueError('Target output requires item groups and K=20')
+    if tail_items is not None and (20 not in k_values or not set(tail_items) <= set(items)):
+        raise ValueError('Tail items must belong to the training catalog and require K=20')
     shape = (len(users), len(items))
     catalog = set(items)
     if not len(items) or train_matrix.shape != shape or seen_matrix.shape != shape:
@@ -32,6 +37,13 @@ def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
     user_values = {'evaluation_index': []}
     user_values.update({f'{metric}@{k}': [] for metric in ('recall', 'ndcg') for k in k_values})
     group_metrics = None
+    target_values = {'evaluation_index': [], 'target_item_index': [], 'group': [], 'hit@20': []}
+    item_indices = {item: position for position,item in enumerate(items)}
+    cold_order = pd.unique(holdout.loc[~holdout.item_id.isin(items), 'item_id'])
+    item_indices.update({item:len(items)+position for position,item in enumerate(cold_order)})
+    item_to_group = {item:name for name,members in (item_groups or {}).items() for item in members}
+    group_unique = {name:set() for name in (item_groups or {})}
+    tail_slots = recommendation_slots = 0
     if item_groups is not None:
         all_members = [item for members in item_groups.values() for item in members]
         if len(all_members) != len(set(all_members)) or set(all_members) != set(items):
@@ -69,6 +81,16 @@ def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
             n_eval += 1
             user_values['evaluation_index'].append(n_eval - 1)
             recommended.update(predicted.tolist())
+            if tail_items is not None:
+                recommendation_slots += len(predicted[:20])
+                tail_slots += sum(item in tail_items for item in predicted[:20])
+            if return_targets:
+                predicted20 = set(predicted[:20])
+                for item in sorted(truth, key=item_indices.__getitem__):
+                    target_values['evaluation_index'].append(n_eval-1)
+                    target_values['target_item_index'].append(item_indices[item])
+                    target_values['group'].append(item_to_group.get(item, 'cold_unmapped'))
+                    target_values['hit@20'].append(int(item in predicted20))
             for k in k_values:
                 recall = float(hits[:k].sum()) / len(truth)
                 per_user[f'recall@{k}'].append(recall)
@@ -83,6 +105,7 @@ def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
                 ungrouped += len(truth - catalog)
                 for name, members in item_groups.items():
                     group_truth = truth & members
+                    group_unique[name].update(group_truth)
                     group_metrics[name]['relevant_interactions'] += len(group_truth)
                     for k in k_values:
                         group_metrics[name][f'hits@{k}'] += sum(item in group_truth for item in predicted[:k])
@@ -97,9 +120,22 @@ def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
                   coverage_at_max_k=len(recommended) / len(items))
     if return_per_user:
         result.update(per_user=user_values, cohort=cohort)
+    if tail_items is not None:
+        result.update({'tail_share@20': tail_slots/recommendation_slots if recommendation_slots else None,
+                       'tail_recommendations@20': int(tail_slots), 'recommendations@20': recommendation_slots})
+    if return_targets:
+        identity = {key:target_values[key] for key in ('evaluation_index','target_item_index','group')}
+        result.update(per_target=target_values, target_identity={
+            'count':len(target_values['evaluation_index']),
+            'sha256':hashlib.sha256(json.dumps(identity,separators=(',',':')).encode()).hexdigest(),
+            'order':'evaluation_index_then_target_item_index',
+            'item_index_definition':'training_catalog_order_then_cold_items_in_first_validation_occurrence'})
+        if not return_per_user:
+            result['cohort'] = cohort
     if group_metrics is not None:
         for name, group in group_metrics.items():
             denominator = group['relevant_interactions']
+            group['relevant_unique_items'] = len(group_unique[name])
             for k in k_values:
                 group[f'recall@{k}'] = group[f'hits@{k}'] / denominator if denominator else None
             group['coverage_at_max_k'] = len(recommended & item_groups[name]) / group['catalog_items'] if group['catalog_items'] else None

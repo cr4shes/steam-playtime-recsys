@@ -12,8 +12,9 @@ import os
 import time
 import copy
 
-from .validation import _effective_runs, repository_root, sha256
+from .validation import _effective_runs, validate_private_dir, sha256, repository_root
 from .benchmark import run_guarded
+from .paths import public_configuration, resolve_data_dir
 
 
 def expand_grid(grid):
@@ -60,8 +61,7 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
     """One isolated guarded process per run; checkpoint and stop on any failure."""
     _effective_runs(config)
     output = Path(output).resolve();private_dir = Path(private_dir).resolve()
-    if repository_root(private_dir) is not None:
-        raise ValueError('Private sidecars must be outside Git')
+    validate_private_dir(private_dir)
     run_dir = output.parent / (output.stem + '_runs')
     if output.exists() or run_dir.exists():
         raise FileExistsError('Sweep output or run directory already exists')
@@ -69,8 +69,9 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
         raise ValueError('Only a bounded initial comparison of at most 15 configurations is supported')
     output.parent.mkdir(parents=True, exist_ok=True)
     run_dir.mkdir(); private_dir.mkdir(parents=True, exist_ok=True)
-    summary = {'schema_version': 1, 'status': 'running', 'requested_configuration': config,
-               'configuration_sha256': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
+    summary = {'schema_version': 1, 'status': 'running',
+               **public_configuration(config,repository=repository_root(Path(__file__).parent) or repository_root(base_dir),
+                                      runtime_data_dir=resolve_data_dir(config['data_dir'],base_dir)),
                'limits': {'per_run_timeout_seconds': timeout_seconds, 'per_run_memory_limit_mib': memory_limit_mib},
                'execution_policy': 'fresh guarded subprocess per run, includes data loading; stop on first failure',
                'completed_runs': 0, 'runs': []}
@@ -82,7 +83,7 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
             for requested in config['runs']:
                 row_path = run_dir / (requested['id'] + '.json')
                 single = copy.deepcopy(config)
-                single['data_dir'] = str((Path(base_dir) / config['data_dir']).resolve())
+                single['data_dir'] = str(resolve_data_dir(config['data_dir'],base_dir))
                 single['runs'] = [requested]
                 # Inputs are temporary; canonical requested configuration stays portable in the summary.
                 config_path = Path(temporary) / (requested['id'] + '.json')
@@ -93,6 +94,7 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
                     raise RuntimeError('Guarded configuration failed')
                 actual = measured['runs'][0]
                 fingerprint = {key: measured[key] for key in ('input_files', 'mapping', 'evaluation', 'source_sha256', 'environment', 'data')}
+                fingerprint.update({key:measured[key] for key in ('item_group_definition','tail_definition') if key in measured})
                 run_cohort = actual['per_user_artifact']['cohort']
                 if not summary['runs']:
                     summary.update(fingerprint)
@@ -105,6 +107,15 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
                     raise RuntimeError('Private artifact location or hash does not match')
                 # The same relative reference must resolve from the public master registry.
                 actual['per_user_artifact']['file'] = Path(os.path.relpath(artifact, output.parent)).as_posix()
+                if 'per_target_artifact' in actual:
+                    info = actual['per_target_artifact']
+                    target_file = (row_path.parent/info['file']).resolve()
+                    if not target_file.is_relative_to(private_dir) or sha256(target_file)!=info['sha256']:
+                        raise RuntimeError('Private target artifact location or hash does not match')
+                    if 'target_identity' in summary and summary['target_identity']!=info['target_identity']:
+                        raise RuntimeError('Relevant target identity changed across configurations')
+                    summary['target_identity'] = info['target_identity']
+                    info['file'] = Path(os.path.relpath(target_file,output.parent)).as_posix()
                 actual['bounded_run'] = measured['benchmark']
                 actual['run_artifact'] = {'file': row_path.relative_to(output.parent).as_posix(), 'sha256': sha256(row_path)}
                 summary['runs'].append(actual)
@@ -128,17 +139,21 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--config', type=Path)
+    source.add_argument('--validation-config',type=Path,help='Explicit fixed second-order research configurations')
     parser.add_argument('--execute', action='store_true', help='Launch the bounded fixed-parameter comparison')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--private-dir', type=Path)
     parser.add_argument('--timeout-seconds', type=float, default=120)
     parser.add_argument('--memory-limit-mib', type=float, default=4096)
     args = parser.parse_args(argv)
-    grid = json.loads(args.config.read_text(encoding='utf-8'))
-    config = expand_grid(grid)
+    path = args.config or args.validation_config
+    grid = json.loads(path.read_text(encoding='utf-8'))
+    config = expand_grid(grid) if args.config else grid
+    effective = _effective_runs(config)
     plan = {'mode': 'execute' if args.execute else 'plan_only_no_data_loading',
-            'run_count': len(config['runs']), 'budget_by_variant': dict(Counter(r['weight'] for r in config['runs'])),
+            'run_count': len(config['runs']), 'budget_by_variant': dict(Counter(r['weight'] for r in effective)),
             'expanded_config_sha256': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()}
     print(json.dumps(plan, indent=2), flush=True)
     if not args.execute:
@@ -146,10 +161,12 @@ def main(argv=None):
             raise ValueError('--output is only accepted with --execute; planning writes no result files')
         return 0
     if args.output is None or args.private_dir is None:
-        raise ValueError('Execution requires output and external private-dir')
-    if len(grid['alpha']) != 1 or len(grid['power']) != 1 or sorted(grid['filters']) != [1, 2, 3]:
+        raise ValueError('Execution requires output and private-dir')
+    if args.config and (len(grid['alpha']) != 1 or len(grid['power']) != 1 or sorted(grid['filters']) != [1, 2, 3]):
         raise ValueError('Only a fixed alpha/power comparison across three filters may execute')
-    execute_bounded(config, args.output, private_dir=args.private_dir, base_dir=args.config.resolve().parent,
+    if args.validation_config and any(r['model']!='turbocf' or r['alpha']!=.5 or r['power']!=1 or r['filter_order']!=2 for r in effective):
+        raise ValueError('Explicit research runs require fixed alpha=0.5, power=1, second-order Turbo-CF')
+    execute_bounded(config, args.output, private_dir=args.private_dir, base_dir=path.resolve().parent,
                     timeout_seconds=args.timeout_seconds, memory_limit_mib=args.memory_limit_mib)
     return 0
 

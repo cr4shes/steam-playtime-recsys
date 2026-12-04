@@ -82,11 +82,51 @@ cohort digest and input/mapping hashes establish alignment; reject comparisons
 with mismatched provenance. Raw Steam IDs, raw-ID lookup tables and individual
 user-ID hashes are not exported. These arrays are pseudonymous numerical artifacts,
 not a claim of irreversible anonymization; original mapping files remain private.
-New metric sidecars are stored outside every Git repository. Public registries
+New metric sidecars are stored externally or in an untracked, Git-ignored
+`results/private/` subtree. The directory is checked before writing; forced
+tracking is rejected by the private-output preflight and privacy scanner. Public registries
 record relative references, SHA-256 hashes and cohort metadata; resolving a private
 reference requires the locally retained artifact. Historical Day 2 sidecars remain
 unchanged. `.gitignore` and the privacy check reject newly introduced `_users/`
 folders; previously committed paths remain subject to identifier scanning.
+
+The December 4 matched batch uses second-order Turbo-CF, alpha=0.5, power=1 and
+batch=256 for W0/W1/W2/W3, one W1_EPS sensitivity and W2_SHUF seeds 0/1/2.
+W2_SHUF is a negative control: PCG64 permutes observed-duration W2 weights within
+each game, in first-occurrence game/original row order; observed zeros are eligible,
+missing rows stay neutral. Exact per-game multisets, actual changed assignments
+and weight-byte hashes are recorded. It is neither a new recommendation method
+nor a formal permutation test based on three seeds.
+
+Tail Share@20 counts recommendation slots from the least-popular catalog tercile
+divided by all actual unmasked top-20 recommendation slots. Popularity is binary
+training ownership count, including missing-duration ownership. The tail contains
+ceil(catalog size/3) items, with training-catalog order breaking boundary ties.
+The proposal states tail recommendation share without fixing a cutoff; this
+tercile definition was explicitly approved. It differs from catalog coverage and
+from relevant-target group recall. Increased coverage alone does not prove better
+recommendations for unpopular games.
+
+Private target rows use evaluation-user index then training item index. Cold
+target item indices follow the training catalog in first validation occurrence;
+they are labelled `cold_unmapped` with hit=0. Every relevant target has a stable
+identity shared across arms. Public group metrics separate interaction denominators,
+unique relevant items, catalog size, hits and coverage. Paired group intervals use
+whole-user clusters (all 50,000 users, including zero-target users), not independent
+targets. Each bootstrap replicate divides paired hit differences by its shared
+resampled target count; undefined zero-denominator replicates are excluded and counted.
+
+Paired validation inference is exploratory after validation-based filter selection.
+All six primary pairs and both metrics use 10,000 user bootstrap resamples,
+PCG64 seed 20261204, batch 16, percentile 95% intervals with linear quantiles.
+Wilcoxon is two-sided/asymptotic, zero_method=wilcox, no continuity correction,
+average tied ranks; only rank differences are rounded to 12 decimals. Raw paired
+means/sign counts, Cohen dz (sample SD, ddof=1) and signed rank-biserial effects are
+saved. Holm adjustment covers the 12 core tests. Mean intervals and Wilcoxon’s
+symmetry/shift hypothesis are distinct; intervals are pointwise, not simultaneous.
+Models and preprocessing are fixed in the bootstrap; selection/training uncertainty
+and dependence through shared items are not resampled. Full results and citations
+are in the [research fact sheet](../reports/dec04_fact_sheet.md).
 
 Observed-duration counts include observed zero-minute playtimes and exclude missing
 durations. Groups n<30, 30<=n<100 and n>=100 are fitted from training alone and

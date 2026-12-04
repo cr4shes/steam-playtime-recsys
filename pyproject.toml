@@ -10,7 +10,7 @@ authors = [{ name = "Hacı Dinç Çelik" }]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24,<3",
-    "scipy>=1.11,<2",
+    "scipy>=1.15,<2",
     "pandas>=2.0,<4",
     "matplotlib>=3.7,<4",
 ]

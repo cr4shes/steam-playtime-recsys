@@ -44,7 +44,7 @@ Their numerical handling and the other weights are defined once in
 [the protocol](EXPERIMENT_PROTOCOL.md).
 
 Save complete configurations, source/input/mapping hashes, environment, durations,
-memory observations and results. Keep all new per-user outputs outside Git,
+memory observations and results. Keep all new per-user outputs untracked,
 including stable-index metric arrays; public registries retain artifact references
 and hashes. Historical committed results are preserved. Record failures
 explicitly and preserve negative results. Aggregate

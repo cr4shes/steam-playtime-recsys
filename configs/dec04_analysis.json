@@ -1,0 +1,5 @@
+{
+  "primary_registry":"../results/day3_primary_comparison_1792mib.json",
+  "research_registry":"../results/dec04_validation.json",
+  "bootstrap":{"n_resamples":10000,"seed":20261204,"batch_size":16}
+}
