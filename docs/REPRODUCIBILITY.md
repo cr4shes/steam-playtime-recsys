@@ -19,7 +19,7 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The current suite contains 248 tests, including parsing, leakage/duplicates,
+The current suite contains 256 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
 privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
 benchmark timeout/private-peak/startup cleanup paths, bounded comparison identity
@@ -120,6 +120,15 @@ Neither required a model rerun. Equation renderings, PDF inspection images,
 execution notes and full changed-file hashes are retained privately outside Git.
 
 ## Historical experiment records
+
+The later December5 [secondary target analysis](evaluation_targets.md) preserves
+the original ownership evaluation and adds fixed post-hoc Median/Q75/H60 labels,
+both eligible-user and original-user estimands, and a GLOBAL_SHUF assignment
+control. Its [results summary](../reports/engaged_validation.md) links all numeric
+records and hashes. New ordered top20 caches and per-user metrics remain ignored;
+all three definitions reuse the same rankings per arm. Bootstrap intervals are
+user-clustered, pointwise and exploratory, with the declared PCG64 seed policy.
+They do not establish independent confirmation or causal preference effects.
 
 December5 full-spectrum and global-percentile controls are recorded separately
 in [the scientific summary](../reports/dec05_scientific_controls.md). Six full

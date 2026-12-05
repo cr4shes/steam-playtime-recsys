@@ -1,0 +1,87 @@
+{
+  "data_dir": "data/raw/cpgrec_steam",
+  "model": {
+    "method": "turbocf",
+    "alpha": 0.5,
+    "power": 1,
+    "filter_order": 2,
+    "c_minutes": 60,
+    "epsilon": 0.05,
+    "batch_size": 256
+  },
+  "definitions": [
+    "ownership",
+    "median",
+    "q75",
+    "h60"
+  ],
+  "k_values": [
+    10,
+    20
+  ],
+  "quantile_interpolation": "linear",
+  "empty_ground_truth_policy_B": "zero_metrics_on_original_warm_users",
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261204,
+    "batch_size": 16,
+    "method": "user_clustered_percentile",
+    "quantile_method": "linear"
+  },
+  "arms": [
+    {
+      "id": "W0",
+      "weight": "W0",
+      "lambda": 15,
+      "seed": null
+    },
+    {
+      "id": "W1",
+      "weight": "W1",
+      "lambda": 15,
+      "seed": null
+    },
+    {
+      "id": "W2",
+      "weight": "W2",
+      "lambda": 15,
+      "seed": null
+    },
+    {
+      "id": "W3",
+      "weight": "W3",
+      "lambda": 15,
+      "seed": null
+    },
+    {
+      "id": "W2_SHUF0",
+      "weight": "W2_SHUF",
+      "lambda": 15,
+      "seed": 0
+    },
+    {
+      "id": "W2_SHUF1",
+      "weight": "W2_SHUF",
+      "lambda": 15,
+      "seed": 1
+    },
+    {
+      "id": "W2_SHUF2",
+      "weight": "W2_SHUF",
+      "lambda": 15,
+      "seed": 2
+    },
+    {
+      "id": "GLOBAL",
+      "weight": "W3",
+      "lambda": 1000000000.0,
+      "seed": null
+    },
+    {
+      "id": "GLOBAL_SHUF0",
+      "weight": "GLOBAL_SHUF",
+      "lambda": 1000000000.0,
+      "seed": 0
+    }
+  ]
+}
