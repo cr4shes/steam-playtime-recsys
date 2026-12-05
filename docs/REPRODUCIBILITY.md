@@ -19,7 +19,7 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The current suite contains 242 tests, including parsing, leakage/duplicates,
+The current suite contains 248 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
 privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
 benchmark timeout/private-peak/startup cleanup paths, bounded comparison identity
@@ -120,6 +120,17 @@ Neither required a model rerun. Equation renderings, PDF inspection images,
 execution notes and full changed-file hashes are retained privately outside Git.
 
 ## Historical experiment records
+
+December5 full-spectrum and global-percentile controls are recorded separately
+in [the scientific summary](../reports/dec05_scientific_controls.md). Six full
+2473-item spectra and three full-validation controls passed the existing
+120-second/1792 MiB guards. Spectral rescaling is explicitly diagnostic; original
+Turbo-CF mathematics and proposal W3 remain unchanged. The lambda1e9 endpoint is
+a checked finite approximation with the declared neutral missing-duration policy.
+Development/isolated-installed suites passed248 tests in18.65/23.61 seconds;
+privacy checked162 public files with no findings. The prior242-test results
+above remain historical measurements. The report source/PDF are preserved;
+student edits are specified in the separate correction sheet.
 
 These are historical measured validation results, not a tuned final study. Their
 wall times were not isolated hardware benchmarks and their source hashes identify

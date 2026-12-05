@@ -1,0 +1,46 @@
+{
+  "data_dir": "data/raw/cpgrec_steam",
+  "mode": "validation_control",
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": true,
+    "save_targets": true,
+    "tail_share": true
+  },
+  "runs": [
+    {
+      "id": "dec05_W0_a07_spectral",
+      "model": "turbocf",
+      "weight": "W0",
+      "alpha": 0.7,
+      "power": 1,
+      "filter_order": 2,
+      "diagnostic_variant": "spectral_rescale"
+    },
+    {
+      "id": "dec05_W0_a07_linear",
+      "model": "turbocf",
+      "weight": "W0",
+      "alpha": 0.7,
+      "power": 1,
+      "filter_order": 1,
+      "diagnostic_variant": "original_linear"
+    },
+    {
+      "id": "dec05_GLOBAL_1E9",
+      "model": "turbocf",
+      "weight": "W3",
+      "lambda": 1000000000.0,
+      "epsilon": 0.05,
+      "alpha": 0.5,
+      "power": 1,
+      "filter_order": 2,
+      "diagnostic_variant": "global_percentile_endpoint"
+    }
+  ]
+}

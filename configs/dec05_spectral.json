@@ -1,0 +1,63 @@
+{
+  "data_dir": "data/raw/cpgrec_steam",
+  "mode": "spectrum",
+  "evaluation": {
+    "save_per_user": false
+  },
+  "runs": [
+    {
+      "id": "dec05_W0_a03_spectrum",
+      "model": "turbocf",
+      "weight": "W0",
+      "alpha": 0.3,
+      "power": 1,
+      "filter_order": 2,
+      "epsilon": 0.05
+    },
+    {
+      "id": "dec05_W0_a05_spectrum",
+      "model": "turbocf",
+      "weight": "W0",
+      "alpha": 0.5,
+      "power": 1,
+      "filter_order": 2,
+      "epsilon": 0.05
+    },
+    {
+      "id": "dec05_W0_a07_spectrum",
+      "model": "turbocf",
+      "weight": "W0",
+      "alpha": 0.7,
+      "power": 1,
+      "filter_order": 2,
+      "epsilon": 0.05
+    },
+    {
+      "id": "dec05_W2_a03_spectrum",
+      "model": "turbocf",
+      "weight": "W2",
+      "alpha": 0.3,
+      "power": 1,
+      "filter_order": 2,
+      "epsilon": 0.05
+    },
+    {
+      "id": "dec05_W2_a05_spectrum",
+      "model": "turbocf",
+      "weight": "W2",
+      "alpha": 0.5,
+      "power": 1,
+      "filter_order": 2,
+      "epsilon": 0.05
+    },
+    {
+      "id": "dec05_W2_a07_spectrum",
+      "model": "turbocf",
+      "weight": "W2",
+      "alpha": 0.7,
+      "power": 1,
+      "filter_order": 2,
+      "epsilon": 0.05
+    }
+  ]
+}
