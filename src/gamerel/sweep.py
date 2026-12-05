@@ -141,7 +141,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--config', type=Path)
-    source.add_argument('--validation-config',type=Path,help='Explicit fixed second-order research configurations')
+    source.add_argument('--validation-config',type=Path,help='Explicit bounded second-order research configurations')
     parser.add_argument('--execute', action='store_true', help='Launch the bounded fixed-parameter comparison')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--private-dir', type=Path)
@@ -164,8 +164,10 @@ def main(argv=None):
         raise ValueError('Execution requires output and private-dir')
     if args.config and (len(grid['alpha']) != 1 or len(grid['power']) != 1 or sorted(grid['filters']) != [1, 2, 3]):
         raise ValueError('Only a fixed alpha/power comparison across three filters may execute')
-    if args.validation_config and any(r['model']!='turbocf' or r['alpha']!=.5 or r['power']!=1 or r['filter_order']!=2 for r in effective):
-        raise ValueError('Explicit research runs require fixed alpha=0.5, power=1, second-order Turbo-CF')
+    if args.validation_config and any(r['model']!='turbocf' or r['alpha'] not in (.3,.5,.7)
+            or r['power']!=1 or r['filter_order']!=2
+            or (r['alpha']!=.5 and r['weight'] not in ('W0','W1','W2','W3')) for r in effective):
+        raise ValueError('Explicit research runs require fixed power=1, second-order and core alpha in {0.3,0.5,0.7}; controls stay at 0.5')
     execute_bounded(config, args.output, private_dir=args.private_dir, base_dir=path.resolve().parent,
                     timeout_seconds=args.timeout_seconds, memory_limit_mib=args.memory_limit_mib)
     return 0

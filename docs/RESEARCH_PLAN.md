@@ -58,6 +58,12 @@ comparison. A failure stops subsequent runs and preserves completed records.
 
 ## Remaining research
 
+The early December 5 bounded sensitivity milestone is recorded in
+[the scientific summary](../reports/early_dec05_sensitivity.md): matched alpha
+{0.3,0.5,0.7} and separate lambda {0,3.75,15,60} at alpha=0.5. All new runs were
+executed December 4; exact prior results were reused after checks. The report
+draft includes the negative outcomes and retains validation-only limitations.
+
 After profiling and the bounded filter comparison: broader equal-budget
 alpha/power search, batch-size/memory sensitivity, binary/log iALS baselines,
 three-seed iALS checks, missing-duration sensitivity, game-popularity/playtime/

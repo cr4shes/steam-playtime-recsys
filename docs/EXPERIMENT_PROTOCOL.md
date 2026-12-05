@@ -128,6 +128,23 @@ Models and preprocessing are fixed in the bootstrap; selection/training uncertai
 and dependence through shared items are not resampled. Full results and citations
 are in the [research fact sheet](../reports/dec04_fact_sheet.md).
 
+The early December 5 workload was executed on December 4. It compares core W0–W3
+at the identical alpha grid {0.3,0.5,0.7}, with second-order filter, power=1,
+batch=256 and lambda=15. Validation NDCG@20 is the sole primary selection metric;
+exact ties choose the alpha closest to 0.5, then lower alpha. Recall/coverage/tail
+share remain descriptive. Four verified alpha=0.5 observations are reused with
+their original times, revisions and hashes; intervening serializer/CLI changes do
+not modify the six scientific implementation modules or input content.
+
+Separately, W3 lambda {0,3.75,15,60} holds alpha=0.5 fixed. Lambda=0 uses the
+equivalent W2 anchor after full-training float32 weight-byte equality and synthetic
+graph/score/metric checks, including zero and missing durations. Group assignments
+and the 116,314 relevant targets remain identical, including the sparse band's
+516 target interactions on 273 unique games. Two new lambda runs supplement the
+W2/old-W3 anchors. No joint alpha/lambda optimization, new significance test or
+post-selection uncertainty interval is reported. Full records and limitations:
+[sensitivity report](../reports/early_dec05_sensitivity.md).
+
 Observed-duration counts include observed zero-minute playtimes and exclude missing
 durations. Groups n<30, 30<=n<100 and n>=100 are fitted from training alone and
 partition the training catalog. All models still rank the same full catalog.

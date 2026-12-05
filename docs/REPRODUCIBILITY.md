@@ -19,7 +19,7 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The current suite contains 200 tests, including parsing, leakage/duplicates,
+The current suite contains 242 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
 privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
 benchmark timeout/private-peak/startup cleanup paths, bounded comparison identity
@@ -59,6 +59,67 @@ source hashes identify the original experiment code, not the later serializer fi
 The fact sheet's 189-test timings describe verification before this amendment;
 the additional path regressions cover Windows/Unix serialization, environment
 resolution, sweep/failure records and privacy detection.
+
+## Early December 5 sensitivity evidence (executed December 4)
+
+The [consolidated study](../reports/early_dec05_sensitivity.md) covers the matched
+12-cell alpha grid and four lambda conditions. Four alpha=0.5 observations and
+the lambda=15 baseline retain their original execution provenance. The lambda=0
+anchor is the previous W2 run, supported by byte-identical full-training weights
+and independent synthetic equality tests; it is not presented as a new W3 run.
+Eight missing alpha cells and two positive-lambda settings use the existing
+120-second/1792 MiB guarded runner and ignored `results/private/early_dec05/`.
+
+The recorded execution commands were:
+
+```powershell
+.\.venv-clean\Scripts\python.exe -B scripts/prepare_sensitivity.py
+.\.venv-clean\Scripts\python.exe -B -m gamerel.sweep --validation-config configs/early_dec05_alpha.json --execute --output results/early_dec05_alpha_new.json --private-dir results/private/early_dec05/alpha --timeout-seconds 120 --memory-limit-mib 1792
+.\.venv-clean\Scripts\python.exe -B -m gamerel.sweep --validation-config configs/early_dec05_lambda.json --execute --output results/early_dec05_lambda_new.json --private-dir results/private/early_dec05/lambda --timeout-seconds 120 --memory-limit-mib 1792
+.\.venv-clean\Scripts\python.exe -B scripts/summarize_sensitivity.py
+```
+
+These immutable output names are already populated. For a new numerical
+replication choose new output/private directories and compare input/settings
+hashes; do not overwrite recorded runs. To regenerate just the two plots and
+scientific summary from the committed aggregate evidence:
+
+```powershell
+.\.venv-clean\Scripts\python.exe -B scripts/summarize_sensitivity.py --render-only
+```
+
+The authoritative [report source](intermediate_report_skeleton.md) is developed
+in place. Its derived [five-page IEEE-style review PDF](intermediate_report_draft.pdf)
+uses `scripts/report_math.py` with the locked Matplotlib environment, followed by
+`scripts/render_intermediate_report.py` with optional document tooling
+(ReportLab/Pillow and the STIX fonts distributed with Matplotlib). The bundled
+document runtime was used; these are not new dependencies of the recommendation
+package. Equation caches and rendered QA pages remain outside the public file set.
+The PDF requires student review and course-template checks before submission.
+
+December 4 closeout verification measured:
+
+| Check | Result |
+|---|---|
+| Development environment | 242 passed, 15.48 seconds |
+| Fresh non-editable install in isolated environment, source path disabled | 242 passed, 16.24 seconds |
+| Installed dependency consistency | No broken requirements |
+| Public privacy scan | 144 files; zero findings |
+| Additional identifier/credential/new-metadata path checks | Zero findings |
+| Original experiment results, proposal and 17 private sidecars | Byte-identical |
+| New private artifacts | 20 ignored user/target sidecars; exact alignment checked |
+| New model runs | 10 passed; no failures or retries |
+| Maximum new-run wall time / private committed peak / working-set peak | 35.674 seconds / 1487.96 MiB / 784.87 MiB |
+
+The 39 new shrinkage tests cover independent scalar calculations, lambda-zero
+equality through weighting/graphs/scores/metrics, and zero/missing/tied durations.
+Three additional tests bound the authorized alpha execution path. Document-only
+rendering had a font-cache permission warning and an unsupported math-text syntax
+error; ignored cache placement and a supported fraction command resolved them.
+Neither required a model rerun. Equation renderings, PDF inspection images,
+execution notes and full changed-file hashes are retained privately outside Git.
+
+## Historical experiment records
 
 These are historical measured validation results, not a tuned final study. Their
 wall times were not isolated hardware benchmarks and their source hashes identify

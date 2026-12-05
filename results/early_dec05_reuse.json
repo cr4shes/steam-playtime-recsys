@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-04T17:26:53.623379+00:00",
+  "study_label": "early_Dec05_executed_on_Dec04",
+  "source_registry": {
+    "file": "dec04_validation.json",
+    "sha256": "9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b"
+  },
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "mapping": {
+    "order": "first_occurrence_in_training",
+    "users_sha256": "f220a71360682bd0bc105df63f92697db6595a3596d064a7affd26559d855864",
+    "items_sha256": "1ef0ecd29b1c7196c2d2d725b6166e8f71ecafe85930264b4c68f1fa6887311e"
+  },
+  "cohort": {
+    "count": 50000,
+    "index_definition": "zero_based_ascending_training_row_among_warm_validation_users",
+    "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+  },
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": true,
+    "save_targets": true,
+    "tail_share": true,
+    "split": "valid",
+    "candidate_catalog": "all_training_items",
+    "seen_mask": "independent_binary_training_ownership",
+    "tie_break": "stable_training_catalog_order",
+    "aggregation": "macro_per_warm_user",
+    "cold_user_policy": "exclude_and_report",
+    "cold_item_policy": "retain_as_misses",
+    "relevance": "all_heldout_interactions_binary"
+  },
+  "item_group_definition": {
+    "fitted_on": "observed_training_durations_including_zero",
+    "bands": [
+      "n<30",
+      "30<=n<100",
+      "n>=100"
+    ],
+    "catalog_items": {
+      "n_lt_30": 599,
+      "n_30_99": 530,
+      "n_ge_100": 1344
+    },
+    "assignment_sha256": "fce768cb911c8e726d3943a10cb2ffa312ef779ebad1f6c0168672bab6989909"
+  },
+  "tail_definition": {
+    "fitted_on": "binary_training_ownership_counts",
+    "definition": "least_popular_ceil_catalog_size_divided_by_3",
+    "boundary_ties": "stable_training_catalog_order",
+    "tail_catalog_items": 825,
+    "catalog_items": 2473,
+    "maximum_tail_training_interactions": 93,
+    "assignment_sha256": "28f8c88844204e1d824e2e9ef0b90354e8a75613035ae4ed184864ae88d48f4e"
+  },
+  "target_identity": {
+    "count": 116314,
+    "sha256": "6e3a2a93971f580d7500201b98e9825fb2b2d7affe6b21a8f5677f17590b42db",
+    "order": "evaluation_index_then_target_item_index",
+    "item_index_definition": "training_catalog_order_then_cold_items_in_first_validation_occurrence"
+  },
+  "scientific_source_sha256": {
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "weighting.py": "b70789abbe6ee282f9e309e37dc4053ae00c4e73ea1f3eee5321bf74f8cd5f9f",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "evaluation.py": "32eb461db497dfb713c77c31754442051024b8a1d97f58fa3198844baa3f5cf5",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "grouping.py": "3f9832a60e45f5c358c8244a0b865efa66323050af03291f02fad9c6d10dad24"
+  },
+  "code_revision": {
+    "head": "40d57c39bf003cc2d6e6a8eacdd405fb9cb12aa7",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "reusable_alpha_half_ids": [
+    "dec04_W0",
+    "dec04_W1",
+    "dec04_W2",
+    "dec04_W3"
+  ],
+  "reuse_basis": "exact scientific source/input/mapping/evaluation/settings/artifact hashes; intervening source edits affect portable serialization and bounded CLI only",
+  "lambda_zero_equivalence": {
+    "training_interactions": 3608947,
+    "all_float32_weights_byte_identical": true,
+    "weight_bytes_sha256": "e4b0665ab43d270df6351c58d9e6f3e47497381f50c87f0a289908c254b672e9",
+    "epsilon": 0.05,
+    "missing_policy": "neutral_percentile_0.5_for_both",
+    "anchor_run": "dec04_W2"
+  },
+  "timings_seconds": 11.325238599965815,
+  "peak_memory": {
+    "peak_working_set_bytes": 801824768,
+    "working_set_bytes": 504655872,
+    "private_bytes": 1218002944,
+    "peak_pagefile_usage_bytes": 1540808704
+  },
+  "memory_before": {
+    "total_physical_bytes": 33667375104,
+    "available_physical_bytes": 6804885504
+  },
+  "scope": "train_validation_integrity_and_weight_invariant_only_no_scoring"
+}

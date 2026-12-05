@@ -49,6 +49,7 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Per-user metrics and observed-playtime item groups | implemented; pseudonymous indices and full-catalog group metrics |
 | Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
 | Paired analysis, RQ2, W2_SHUF and W1_EPS | matched second-order validation evidence; exploratory intervals/tests and private target alignment |
+| Matched alpha and W3 lambda sensitivity | bounded grids completed; verified reuse, negative outcomes and two scientific figures |
 | iALS baseline and second-backbone check | planned |
 | Sensitivity analyses, significance tests, demo | planned |
 
@@ -154,6 +155,12 @@ docs/             approved proposal, data contract, protocol, reproduction guide
 ```
 
 ## Course timeline
+
+The [early December 5 study](reports/early_dec05_sensitivity.md) was executed on
+December 4. It preserves fixed-alpha comparisons separately from matched-grid
+selections. The existing [report source](docs/intermediate_report_skeleton.md)
+now contains a substantive seven-section draft and a derived
+[five-page IEEE-style review PDF](docs/intermediate_report_draft.pdf).
 
 Proposal Nov 4 · Intermediate report December 11, 2026 · Demo, presentation
 and all code Dec 23 · Presentations Dec 23–30 · Final report Jan 2.

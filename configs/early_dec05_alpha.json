@@ -1,0 +1,112 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": true,
+    "save_targets": true,
+    "tail_share": true
+  },
+  "runs": [
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W0_a03",
+      "weight": "W0",
+      "alpha": 0.3
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W0_a07",
+      "weight": "W0",
+      "alpha": 0.7
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W1_a03",
+      "weight": "W1",
+      "alpha": 0.3
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W1_a07",
+      "weight": "W1",
+      "alpha": 0.7
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W2_a03",
+      "weight": "W2",
+      "alpha": 0.3
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W2_a07",
+      "weight": "W2",
+      "alpha": 0.7
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W3_a03",
+      "weight": "W3",
+      "alpha": 0.3
+    },
+    {
+      "model": "turbocf",
+      "power": 1,
+      "filter_order": 2,
+      "c_minutes": 60,
+      "lambda": 15,
+      "epsilon": 0.05,
+      "weight_scale": 1,
+      "id": "e05_W3_a07",
+      "weight": "W3",
+      "alpha": 0.7
+    }
+  ]
+}
