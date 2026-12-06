@@ -19,7 +19,7 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The current suite contains 264 tests, including parsing, leakage/duplicates,
+The current suite contains 291 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
 privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
 benchmark timeout/private-peak/startup cleanup paths, bounded comparison identity
@@ -28,6 +28,23 @@ Dataset-like test files are small synthetic
 fixtures; they are not the held-out CPGRec test split.
 
 ## Experiment records
+
+December6 [metadata maintenance](PATH_METADATA_MAINTENANCE.md) corrects14
+historical dataset paths and reconciles six dependent JSON files, with every
+old/new hash and field-level change in a separate public manifest. No experiments
+were rerun. Three historical Day2 user-metric files move byte-exactly to ignored
+private storage; their old tracked locations are pending deletions for the
+student's maintenance commit. Historical Git objects are not rewritten.
+All prior measurements, parameters, execution timestamps, input/source hashes,
+failed attempts and63 existing private artifacts are preserved. Historical
+JSON/text and private `_users` paths no longer receive scanner exemptions.
+Verification:291 development tests in31.35s;291 isolated installed-package tests
+in46.78s; dependency consistency passed. Privacy checks198 proposed public files
+with zero findings; independent credentials and319 integrity-reference checks
+passed. This supersedes the unresolved14-path issue recorded in the earlier
+scientific milestone below. The unchanged index still includes the old files
+until the student stages their deletions. Historical Git objects retain the
+original files even after the maintenance commit; no history cleanup is implied.
 
 Historical committed result registries include:
 

@@ -314,7 +314,7 @@
         "evaluation_excluding_scoring": 15.091952300077537
       },
       "per_user_artifact": {
-        "file": "day2_cost_benchmark_enriched_users/day2_W3_cubic_enriched.json",
+        "file": "private/historical_day2/day2_W3_cubic_enriched.json",
         "sha256": "d898a89e5e38dc3ddc1f8be2529636c700f022989236802cf19f5258557a0cb2",
         "cohort": {
           "count": 50000,

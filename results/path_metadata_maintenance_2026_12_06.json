@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "kind": "metadata_only_maintenance_not_new_experiment",
+  "remediated_utc": "2026-12-06T16:15:17.982342+00:00",
+  "base_head": "d62fa8838bcf7549e0917e2547134fea3d96f7f5",
+  "path_resolution": "repository_root; same runtime directory, no dataset bytes read",
+  "original_runtime_provenance": "private external backup; execution timestamps and executed-source identities retained",
+  "corrected_records": [
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W0_grid000.json",
+      "old_sha256": "fde761f73515cfcda9d78ddc0adad68a7d7c9c9f62515b0838c7eff17ec7892c",
+      "new_sha256": "17a93f54e2c3168754bdafbf71662e13b3ffebbeb13ba416fd9471971a4cf13d",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "db2398a6d3bd1c8956f02c9d774c7bf0842639b7dd6a562bfba406f4bf3ec9ed",
+          "new": "753b5a0f85abfa90dbf9816c11d7a56122ed36f947f94ac69cca5e902b414e22"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "271514e69ca919daaea76626b92ba201e92ca4745a2e90d3f7e1f1a220300c2f"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W0_grid001.json",
+      "old_sha256": "cd398d35d51f18e065551d36698081163a58d6c9dc7821295d269c07bb0ecfd2",
+      "new_sha256": "f946009f828718940594fc34636f556a7a9bc9789296c9f0b969a93fe9a27473",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "0bd473c47d3dfea571bce37a1fd3254257b206b8669e3fe043c6538185504d4f",
+          "new": "dba74f86fa6fc6706915c6374308d6818fb66bf552a4a032beffe9f53e56db52"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "48f342c218f914a1eded356c09c3b961e6ced3c45cf10102751e89a76f69e3b2"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W0_grid002.json",
+      "old_sha256": "011d830ea123759b7a2839bd9ecace2649a40833f089121cd12a87104e6e5bf0",
+      "new_sha256": "a66694ddb9e9bd96011d93742a795c18a113d4118c6e84e1069ee7499fd6cdac",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "e52bdf7b68e39b73c9c11ba910ffce31bb3d19217c358994cbde00d0d3bdf483",
+          "new": "f4ee5bfaf488bf268cf74f2aa6e8355c4e3c4074af1cef6a778b601f8c1f6603"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "3349ecab4831bf20dc5309902f1c9b8261947acdfef80c19c3cc5c1fd0673dd5"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W1_grid003.json",
+      "old_sha256": "1af8fe3c36a6c6f5bd046a8e15cdb55f415ef614248a69bbf489e1a45e44b24e",
+      "new_sha256": "d45f42dd7df5a98d693d2779624be9baabfc30bc858fd286a6217212229ee50e",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "706215c5c7ca5ad2f865091e5aba19abe6a4936522bfc6735ec5ed8864a2f0b0",
+          "new": "66037a04e0ddf6793b5977d387f5d3f378af147cd0260318df0995c30aa5eed9"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "36d1ee1ff5f38e6b89bd51635bcef8314610b15bfff99da993794294db145ca3"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W1_grid004.json",
+      "old_sha256": "ffb1fe803445941321ec0f579794074dd88b752770d0c6aa5b1d92bd1d16e0fe",
+      "new_sha256": "28647fea3a86ae0963da5a1b0b87c1d558d8b30c266c9b54a8ae52c895664df4",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "5de874c328f375a403ba3ac10347fb4143f15c53f17c07737e59a35e05504cd5",
+          "new": "9a7b0c04759f324209d6f6df247a4ab3d37c80c0cba0477632ad53cc4dad63cf"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "89f5d0871ba2a956f7d77207dfeb9d44ade52aec72c36b4e262af8e22601ce22"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W1_grid005.json",
+      "old_sha256": "6a8a4a72ea4294984b92743f8460277d4ca5edcedb839e6c0dbd4b8837056c71",
+      "new_sha256": "bee0f0e34a184b91c8ca8604f3914a8b68d96449650150e50393690499e68c1f",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "61adf439d778754580f9c66703314da64719ead8430e462f71ab29f94fcc5141",
+          "new": "b67aabca5c0b1d2b2817f8a039467f7a5e2fd7bee0a794df625e3e5cc46a959c"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "29b7425a18f75fa4060b455d33ec0475a7bc064f1a32c6cfa65ac1f40bcb3f35"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W2_grid006.json",
+      "old_sha256": "5cb8f1286107f011366d51eeebfbdba5669c4ddf2cfb0223660f0b64ae6ace76",
+      "new_sha256": "c9fc4426023f67a523d607e0493f7ec239d6e5414248110c65a63998a301268f",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "a33842e5f01087b20845e8fba1d3f25c234d7107c7502d60217a24eaa80c4da2",
+          "new": "87b0149523c7a718b689ce9255cdf21cda39e4f40a16c828746b3546d2ab1d42"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "7333064fd8f4c861d1659b838a99f8e5f831a92b9b0ee9cccde78fa90f0c9410"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W2_grid007.json",
+      "old_sha256": "a35ff9c72e39c41183beb30fff7e24ee422288cd69cb4ad29963316db80cfd36",
+      "new_sha256": "a2ebb30902ae9b9cd5b178fab1c2477de7aded3737ca05b78bb3a48bb413835c",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "777e46243975b7e66337f20b206d3f7bf161cf5ed6c9e24195e2a4627f86c5fc",
+          "new": "1b94a013c756edc2c3b0fda41c1eb124cde3371304ebfee3015a3e54ec6df92b"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "86c22e4ef342cfdd5b3e8024ed380c59e4bb87cdd2a9c75f63fd768328792e85"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W2_grid008.json",
+      "old_sha256": "cdb64f657f39315ce4f31fcb9a42d0eb31ee101e122e5d1b866f76524b31535a",
+      "new_sha256": "682f8c4de45a240699a11999d478398348ae06229590cf0fb7674eaa6ee6fe5e",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "693580472dd678af205eef56ec3ed9ab9d79c682703d0e6e0f5f61f23ef6392f",
+          "new": "19c9f3386f5996a389b9482888650a80fdcd621f19cfe250793c52c361b41109"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "d172114d4708a8294f9609812244f85fb8891623be6469526071a188559bd181"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W3_grid009.json",
+      "old_sha256": "1c2a94b3e44f2e3a1949af789625059ae7c3d110ffe93192d50830f03b5f389f",
+      "new_sha256": "9d4edbafc5b8498fe12ba2786975bccbf5ca7f2f2ad1642a6572a560cbf639c4",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "f48d1a832ae92fd58583c044517f7144ed499093754927ee3ab3ec1a92b12306",
+          "new": "5f1047e731b7e8cb075c5c0cbd469c0cc5aadd85747fe673fef222ec51653cc8"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "59d8cacf370e67460e4dbfc89ffc34cba0f702822372d4bbfd5b3735d31ab057"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W3_grid010.json",
+      "old_sha256": "68e8f30f7dc7191d964b47b5acff30f70f84fa9d1b256c083d6156117d4081bf",
+      "new_sha256": "20dff05331acda2fb2707a25ca0d9b9683d6327f880a9e32635bdc8a50a496bf",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "433b23350f1f86b8447c3ac5cf69f475c696928ef45f13e1a348dd79c3807653",
+          "new": "d7abfeac222160ee97fc10fca17abbc1f4e3909c2b52c6af74688c836cf2fead"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "514f3726c71a1596184eeef941957caf38370f47f0548920c729c1ac80631d69"
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib_runs/W3_grid011.json",
+      "old_sha256": "87b168fd3792920dadc72e8c063fc42d68cb83ec867f64f8f5b8fd3270c4bb5a",
+      "new_sha256": "d56ee830342e8412e0102fcf130f64be521f285dbc3651e7d2530afbaf4bc0da",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "d658412e28c9561be49ea277a4f9f80bb6b289a69713978947804e41434c27ba",
+          "new": "0497f15bc566dea7d30460e3704f8bb1a184a95f43167f90a05ea8c121727a3e"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "616524e9e78dbfd228fae49b71110ffc90a7761d443a32e46fd9c5fac95b9cdd"
+    },
+    {
+      "file": "results/day3_primary_comparison_2048mib_runs/W0_grid000.json",
+      "old_sha256": "dab9f2c9841e26e1720cd8a6eb0a96649a9c45d761a5b6c020e9280c9ef97444",
+      "new_sha256": "23d57c3f41e7bbc9dfc94dafa5e1204565e69f9d90ee6486a42c65841a3e8de4",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "db2398a6d3bd1c8956f02c9d774c7bf0842639b7dd6a562bfba406f4bf3ec9ed",
+          "new": "753b5a0f85abfa90dbf9816c11d7a56122ed36f947f94ac69cca5e902b414e22"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "9365c258a09ed3c7f298e66eb5e2f978f387636d59fd623263be6bcb9a76fed2"
+    },
+    {
+      "file": "results/day3_primary_comparison_2048mib_runs/W0_grid001.json",
+      "old_sha256": "d70363e128583881bc3205521f779c2eb8badbeb7ff5a624597ad996f75dd84e",
+      "new_sha256": "3837eb052b03cc33f0772cd30bc71263f98513d55413661bf20fce20c955572e",
+      "field_changes": [
+        {
+          "field": "$.configuration_sha256",
+          "operation": "replace",
+          "old": "0bd473c47d3dfea571bce37a1fd3254257b206b8669e3fe043c6538185504d4f",
+          "new": "dba74f86fa6fc6706915c6374308d6818fb66bf552a4a032beffe9f53e56db52"
+        },
+        {
+          "field": "$.requested_configuration.data_dir",
+          "operation": "replace",
+          "new": "data/raw/cpgrec_steam",
+          "old_value_kind": "machine_specific_absolute_dataset_path",
+          "old_value_sha256": "b0c30fe9cc0659a547caa4d958b97a8b8e359d78a5456c8b1f02c865d5caf277"
+        },
+        {
+          "field": "$.requested_configuration_path_base",
+          "operation": "add",
+          "new": "repository_root"
+        }
+      ],
+      "preserved_payload_sha256": "a754ebf6f8e8324523ecfdfc6ef3ca556dd8acd14a7e5e2a11309aa1d53dbfa2"
+    }
+  ],
+  "dependent_records": [
+    {
+      "file": "results/day2_cost_benchmark_enriched.json",
+      "old_sha256": "6baba69b90cea1ffd17e5f0601fdf68f668b88b7d2f8edde37ee48bcc954f091",
+      "new_sha256": "fdcbe6e02aabd43fc3a71bd7d1c7e2c0140fafcd3e8dbf10edf95b8f22aa7d5f",
+      "field_changes": [
+        {
+          "field": "$.runs[0].per_user_artifact.file",
+          "operation": "replace",
+          "old": "day2_cost_benchmark_enriched_users/day2_W3_cubic_enriched.json",
+          "new": "private/historical_day2/day2_W3_cubic_enriched.json"
+        }
+      ]
+    },
+    {
+      "file": "results/day2_integration_smoke.json",
+      "old_sha256": "d70e63a8df62df057aaf970a9a53d7d504aed897bd4219101f992a1e10a0791d",
+      "new_sha256": "3ceae389ebd4adde2357d759edca3e18f028632bb0846f294feea2cbcefa1c74",
+      "field_changes": [
+        {
+          "field": "$.runs[0].per_user_artifact.file",
+          "operation": "replace",
+          "old": "day2_integration_smoke_users/day2_mostpopular_W0.json",
+          "new": "private/historical_day2/day2_mostpopular_W0.json"
+        },
+        {
+          "field": "$.runs[1].per_user_artifact.file",
+          "operation": "replace",
+          "old": "day2_integration_smoke_users/day2_turbocf_W1_EPS_linear.json",
+          "new": "private/historical_day2/day2_turbocf_W1_EPS_linear.json"
+        }
+      ]
+    },
+    {
+      "file": "results/day3_primary_comparison_1792mib.json",
+      "old_sha256": "032e1b7d0dba5f301ec1b77abec65048dd6b04f0b7d4767a5334efe64ce33a11",
+      "new_sha256": "b31e6750e8316a1dc741e24f936072bc0f496577f9246235aac78407ce658bd6",
+      "field_changes": [
+        {
+          "field": "$.runs[0].run_artifact.sha256",
+          "operation": "replace",
+          "old": "fde761f73515cfcda9d78ddc0adad68a7d7c9c9f62515b0838c7eff17ec7892c",
+          "new": "17a93f54e2c3168754bdafbf71662e13b3ffebbeb13ba416fd9471971a4cf13d"
+        },
+        {
+          "field": "$.runs[1].run_artifact.sha256",
+          "operation": "replace",
+          "old": "cd398d35d51f18e065551d36698081163a58d6c9dc7821295d269c07bb0ecfd2",
+          "new": "f946009f828718940594fc34636f556a7a9bc9789296c9f0b969a93fe9a27473"
+        },
+        {
+          "field": "$.runs[2].run_artifact.sha256",
+          "operation": "replace",
+          "old": "011d830ea123759b7a2839bd9ecace2649a40833f089121cd12a87104e6e5bf0",
+          "new": "a66694ddb9e9bd96011d93742a795c18a113d4118c6e84e1069ee7499fd6cdac"
+        },
+        {
+          "field": "$.runs[3].run_artifact.sha256",
+          "operation": "replace",
+          "old": "1af8fe3c36a6c6f5bd046a8e15cdb55f415ef614248a69bbf489e1a45e44b24e",
+          "new": "d45f42dd7df5a98d693d2779624be9baabfc30bc858fd286a6217212229ee50e"
+        },
+        {
+          "field": "$.runs[4].run_artifact.sha256",
+          "operation": "replace",
+          "old": "ffb1fe803445941321ec0f579794074dd88b752770d0c6aa5b1d92bd1d16e0fe",
+          "new": "28647fea3a86ae0963da5a1b0b87c1d558d8b30c266c9b54a8ae52c895664df4"
+        },
+        {
+          "field": "$.runs[5].run_artifact.sha256",
+          "operation": "replace",
+          "old": "6a8a4a72ea4294984b92743f8460277d4ca5edcedb839e6c0dbd4b8837056c71",
+          "new": "bee0f0e34a184b91c8ca8604f3914a8b68d96449650150e50393690499e68c1f"
+        },
+        {
+          "field": "$.runs[6].run_artifact.sha256",
+          "operation": "replace",
+          "old": "5cb8f1286107f011366d51eeebfbdba5669c4ddf2cfb0223660f0b64ae6ace76",
+          "new": "c9fc4426023f67a523d607e0493f7ec239d6e5414248110c65a63998a301268f"
+        },
+        {
+          "field": "$.runs[7].run_artifact.sha256",
+          "operation": "replace",
+          "old": "a35ff9c72e39c41183beb30fff7e24ee422288cd69cb4ad29963316db80cfd36",
+          "new": "a2ebb30902ae9b9cd5b178fab1c2477de7aded3737ca05b78bb3a48bb413835c"
+        },
+        {
+          "field": "$.runs[8].run_artifact.sha256",
+          "operation": "replace",
+          "old": "cdb64f657f39315ce4f31fcb9a42d0eb31ee101e122e5d1b866f76524b31535a",
+          "new": "682f8c4de45a240699a11999d478398348ae06229590cf0fb7674eaa6ee6fe5e"
+        },
+        {
+          "field": "$.runs[9].run_artifact.sha256",
+          "operation": "replace",
+          "old": "1c2a94b3e44f2e3a1949af789625059ae7c3d110ffe93192d50830f03b5f389f",
+          "new": "9d4edbafc5b8498fe12ba2786975bccbf5ca7f2f2ad1642a6572a560cbf639c4"
+        },
+        {
+          "field": "$.runs[10].run_artifact.sha256",
+          "operation": "replace",
+          "old": "68e8f30f7dc7191d964b47b5acff30f70f84fa9d1b256c083d6156117d4081bf",
+          "new": "20dff05331acda2fb2707a25ca0d9b9683d6327f880a9e32635bdc8a50a496bf"
+        },
+        {
+          "field": "$.runs[11].run_artifact.sha256",
+          "operation": "replace",
+          "old": "87b168fd3792920dadc72e8c063fc42d68cb83ec867f64f8f5b8fd3270c4bb5a",
+          "new": "d56ee830342e8412e0102fcf130f64be521f285dbc3651e7d2530afbaf4bc0da"
+        }
+      ]
+    },
+    {
+      "file": "results/day3_primary_comparison_2048mib.json",
+      "old_sha256": "b9d2bb7e0b0c3664a26e6390cce8afd38baad7aff36dd5b7ae089b7cfaad9dcc",
+      "new_sha256": "638ea27c42535ce7bd7a3f91d9aad56e77ef8f9463be60f8ef28af3223189039",
+      "field_changes": [
+        {
+          "field": "$.runs[0].run_artifact.sha256",
+          "operation": "replace",
+          "old": "dab9f2c9841e26e1720cd8a6eb0a96649a9c45d761a5b6c020e9280c9ef97444",
+          "new": "23d57c3f41e7bbc9dfc94dafa5e1204565e69f9d90ee6486a42c65841a3e8de4"
+        },
+        {
+          "field": "$.runs[1].run_artifact.sha256",
+          "operation": "replace",
+          "old": "d70363e128583881bc3205521f779c2eb8badbeb7ff5a624597ad996f75dd84e",
+          "new": "3837eb052b03cc33f0772cd30bc71263f98513d55413661bf20fce20c955572e"
+        }
+      ]
+    },
+    {
+      "file": "results/dec04_analysis.json",
+      "old_sha256": "54bffa6c1b1197d9b05f65d5509d208f127114046657de3e72961272023a0846",
+      "new_sha256": "2919e7493b03c7877f1b15fea1d5fa58b89c4972f667215461ca81d9da736a87",
+      "field_changes": [
+        {
+          "field": "$.primary_registry.sha256",
+          "operation": "replace",
+          "old": "032e1b7d0dba5f301ec1b77abec65048dd6b04f0b7d4767a5334efe64ce33a11",
+          "new": "b31e6750e8316a1dc741e24f936072bc0f496577f9246235aac78407ce658bd6"
+        }
+      ]
+    },
+    {
+      "file": "results/dec04_rq1_paired.json",
+      "old_sha256": "e70a3f09fe64dfdb17dd0d9576322c709412c6dd31c08264ff1285c1fc29f103",
+      "new_sha256": "3c591a3d8260ca4e952a7226697b46630ac942aea597c3d05084922f90b3fb4a",
+      "field_changes": [
+        {
+          "field": "$.primary_registry.sha256",
+          "operation": "replace",
+          "old": "032e1b7d0dba5f301ec1b77abec65048dd6b04f0b7d4767a5334efe64ce33a11",
+          "new": "b31e6750e8316a1dc741e24f936072bc0f496577f9246235aac78407ce658bd6"
+        }
+      ]
+    }
+  ],
+  "private_artifact_relocations": [
+    {
+      "original_file": "results/day2_cost_benchmark_enriched_users/day2_W3_cubic_enriched.json",
+      "file": "results/private/historical_day2/day2_W3_cubic_enriched.json",
+      "sha256_unchanged": "d898a89e5e38dc3ddc1f8be2529636c700f022989236802cf19f5258557a0cb2",
+      "user_count": 50000
+    },
+    {
+      "original_file": "results/day2_integration_smoke_users/day2_mostpopular_W0.json",
+      "file": "results/private/historical_day2/day2_mostpopular_W0.json",
+      "sha256_unchanged": "b3276fd78ee24bf174ecb2479bbd1681404860c79dde0b2add0db617a75f5ab8",
+      "user_count": 50000
+    },
+    {
+      "original_file": "results/day2_integration_smoke_users/day2_turbocf_W1_EPS_linear.json",
+      "file": "results/private/historical_day2/day2_turbocf_W1_EPS_linear.json",
+      "sha256_unchanged": "8bd8054c89c72466477f9c339aa1c157964d907f80818ef0b852a646cc5dab57",
+      "user_count": 50000
+    }
+  ],
+  "commits_containing_original_paths": [
+    {
+      "commit": "70f6fd125d2ffc3b1fceb6e1738890aeadd58849",
+      "affected_files": 14
+    },
+    {
+      "commit": "40d57c39bf003cc2d6e6a8eacdd405fb9cb12aa7",
+      "affected_files": 14
+    },
+    {
+      "commit": "8468317956233fc411f8d9a2352721f596ae7f16",
+      "affected_files": 14
+    },
+    {
+      "commit": "14983dbbe60a75d79aa7b668352e975e7825ac70",
+      "affected_files": 14
+    },
+    {
+      "commit": "5413a508d486ee5c218ebdd27a3bc15e73844f11",
+      "affected_files": 14
+    },
+    {
+      "commit": "d62fa8838bcf7549e0917e2547134fea3d96f7f5",
+      "affected_files": 14
+    }
+  ],
+  "preservation": {
+    "new_experiments": 0,
+    "dataset_hash_changes": 0,
+    "numerical_measurement_changes": 0,
+    "historical_failure_records_removed": 0,
+    "proposal_changes": 0,
+    "history_rewritten": false
+  }
+}

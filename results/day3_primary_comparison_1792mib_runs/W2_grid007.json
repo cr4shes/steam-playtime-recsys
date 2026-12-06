@@ -3,7 +3,7 @@
   "created_utc": "2026-12-03T15:23:54.286187+00:00",
   "purpose": "Fixed declared validation experiments; no test evaluation or automatic selection",
   "requested_configuration": {
-    "data_dir": "C:\\Users\\Serge\\Desktop\\RecSys\\steam-playtime-recsys\\data\\raw\\cpgrec_steam",
+    "data_dir": "data/raw/cpgrec_steam",
     "evaluation": {
       "k_values": [
         10,
@@ -28,7 +28,7 @@
       }
     ]
   },
-  "configuration_sha256": "777e46243975b7e66337f20b206d3f7bf161cf5ed6c9e24195e2a4627f86c5fc",
+  "configuration_sha256": "1b94a013c756edc2c3b0fda41c1eb124cde3371304ebfee3015a3e54ec6df92b",
   "input_files": [
     {
       "file": "train_game.txt",
@@ -337,5 +337,6 @@
       "monitored_actual_worker": true,
       "monitoring_error": null
     }
-  }
+  },
+  "requested_configuration_path_base": "repository_root"
 }

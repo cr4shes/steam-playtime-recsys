@@ -9,7 +9,7 @@ from gamerel.validation import run_validation, save_validation_result, validate_
 
 def test_ignored_private_sidecars_can_be_saved_inside_repo_but_not_tracked(tmp_path):
     subprocess.run(['git','init',str(tmp_path)],check=True,capture_output=True)
-    (tmp_path/'.gitignore').write_text('/results/private/\n')
+    (tmp_path/'.gitignore').write_text('/' + 'results/private/' + '\n')
     private = tmp_path/'results/private/experiment'
     assert validate_private_dir(private) == 'ignored_repository_private'
     config = {'data_dir':str((Path(__file__).parent/'fixtures').resolve()),

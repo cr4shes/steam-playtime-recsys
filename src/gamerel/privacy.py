@@ -10,6 +10,12 @@ from .paths import is_local_absolute_path
 # Exclude decimal fractions and substrings of hashes; do not echo matching text.
 IDENTIFIER = re.compile(r'(?<![\w.])\d{17}(?!\w)')
 TEXT_SUFFIXES = {'.py', '.md', '.json', '.toml', '.txt', '.ps1', '.yml', '.yaml', '.cfg'}
+ABSOLUTE_IN_TEXT = re.compile(
+    r'''(?<![\w./:\\}$~-])(?:[A-Za-z]:[\\/][^\s`"'<>]*'''
+    r'''|\\\\[A-Za-z0-9_.-]+\\[A-Za-z0-9_.-][A-Za-z0-9_.$-]+'''
+    r'''|/(?:home|Users|tmp|var|opt|mnt|private|usr|etc)(?=[/\s`"'<>]|$)'''
+    r'''|/[A-Za-z_.-][A-Za-z0-9_.-]*/[A-Za-z0-9_.-]+'''
+    r'''|file://[A-Za-z0-9_/\\.-]+)''', re.IGNORECASE)
 
 
 def _absolute_locations(value,location='$'):
@@ -19,11 +25,23 @@ def _absolute_locations(value,location='$'):
     elif isinstance(value,list):
         for index,child in enumerate(value):
             yield from _absolute_locations(child,f'{location}[{index}]')
-    elif is_local_absolute_path(value):
+    elif is_local_absolute_path(value) or (isinstance(value, str) and ABSOLUTE_IN_TEXT.search(value)):
         yield location
 
 
+def _has_private_user_metrics(value):
+    if isinstance(value, dict):
+        values = value.get('values')
+        if isinstance(values, dict) and isinstance(values.get('evaluation_index'), list):
+            return True
+        return any(_has_private_user_metrics(child) for child in value.values())
+    if isinstance(value, list):
+        return any(_has_private_user_metrics(child) for child in value)
+    return False
+
+
 def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozenset()) -> list[dict]:
+    # Keep the keyword for callers; prior tracking grants no privacy exemptions.
     findings = []
     for path in sorted(set(paths)):
         parts = path.parts
@@ -32,7 +50,7 @@ def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozens
                      or parts[0].startswith('.venv') or 'private' in parts
                      or path.suffix in {'.zip', '.npz', '.npy', '.parquet', '.pkl'}
                      or (path.suffix in {'.csv', '.tsv'} and parts[:2] != ('tests', 'fixtures'))
-                     or (any(part.endswith('_users') for part in parts) and path not in historical_paths))
+                     or any(part.endswith('_users') for part in parts))
         if forbidden:
             findings.append({'file': path.as_posix(), 'kind': 'forbidden_git_path'})
             continue
@@ -42,10 +60,12 @@ def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozens
         for n, line in enumerate(full.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
             if IDENTIFIER.search(line):
                 findings.append({'file': path.as_posix(), 'line': n, 'kind': 'possible_private_identifier'})
-        # Historical measured records stay byte-exact. Reject local paths in new
-        # public JSON even if someone bypasses the normal result serializer.
-        if path.suffix=='.json' and path not in historical_paths:
+            if path.suffix != '.json' and path.name not in {'.gitignore', '.gitattributes'} and ABSOLUTE_IN_TEXT.search(line):
+                findings.append({'file': path.as_posix(), 'line': n, 'kind': 'absolute_local_path'})
+        if path.suffix=='.json':
             payload=json.loads(full.read_text(encoding='utf-8'))
+            if _has_private_user_metrics(payload):
+                findings.append({'file': path.as_posix(), 'kind': 'private_user_metrics'})
             for location in _absolute_locations(payload):
                 findings.append({'file':path.as_posix(),'json_path':location,'kind':'absolute_local_path'})
     return findings
@@ -55,16 +75,10 @@ def main():
     root = Path.cwd()
     raw = subprocess.check_output(['git', '--no-optional-locks', 'ls-files', '-z',
                                    '--cached', '--others', '--exclude-standard'], cwd=root)
-    paths = [Path(name) for name in raw.decode('utf-8').split('\0') if name]
-    # Preserve previously committed indexed results; new sidecars are private.
-    # HEAD, rather than the index, prevents a newly staged sidecar bypassing this.
-    try:
-        historical = subprocess.check_output(['git', '--no-optional-locks', 'ls-tree', '-r',
-                                               '--name-only', '-z', 'HEAD'], cwd=root)
-        historical_paths = {Path(name) for name in historical.decode('utf-8').split('\0') if name}
-    except subprocess.CalledProcessError:
-        historical_paths = set()
-    findings = scan_public_files(root, paths, historical_paths=historical_paths)
+    # Omit working-tree deletions awaiting student staging; inspect every file
+    # actually proposed to remain, including forcibly tracked ignored files.
+    paths = [Path(name) for name in raw.decode('utf-8').split('\0') if name and (root/name).is_file()]
+    findings = scan_public_files(root, paths)
     print(json.dumps({'files_checked': len(set(paths)), 'findings': findings}, indent=2))
     raise SystemExit(bool(findings))
 

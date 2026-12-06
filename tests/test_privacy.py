@@ -29,10 +29,9 @@ def test_new_user_sidecars_and_internal_records_are_rejected(tmp_path):
     assert len(scan_public_files(tmp_path, paths)) == 2
 
 
-def test_historical_committed_sidecar_is_scanned_for_identifiers(tmp_path):
+def test_historical_committed_sidecar_has_no_private_path_exemption(tmp_path):
     path = Path('results/old_users/run.json')
     (tmp_path/path).parent.mkdir(parents=True)
     (tmp_path/path).write_text('{"evaluation_index":[0]}')
-    assert scan_public_files(tmp_path, [path], historical_paths={path}) == []
-    (tmp_path/path).write_text(str(10**16+23))
-    assert scan_public_files(tmp_path, [path], historical_paths={path})[0]['kind'] == 'possible_private_identifier'
+    assert scan_public_files(tmp_path, [path], historical_paths={path}) == [
+        {'file': path.as_posix(), 'kind': 'forbidden_git_path'}]

@@ -318,7 +318,7 @@
       },
       "run_artifact": {
         "file": "day3_primary_comparison_2048mib_runs/W0_grid000.json",
-        "sha256": "dab9f2c9841e26e1720cd8a6eb0a96649a9c45d761a5b6c020e9280c9ef97444"
+        "sha256": "23d57c3f41e7bbc9dfc94dafa5e1204565e69f9d90ee6486a42c65841a3e8de4"
       }
     },
     {
@@ -472,7 +472,7 @@
       },
       "run_artifact": {
         "file": "day3_primary_comparison_2048mib_runs/W0_grid001.json",
-        "sha256": "d70363e128583881bc3205521f779c2eb8badbeb7ff5a624597ad996f75dd84e"
+        "sha256": "3837eb052b03cc33f0772cd30bc71263f98513d55413661bf20fce20c955572e"
       }
     }
   ],

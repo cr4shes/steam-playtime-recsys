@@ -310,7 +310,7 @@
         "total": 15.378667799988762
       },
       "per_user_artifact": {
-        "file": "day2_integration_smoke_users/day2_mostpopular_W0.json",
+        "file": "private/historical_day2/day2_mostpopular_W0.json",
         "sha256": "b3276fd78ee24bf174ecb2479bbd1681404860c79dde0b2add0db617a75f5ab8",
         "cohort": {
           "count": 50000,
@@ -446,7 +446,7 @@
         "evaluation_excluding_scoring": 15.559129600063898
       },
       "per_user_artifact": {
-        "file": "day2_integration_smoke_users/day2_turbocf_W1_EPS_linear.json",
+        "file": "private/historical_day2/day2_turbocf_W1_EPS_linear.json",
         "sha256": "8bd8054c89c72466477f9c339aa1c157964d907f80818ef0b852a646cc5dab57",
         "cohort": {
           "count": 50000,

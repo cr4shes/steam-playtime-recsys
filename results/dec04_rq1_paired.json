@@ -4,7 +4,7 @@
   "scope": "exploratory_validation_after_filter_selection",
   "primary_registry": {
     "file": "day3_primary_comparison_1792mib.json",
-    "sha256": "032e1b7d0dba5f301ec1b77abec65048dd6b04f0b7d4767a5334efe64ce33a11"
+    "sha256": "b31e6750e8316a1dc741e24f936072bc0f496577f9246235aac78407ce658bd6"
   },
   "input_files": [
     {
