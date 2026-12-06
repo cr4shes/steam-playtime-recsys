@@ -102,6 +102,12 @@ confirmatory tests; no new Wilcoxon/p-value claims are made.
 Engaged-target recovery is a different estimand from ownership recovery. It
 conditions on observed held-out engagement and excludes missing/zero durations;
 missingness and user-cohort changes may explain part of any apparent advantage.
+The eligible-user cohorts are outcome-defined by validation duration labels,
+not pre-existing training-derived user types. Re-evaluating ownership within
+them describes this conditioning; it does not identify an independent cohort
+effect apart from relevance. The later [same-user disjoint-target analysis](../reports/dec06_mechanism.md)
+keeps all 21,223 median-eligible users fixed, with zero metrics for empty
+subgroups and nonempty-user results separately reported.
 Median/Q75 relevance is also conceptually aligned with game-relative percentiles.
 A favorable result does not prove actual preference, causal usefulness of exact
 duration assignment, or superiority on the original RQ1. Shuffle-seed uncertainty,

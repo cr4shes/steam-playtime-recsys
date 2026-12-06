@@ -297,10 +297,11 @@ means exactly, plus weight multisets, missing weights and binary topology.
 | h60/eligible_users | 28414 | 0.272059 | 0.115292 | 0 |
 | h60/empty_target_users | 21586 | 0.454018 | 0.660237 | 13721 |
 
-A cohort shift already changes comparisons even without changing relevance.
-Here ownership NDCG is recomputed on the same engaged-user subsets, while
-retaining all their ownership targets. These are descriptive auxiliary
-comparisons with no new uncertainty analysis:
+These subsets are outcome-defined: eligibility depends on validation
+duration labels. Ownership NDCG is recomputed on those same subsets while
+retaining all their ownership targets. This describes conditioning on
+validation outcomes, not an independent cohort effect or a pre-existing
+user type. These auxiliary comparisons have no new uncertainty analysis:
 
 | Engaged-user subset | Ownership W2-W0 | Ownership W2-SHUF0 | Ownership GLOBAL-GLOBAL_SHUF0 |
 |---|---:|---:|---:|
@@ -319,8 +320,9 @@ No secondary metric or target was substituted to declare a universal winner.
 Under full ownership, both W2 and GLOBAL have lower NDCG than their shuffled
 controls. Under engaged targets they exceed their assignment controls. However,
 the same reversal is already partly present when ownership is evaluated on
-engaged-user subsets. Thus target redefinition and cohort selection both matter;
-the entire change must not be attributed to target relevance alone. Models and
+engaged-user subsets. These subsets are themselves defined by validation
+outcomes; this does not separate independent effects of cohort and relevance.
+Neither causal attribution nor a pre-existing user-type claim follows. Models and
 candidate sets did not change. Per-item equalization cannot by itself explain
 within-item shuffle differences because item means/multisets are fixed, but
 user histories/degrees and normalized graph structure change with assignment.

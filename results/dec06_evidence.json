@@ -1,0 +1,34 @@
+{
+  "scope": "validation_only_posthoc_exploratory",
+  "records": [
+    {
+      "file": "results/dec06_prepare.json",
+      "sha256": "1e62076dd8e6855745d71a6786ea9a8309407d0efcb19cf6b7e441ea6171713c"
+    },
+    {
+      "file": "results/dec06_ranks/W0.json",
+      "sha256": "5e510fcc954f859076b4c644d272d7604a3aabcae3addc9cb423b963f9c57dc4"
+    },
+    {
+      "file": "results/dec06_ranks/W2.json",
+      "sha256": "88864a7d5cf0bd9f299f1e370c3413e42c95b5765dbfadca994bb9345b65eaca"
+    },
+    {
+      "file": "results/dec06_analysis.json",
+      "sha256": "5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d"
+    }
+  ],
+  "fixed_cohort_users": 21223,
+  "ownership_population_users": 50000,
+  "bootstrap_settings": {
+    "n_resamples": 10000,
+    "seed": 20261204,
+    "batch_size": 16,
+    "resampling_unit": "user",
+    "rng": "PCG64",
+    "confidence_level": 0.95,
+    "quantile_method": "linear",
+    "intervals": "pointwise_exploratory",
+    "fixed_user_draws_shared_across_three_categories": true
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "status": "complete",
+  "created_utc": "2026-12-05T19:20:54.669331+00:00",
+  "scope": "validation_only_posthoc_exploratory_December6_workload",
+  "configuration": {
+    "workload": "December6 mechanism/report handoff",
+    "data_dir": "data/raw/cpgrec_steam",
+    "model": {
+      "alpha": 0.5,
+      "power": 1,
+      "filter_order": 2,
+      "batch_size": 256,
+      "epsilon": 0.05
+    },
+    "bootstrap": {
+      "n_resamples": 10000,
+      "seed": 20261204,
+      "batch_size": 16
+    },
+    "partition": {
+      "cohort": "original_median_eligible_21223",
+      "empty_subgroup_truth": "zero_metrics_in_fixed_cohort",
+      "unknown_positive_threshold": "inapplicable_report_separately",
+      "cold_ranks": "unrankable_misses_not_fabricated_ranks"
+    },
+    "length": {
+      "arms": [
+        "W0",
+        "W1",
+        "W2",
+        "GLOBAL"
+      ],
+      "population": "original50000",
+      "unit": "defined_recommendation_slots",
+      "undefined_training_median": "exclude_slot_and_report_count",
+      "transform": "expm1(mean(log1p(training_median_minutes)))"
+    },
+    "observability": [
+      "observed_fraction<=0.5",
+      "0.5<observed_fraction<=0.9",
+      "observed_fraction>0.9"
+    ]
+  },
+  "job": "prepare",
+  "code_revision": {
+    "head": "5413a508d486ee5c218ebdd27a3bc15e73844f11",
+    "dirty": true,
+    "source_hashes_are_authoritative": true
+  },
+  "source_sha256": {
+    "__init__.py": "306151a8acca8b3cfe730656f5eaaeb5da570c1e3819ecd2571cf340b24285cf",
+    "audit.py": "4d5c7eb6debc061c085c800a2742ec7dfbe8b0ad99e9c6eb7525e97bcd9697c6",
+    "benchmark.py": "1d3d537d7e29d0a431649759486374da9932dcef18c52fee42c1492bb8e5347a",
+    "data.py": "29acb09f1d471e8d4a5c8ae377a0e33fdb8a4527c4fb7938a896b466cf9d7aea",
+    "evaluation.py": "32eb461db497dfb713c77c31754442051024b8a1d97f58fa3198844baa3f5cf5",
+    "grouping.py": "3f9832a60e45f5c358c8244a0b865efa66323050af03291f02fad9c6d10dad24",
+    "models.py": "b8b5e2fd0258006071c0cf1cac805f6640636056637156efb50eafd2b8274995",
+    "paired.py": "5cead940f2fe3ad9c1386d473800ffbe8106e50cc8fb2c95f619efb5e99202a2",
+    "paths.py": "836188840639a7eafe2f520bb18f7881b7b2994e977847f4ccf6f633664d3238",
+    "privacy.py": "31fc94e7d8739bbd8e3d2f7d610ca7e7113ab7da42f9283baaec6d2af65e934f",
+    "report_checks.py": "cd33fe049ceba8b3e0826263bb87c5395305acc360a176ad998be0dd92febbf6",
+    "research_analysis.py": "69519b122218e8ea7185715173d7609b89ef8f17f990169c855ec4f9af51337c",
+    "stats.py": "b7f0e93bfde2d2944c8015bfc0c62b318e3731a4f4e874ab8924dfbd3a56dfa4",
+    "sweep.py": "71338630df144fce1f49c9fe5b79973f2a8671944dc9628fa312016f21fea23c",
+    "targets.py": "0a58823636de8bf1a9eccc710d74e641ff7d324c01d100c364b6130cd0626193",
+    "turbocf.py": "c9f898a677ad48bef888bbee7dec84f1986a92f73037d43ed4930b9892e74763",
+    "validation.py": "0461b01a7d6cdf37cd6c2ac69f3977606db995e116bfa3e96ff5fb8d29173890",
+    "weighting.py": "b70789abbe6ee282f9e309e37dc4053ae00c4e73ea1f3eee5321bf74f8cd5f9f"
+  },
+  "runner_sha256": "dd2cd9b075db95b8f0ac2b9eedb4a276dc5753ae621c024ad6552704df2a9aa3",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "input_files": [
+    {
+      "file": "train_game.txt",
+      "bytes": 22282240,
+      "sha256": "fa1a1eef1c84eb922943f065dfe095d07fcc3786c9f66138fbe8210f4b4e8e00"
+    },
+    {
+      "file": "train_time.txt",
+      "bytes": 22282240,
+      "sha256": "f4001148cfc80ac02c91756620b02e9cc39b0ad46f25e438662217f111550681"
+    },
+    {
+      "file": "valid_data/valid_game.txt",
+      "bytes": 1524700,
+      "sha256": "61b24eb07a3ff1f38e365efadb5f1c7b41b2e197cdf24dd361396487ea19ac0d"
+    },
+    {
+      "file": "valid_data/valid_time.txt",
+      "bytes": 1304514,
+      "sha256": "cba98ffbdd50bae91d6016262a01b63f81c5e78a2e22d098d6c3f93e7e2ab4ee"
+    }
+  ],
+  "cohort": {
+    "count": 50000,
+    "sha256": "331d793d3cca69142db42a9ac788edef5e2cca2e1707111350e645bd851e3e29"
+  },
+  "selected_cohort": {
+    "users": 21223,
+    "sha256": "1c66c0cba41185dce5cf229fb8a06f28c59cbe632a933eca2b3b632465b48351"
+  },
+  "selected_user_targets": 76287,
+  "applicable_targets": 76286,
+  "counts": {
+    "engaged": {
+      "targets": 34106,
+      "nonempty_users": 21223,
+      "empty_users_in_fixed_cohort": 0,
+      "cold_targets": 0
+    },
+    "below_or_zero": {
+      "targets": 20717,
+      "nonempty_users": 7733,
+      "empty_users_in_fixed_cohort": 13490,
+      "cold_targets": 0
+    },
+    "missing": {
+      "targets": 21463,
+      "nonempty_users": 6349,
+      "empty_users_in_fixed_cohort": 14874,
+      "cold_targets": 0
+    },
+    "inapplicable_observed_positive": {
+      "targets": 1,
+      "nonempty_users": 1,
+      "empty_users_in_fixed_cohort": 21222,
+      "cold_targets": 1
+    }
+  },
+  "stratum_sizes": [
+    17208,
+    19501,
+    13291
+  ],
+  "private_plan": {
+    "file": "results/private/dec06_mechanism/plan.npz",
+    "sha256": "fe48486372a4d5f9f25a186609a8bc8de456869c62afc6f8837a6e342ea88163"
+  },
+  "source_target_record": {
+    "file": "results/engaged_targets.json",
+    "sha256": "7d9f8c34b9d59778a22d2d2efe8965cd0d0748ed30152cff3e6223ccff8de00a"
+  },
+  "worker_seconds": 20.89843390000169,
+  "benchmark": {
+    "os_memory": {
+      "peak_working_set_bytes": 700878848,
+      "working_set_bytes": 134057984,
+      "private_bytes": 845234176,
+      "peak_pagefile_usage_bytes": 1522233344
+    },
+    "resource_gate": {
+      "passed": true,
+      "failure_reason": null,
+      "worker_exit_code": 0,
+      "timeout_seconds": 120.0,
+      "memory_ceiling_bytes": 1879048192,
+      "parent_wall_seconds": 27.525227299993276,
+      "sampled_peak_private_bytes": 1522233344,
+      "sampled_peak_working_set_bytes": 700878848,
+      "memory_limit_applies_to": "working_set_and_private_committed_bytes",
+      "machine_memory_before": {
+        "total_physical_bytes": 33667375104,
+        "available_physical_bytes": 13523156992
+      },
+      "sample_interval_seconds": 0.05,
+      "monitored_actual_worker": true,
+      "monitoring_error": null
+    }
+  }
+}

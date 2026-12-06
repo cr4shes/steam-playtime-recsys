@@ -19,7 +19,7 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The current suite contains 256 tests, including parsing, leakage/duplicates,
+The current suite contains 264 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
 privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
 benchmark timeout/private-peak/startup cleanup paths, bounded comparison identity
@@ -120,6 +120,44 @@ Neither required a model rerun. Equation renderings, PDF inspection images,
 execution notes and full changed-file hashes are retained privately outside Git.
 
 ## Historical experiment records
+
+The [December6 mechanism handoff](../reports/dec06_mechanism.md), executed early
+on December5, reuses saved validation top20 rankings for disjoint-target,
+recommendation-playtime and training-observability analyses. Only W0/W2 on the
+21,223 original median-eligible users needed additional full-catalog scoring
+for direct target ranks. Both arms matched every prior top20 exactly. The four
+jobs passed120s/1792MiB guards: maximum wall48.984s, peak private1487.10MiB.
+All previous result JSON, model mathematics, proposal, report source/PDF and
+59 existing private artifacts remain byte-identical. Four new indexed private
+files stay ignored; public aggregates contain no individual records.
+
+Verification measured264 development tests in43.34s and264 isolated non-editable
+installed-package tests in43.12s, with source-path injection disabled. Dependency
+consistency passed. Eight new tests cover disjoint targets/undefined thresholds,
+rank movement/cold rankability, length-slot weighting and missing medians, and
+exact training-observability boundaries. Independent full-rank-to-metric joins
+reconstruct all six category/arm arrays; a direct index-gather bootstrap matches
+the count-weighted below/zero interval to1e-14. Independent length calculation
+and stratum-weighted ownership reconciliation pass. The Git-visible privacy
+scanner checks198 files with zero findings, but exempts already committed JSON
+from path rejection. A stricter full-result scan finds14 unchanged Day3 records
+with absolute paths in requested_configuration.data_dir (12 in the1792MiB run
+directory, two in the2048MiB directory). These historical records were preserved;
+their metadata needs a separate portability correction with dependent hash
+updates before claiming repository-wide path cleanliness. Today's18 changed
+files contain no absolute local paths; identifier/credential checks pass.
+Detailed scan evidence stays private. Source/config/input/artifact hashes are linked in the new evidence
+registry. No model job failed or required a retry. The initial external reference
+check used float32 log2 on compact int16 ranks, differing by at most2.21e-8;
+explicit float64 reference arithmetic resolved it without changing saved results
+or relaxing the assertion tolerance. Operational evidence stays outside Git.
+All inference remains validation-only, post-hoc, pointwise and exploratory.
+
+The student [correction/evidence sheet](INTERMEDIATE_REPORT_CORRECTIONS.md),
+[protocol-lock draft](PROTOCOL_LOCK_DRAFT.md) and [schedule](RESEARCH_SCHEDULE_DEC05.md)
+support revision rather than replacing the manuscript. Cohort wording in the
+engaged summary/generator now explicitly identifies validation-outcome-defined
+conditioning; its historical numerical results and registry are unchanged.
 
 The later December5 [secondary target analysis](evaluation_targets.md) preserves
 the original ownership evaluation and adds fixed post-hoc Median/Q75/H60 labels,

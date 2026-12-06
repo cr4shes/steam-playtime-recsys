@@ -1,125 +1,162 @@
-# Student correction sheet — December5 evidence
+# Student correction and evidence sheet — December6 workload
 
-This is a targeted editing handoff. The existing report source and five-page PDF
-have not been rewritten. The student remains the final academic author/editor.
-All added numerical statements below are locally reproduced validation evidence:
-[scientific summary](../reports/dec05_scientific_controls.md) and
-[hashed records](../results/dec05_evidence.json). No test-set result is available.
+Prepared early on December5,2026, using actual recorded execution timestamps.
+This is a targeted student editing handoff, not a manuscript rewrite. The report
+source, five-page review PDF and submitted Proposal v5 are preserved. All findings
+below are **validation-only, post-hoc and exploratory**, not held-out performance
+or causal conclusions. The student remains the final academic author/editor.
 
-1. **Spectral mechanism — Experimental Results, PDF page3.** Replace the sentence
-   “The cause of the accuracy collapse is not isolated by this bounded study” with:
+## 1. Preserve the original question and the negative ownership result
 
-   > Subsequent diagnostics identify excessive graph scale as the mechanism for
-   > the observed W0 collapse. At alpha=0.7 the maximum training-graph eigenvalue is
-   > 22.329153 and nine eigenvalues exceed2. The second-order response
-   > f(t)=2t-t² is negative above2, giving f(22.329153)=-453.932760. W2 likewise has
-   > ten eigenvalues above2. W0 alpha=0.7 validation NDCG@20 changes from0.015412
-   > to0.471665 with the explicitly diagnostic input P/lambda_max(P), while the
-   > original linear filter gives0.444396. These controls support the spectral-scale
-   > explanation; spectral rescaling is not part of the accepted Turbo-CF method.
+At fixed second-order Turbo-CF, alpha0.5, power1, W0 ownership NDCG@20 is
+0.514147 versus W2 0.508472 and W3 0.508310 (50,000 warm users,116,314 targets).
+Median-engaged relevance is a new secondary outcome, discovered post-hoc:
+34,106 targets on21,223 eligible users; W0 NDCG0.356341 versus W2 0.368568.
+Label original ownership H1/RQ1 primary and game-relative median engagement
+H1b/RQ1b secondary; Q75 and H60 are sensitivities. Do not substitute engaged
+performance for a successful primary H1 result or call it measured preference.
+See [target protocol](evaluation_targets.md) and [engaged results](../reports/engaged_validation.md).
+The historical unrecovered played-only claim remains unverified; these newly
+specified, hashed analyses do not retroactively establish its provenance.
 
-   Keep original model equations unchanged. Do not infer a universally invalid
-   alpha range from this dataset. At alpha0.5 both W0/W2 graphs have radius1 under
-   the project's weighted degree convention; this is distinct from explicitly
-   normalizing an arbitrary-alpha graph by its measured spectral radius.
+## 2. Same users: disjoint targets and direct movement
 
-2. **Near99% tail share — same paragraph and any breadth discussion.** Replace
-   “Tail share approaches99%” plus its interpretation with:
+The [mechanism evidence](../reports/dec06_mechanism.md) retains the same21,223
+median-eligible users. Empty category truth gets Recall/NDCG=0 in the primary
+means. The independent preview's below/zero and missing differences used
+nonempty-user averaging; do not put them in a table claiming fixed users.
 
-   > Near99% tail share at alpha=0.7 accompanies a pathological second-order filter
-   > outcome and severe accuracy loss. The fixed256-user W0 diagnosis shows a
-   > reversal of the popularity–mean eligible-score association from+0.961754 to
-   > -0.963650; the typical popular relevant target moves from rank12 to2375.
-   > This concentration does not demonstrate better recommendations for tail games.
+| Category | Targets | Nonempty users / fixed21,223 | Fixed-user delta N20 [95% CI] | Nonempty-user delta N20 | Direct net hits20 |
+|---|---:|---:|---|---:|---:|
+| Positive observed >= training median | 34,106 | 21,223 | +0.012227 [0.010511,0.013938] | +0.012227 | +580 |
+| Below median or observed zero | 20,717 | 7,733 | -0.004021 [-0.004867,-0.003203] | -0.011035 | -268 |
+| Missing duration | 21,463 | 6,349 | -0.001684 [-0.002430,-0.000937] | -0.005628 | +73 |
 
-   Keep the full-validation and256-user denominators distinct. Do not characterize
-   this pathological outcome as a desirable breadth/accuracy trade-off. The
-   ordinary alpha0.3/0.5 accuracy-versus-coverage comparisons remain separate.
+A/B/C partition76,286 applicable targets; one additional observed-positive cold
+item has no training median/rank. All76,287 selected-user targets are accounted
+for. It remains an ownership miss. For each arm all21,223 top20 lists exactly
+match prior caches. New full-catalog target ranks show improved/worse/tied counts
+16,995/8,643/8,468;9,026/8,958/2,733;9,354/8,141/3,968. All three median rank
+changes are0; full quantiles and top20 gains/losses are in the linked evidence.
+These counts support actual rank movement, not uniform promotion/demotion of
+entire categories. Missing targets gain73 aggregate hits yet lose macro NDCG;
+there is no contradiction because user averaging and rank discounts differ.
+Subgroup NDCGs have different ideal denominators and do not sum to ownership NDCG.
 
-3. **Grid-limited alpha selection — Abstract, Results TableIII, Conclusion.** The
-   Results already limits selection to {0.3,0.5,0.7}; retain that restriction.
-   Prefer “Alpha0.3 achieved the highest validation NDCG@20 among the three tested
-   values for each scheme.” Never use “globally optimal alpha0.3.” These are
-   selected-validation sensitivity results, not test results or a global optimum.
+## 3. Correct the cohort interpretation
 
-4. **Small W3/W2 difference — Results/Conclusion, PDF pages3–4.** Replace any
-   interpretation of “W3 overtakes W2 slightly” with:
+Replace any wording like 'cohort selection matters independently of target
+relevance' with: **The engaged cohort is outcome-defined by observed validation
+duration labels. Conditioning on that subset also changes ownership comparisons;
+it does not identify an independent cohort effect or a pre-existing user type.**
+For example, ownership W2-W0 NDCG is+0.005478 within median-eligible users but
+-0.005676 in all50,000 users. This is descriptive outcome conditioning, not a
+causal decomposition. Same-user disjoint-target comparisons control their user
+denominator, not the selection of those21,223 users from the population.
 
-   > At the matched-grid selected alpha0.3, W3 minus W2 NDCG@20 is0.000419.
-   > This small descriptive difference is conditional on validation selection;
-   > no independent significance or practical-superiority claim is established.
+## 4. Training-only observability: association, not exclusive cause
 
-   Preserve the fixed-alpha0.5 ordering W0>W2>W3>W1 and selected ordering
-   W0>W3>W2>W1. Do not attach the old fixed-alpha confidence intervals to this
-   newly selected difference.
+Observed training-duration share includes recorded zeros as observed. The
+exhaustive strata <=50%,(50%,90%],>90% contain17,208/19,501/13,291 users.
+Ownership W2-W0 NDCG differences are-0.001110[-0.002674,0.000436],
++0.000030[-0.001727,0.001802],-0.019959[-0.023008,-0.016952]. Median training
+history sizes are7/15/8 interactions. These strata use training only, but activity,
+item composition and missingness mechanisms may also differ. Do not attribute
+the differences exclusively to observability or infer causal user types.
 
-5. **Global percentile control — add a short Results paragraph/table after
-   bounded shrinkage sensitivity.** Suggested text:
+## 5. H60 and the recommendation-playtime proxy
 
-   > A separate global-percentile endpoint control uses W3 lambda=1e9 at fixed
-   > alpha0.5, second-order filtering and power1. Its maximum weight deviation from
-   > the training-only global-midrank reference is1.36e-5; missing durations remain
-   > neutral. Validation NDCG@20 is0.492056 and coverage0.623130, versus W2's0.508472
-   > and0.692681. Sparse/middle/dense target hits are50/332/58886, compared with
-   > W2's59/417/62074 on the same516/2395/113393 targets. W0 remains highest overall
-   > at NDCG0.514147. This finite-lambda diagnostic separates game-relative from
-   > approximately global percentiles; it does not replace primary W3 lambda15.
+On H60 eligible users GLOBAL NDCG0.385415 and W1 0.383225 exceed W2 0.374489;
+median/Q75 favor W2/W3. Across all50,000 users' top20 slots, the training-item
+median proxy exp(mean(log1p(median minutes)))-1 is W0 236.244, W2 230.093,
+GLOBAL299.357 and W1 342.082 minutes. The unit is a recommendation slot, not a
+unique game. Exclude/count undefined training medians:21/28/22/24 slots out of
+1,000,000 respectively; do not impute zero. Exact formula/values take precedence
+over approximate external previews (238/231/301/344), whose calculation artifacts
+were not supplied. This observational association is compatible with task-dependent
+recommendation composition; it does not prove intrinsic game length or a causal
+explanation of H60. Do not overwrite original H60 measurements.
 
-   Report the finite approximation explicitly. Keep group recall, item coverage,
-   tail recommendation share and overall macro user NDCG distinct. No joint
-   alpha/lambda tuning or new significance test was performed.
+## 6. Missingness remains a major limitation
 
-6. **W2_SHUF — retain negative-control status, Results PDF page4.** Add or retain:
+Validation has42,129 missing-duration targets and4,898 observed zeros; missing
+is never zero. There are13,721 users with every validation duration missing.
+Median-eligible/empty-user groups have mean validation missing shares0.123284/
+0.518167 and mean training missing shares0.261314/0.416473. No missing-at-random
+assumption is established. Engaged outcomes omit unobserved labels and therefore
+cannot estimate preference for every ownership interaction. Training-item
+thresholds and recommendation proxies include observed zeros; all fitting uses
+training alone. No temporal or completion-time interpretation is justified.
 
-   > Local percentiles outperform the global endpoint in this fixed comparison,
-   > but this does not establish that exact duration-to-user assignment is useful.
-   > The three prior within-game W2_SHUF seeds preserve game weight multisets and
-   > yield higher validation NDCG than unshuffled W2. Distribution/degree effects
-   > and assignment effects therefore remain separate, unresolved mechanisms.
+## 7. Assignment controls: retain negative-control status
 
-   Do not call W2_SHUF a proposed recommender, a formal permutation test, or proof
-   that playtime is useless/harmful. Do not add the unrecovered approximately+0.012
-   “actually played” result: its definition, settings, denominators and source
-   evidence are unavailable. Post-hoc filtering on validation duration changes
-   relevance and potentially the evaluation-user cohort.
+Under full ownership W2_SHUF seeds0/1/2 give NDCG0.510462/0.510891/0.509862,
+above W2 0.508472 but below W0. GLOBAL_SHUF0 0.495526 exceeds GLOBAL0.492056.
+On median-engaged users W2 0.368568 exceeds its shuffled0.350325/0.350266/
+0.349894, and GLOBAL0.360877 exceeds GLOBAL_SHUF0 0.352288. Each shuffle
+preserves ownership edges, per-item weight multisets/means and missing weights.
+W2 item means are approximately0.525; GLOBAL means vary0.062314–0.971682.
+Assignment changes user-weighted histories/degrees and graph structure even when
+item means are fixed. Outcome conditioning is also present. Thus per-item means
+alone do not explain shuffle differences; exact causal mechanisms remain open.
+These are negative controls, not new recommenders, formal permutation tests or
+proof that playtime is useless. Three W2 seeds/one GLOBAL seed do not estimate
+general shuffle variability. Source: [engaged evidence](../results/engaged_evidence.json).
 
-7. **Primary versus sensitivity — captions and Results order.** Keep TableII
-   labelled “Fixed alpha0.5, second-order validation comparison.” Keep TableIII
-   labelled “Validation-selected alpha within {0.3,0.5,0.7}.” Identify rescaled
-   second-order, original linear at alpha0.7 and W3_GLOBAL_1E9 as diagnostic
-   controls outside the primary W0–W3 comparison. The lambda0/3.75/15/60 findings
-   remain explicitly conditional on alpha0.5, power1 and the selected protocol.
-   Existing paired inference remains exploratory after filter selection.
+## 8. Spectral alpha0.7 diagnosis: update obsolete uncertainty
 
-8. **Grammar — Abstract, PDF page1.** Replace the joined text “These matched alpha
-   grid selects0.3 for every scheme” with “The matched three-value alpha grid
-   selects0.3 for every scheme on validation.” In the actual source the phrase
-   spans two lines. This edit must be applied by the student; it is not silently
-   corrected in the preserved draft.
+Replace the draft page3 sentence saying the cause was not isolated. At W0
+alpha0.7 maximum graph eigenvalue22.329153 and nine modes>2 meet second-order
+f(t)=2t-t², negative above2: f(max)=-453.932760. W2 has ten modes>2. In the
+fixed256-user diagnosis popularity–mean eligible-score association changes
++0.961754 to-0.963650 and typical popular relevant rank12 to2375. Full-validation
+W0 NDCG changes0.015412 to0.471665 under diagnostic P/lambda_max(P), while
+original linear alpha0.7 gives0.444396. These measurements support excessive
+negative polynomial amplification, not a proven coding defect or desirable
+99% tail share. Spectral rescaling is a diagnostic outside the original method.
+Alpha0.5 radius1 under weighted degree normalization is a distinct operation.
+No universal safe alpha range is established. [Spectral controls](../reports/dec05_scientific_controls.md).
 
-9. **IEEE template/layout — all five pages.** Required sections are present and
-   the current draft is readable, but it is an IEEE-style review layout rather
-   than verified official-template output. Apply the course-required template;
-   confirm letter/A4 choice, margins and actual5–6-page counting rule. Add the
-   verified student author/affiliation block. Remove draft headers/page numbering
-   if the template requires it. Typeset inline max/log subscripts/inequalities
-   properly instead of residual TeX/plain-text substitutes; prefer native/vector
-   equations. Keep table headers legible and consider placing figures beside the
-   related results rather than using a separate final figure page. Check reference
-   formatting, clickable DOI links, equation/figure references and final PDF
-   overflow after the new evidence is inserted. Do not invent missing author data
-   or additional course formatting rules.
+## 9. Fixed, selected-alpha and shrinkage findings must stay separate
 
-10. **AI-assistance disclosure — student review before submission.** README
-    already discloses AI assistance in scaffold/code/documentation. The current
-    report body has no dedicated disclosure paragraph. No course AI-use policy
-    has been verified from the reviewed materials; do not claim instructor
-    permission or prohibition. If appropriate to the actual instructions, a
-    factual draft is: “AI tools were used for software development, analysis
-    support and drafting. The author is responsible for verifying and revising
-    the submitted work.” Adapt this to actual usage and course guidance. Do not
-    imply unassisted/manual authorship or claim student review has already
-    occurred before it does.
+Fixed alpha0.5 ordering is W0>W2>W3>W1; best of {0.3,0.5,0.7} is0.3 for all
+arms, ordering W0>W3>W2>W1. W3-W2 at selected0.3 is only0.000419 NDCG, with no
+independent significance established. Never call0.3 globally optimal or attach
+fixed-alpha intervals to selected results. W2's selected coverage0.933279 is
+highest among NDCG-selected configurations, not a universal claim over the grid.
+At fixed alpha0.5 lambda0/3.75/15/60 gives sparse hits59/55/54/54 on the same
+516 targets/273 unique games; no positive lambda improves over W2. Global
+lambda1e9 gives50 sparse hits, NDCG0.492056 and coverage0.623130 vs W2's
+0.508472/0.692681; it approximates the global reference within1.36e-5 and is not
+primary W3. Keep these exploratory lambda findings conditional on alpha0.5,
+power1 and the selected protocol. Coverage, tail share and sparse recall are
+separate outcomes. [Sensitivity evidence](../reports/early_dec05_sensitivity.md).
 
-The student should revise, re-render and visually inspect the manuscript before
-December11 submission. These suggestions do not certify final submission readiness.
+## 10. Inference, manuscript edits and remaining work
+
+New mechanism intervals:10,000 paired whole-user percentile bootstrap resamples,
+PCG64 seed20261204,batch16,95%,linear quantiles. Fixed-cohort category draws are
+shared; nonempty groups/observability strata resample within their stated user
+population. They are pointwise exploratory intervals, not multiplicity-adjusted
+or independent confirmation after validation selection. No new Wilcoxon test.
+User bootstrap fixes training/items/models/seeds; those uncertainties remain.
+Do not describe confidence intervals excluding zero as proof of a causal effect.
+
+The old Abstract's 'These matched alpha grid selects0.3...' should become 'The
+matched three-value alpha grid selects0.3 for every scheme on validation.' Fit
+new material selectively into the existing required sections; link complete
+records instead of crowding the5–6 pages. Apply the actual course IEEE template,
+student author/affiliation, readable equations/tables, citations/DOIs and inspect
+every final PDF page. The preserved review layout is not certified official
+formatting. No course AI-use policy has been verified; review actual instructions.
+A factual disclosure, if appropriate: 'AI tools supported software, analysis and
+drafting; the author verified and revised the submitted work.' Do not claim
+student verification already occurred or imply unassisted authorship.
+
+The [protocol-lock draft](PROTOCOL_LOCK_DRAFT.md) keeps ownership primary,
+median engagement secondary and Q75/H60 descriptive, with explicit cold/empty
+policies and proposed inference. Existing documentation supports held-out duration
+labels where observed; no test records were read. iALS/three seeds remain an
+unmet proposal deliverable. The [schedule](RESEARCH_SCHEDULE_DEC05.md) prioritizes
+student report revision through December11 and implementation/demo through
+December23. This sheet certifies neither final manuscript readiness nor test access.

@@ -132,10 +132,11 @@ def report(e,models,paired,prep):
     for d in DEFINITIONS[1:]:
         for label,x in prep['missingness'][d].items():
             lines.append(f"| {d}/{label} | {x['count']} | {x['training_missing_fraction']['mean']:.6f} | {x['validation_missing_fraction']['mean']:.6f} | {x['users_all_validation_durations_missing']} |")
-    lines+=['','A cohort shift already changes comparisons even without changing relevance.',
-            'Here ownership NDCG is recomputed on the same engaged-user subsets, while',
-            'retaining all their ownership targets. These are descriptive auxiliary',
-            'comparisons with no new uncertainty analysis:','',
+    lines+=['','These subsets are outcome-defined: eligibility depends on validation',
+            'duration labels. Ownership NDCG is recomputed on those same subsets while',
+            'retaining all their ownership targets. This describes conditioning on',
+            'validation outcomes, not an independent cohort effect or a pre-existing',
+            'user type. These auxiliary comparisons have no new uncertainty analysis:','',
             '| Engaged-user subset | Ownership W2-W0 | Ownership W2-SHUF0 | Ownership GLOBAL-GLOBAL_SHUF0 |','|---|---:|---:|---:|']
     for d,v in e['ownership_on_engaged_user_cohorts'].items():
         get=lambda n:v[n]['eligible_users']['ndcg@20']
@@ -149,8 +150,9 @@ def report(e,models,paired,prep):
             'Under full ownership, both W2 and GLOBAL have lower NDCG than their shuffled',
             'controls. Under engaged targets they exceed their assignment controls. However,',
             'the same reversal is already partly present when ownership is evaluated on',
-            'engaged-user subsets. Thus target redefinition and cohort selection both matter;',
-            'the entire change must not be attributed to target relevance alone. Models and',
+            'engaged-user subsets. These subsets are themselves defined by validation',
+            'outcomes; this does not separate independent effects of cohort and relevance.',
+            'Neither causal attribution nor a pre-existing user-type claim follows. Models and',
             'candidate sets did not change. Per-item equalization cannot by itself explain',
             'within-item shuffle differences because item means/multisets are fixed, but',
             'user histories/degrees and normalized graph structure change with assignment.','',
