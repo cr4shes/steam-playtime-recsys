@@ -106,13 +106,20 @@ scientific summary from the committed aggregate evidence:
 ```
 
 The authoritative [report source](intermediate_report_skeleton.md) is developed
-in place. Its derived [five-page IEEE-style review PDF](intermediate_report_draft.pdf)
+in place. Its derived [IEEE-style review PDF](intermediate_report_draft.pdf)
 uses `scripts/report_math.py` with the locked Matplotlib environment, followed by
 `scripts/render_intermediate_report.py` with optional document tooling
 (ReportLab/Pillow and the STIX fonts distributed with Matplotlib). The bundled
 document runtime was used; these are not new dependencies of the recommendation
 package. Equation caches and rendered QA pages remain outside the public file set.
 The PDF requires student review and course-template checks before submission.
+The December 8 report-integration workload updates this source/PDF in place to a
+six-page provisional conference preview, with three unchanged verified figures,
+evidence-reference numerical resolution and a
+[section-by-section student revision checklist](INTERMEDIATE_REPORT_REVIEW.md).
+That checklist contains the current preparation/render commands; resolved prose,
+equation caches and reconciliation records remain under ignored `outputs/`.
+No course-specific template compliance or completed student verification is claimed.
 
 December 4 closeout verification measured:
 

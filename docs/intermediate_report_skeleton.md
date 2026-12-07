@@ -1,27 +1,26 @@
 # Game-Relative Playtime Weighting for Steam Game Recommendation
 
-Intermediate report draft - December 4, 2026. Preliminary validation evidence.
+Intermediate report draft - December 7, 2026. Student-review preview; provisional IEEE conference layout.
 
 ## Abstract
 
 Cumulative playtime provides a richer interaction signal than game ownership,
-but its scale varies across games. This project investigates whether interpreting
-playtime relative to each game's observed distribution improves recovery of
-held-out Steam interactions. Four weighting schemes are compared within the same
-Turbo-CF graph-filtering pipeline: binary ownership, logarithmic duration,
-within-game percentiles, and percentiles shrunk toward a global duration
-distribution. All mappings, imputation statistics, percentile distributions and
-graph normalization are fitted on training data. The usable training split
-contains 149,377 users, 2,473 games and 3,608,947 interactions; validation contains
-50,000 users and 116,314 interactions. Evaluation ranks the full training catalog
-after independently masking owned games, and reports ranking accuracy, catalog
-coverage and tail recommendation share. The intermediate study also examines
-games with few observed durations and paired user-level uncertainty. These
-matched alpha grid selects 0.3 for every scheme, with binary weighting retaining
-the highest validation NDCG@20 (0.533654). W3 changes position relative to W2
-after tuning, but no tested positive shrinkage improves sparse-item recall over
-the W2 anchor. These selected-validation observations do not establish held-out
-test performance or a general advantage for shrinkage.
+but its scale varies across games. This project compares binary ownership (W0),
+logarithmic duration (W1), within-game percentiles (W2), and percentiles shrunk
+toward a global distribution (W3) within a common Turbo-CF pipeline. All
+preprocessing and graph statistics use training data only. Original ownership
+retrieval is the primary outcome; median-engaged retrieval is a post-hoc
+secondary analysis. On {{data/valid_users::,d}} validation users, fixed-parameter
+NDCG@20 is {{primary/W0/ndcg@20::.6f}} for W0 and
+{{primary/W2/ndcg@20::.6f}} for W2, although W2 has wider catalog coverage.
+Matched selection from alpha values {0.3,0.5,0.7} retains W0 as the accuracy
+leader. No tested positive shrinkage improves sparse-item recall over W2.
+An engaged-target comparison reverses the W2-W0 NDCG difference, but changes both
+relevance and an outcome-defined cohort. Same-user disjoint targets clarify this
+dependence without establishing causality. Spectral diagnostics and shuffled
+assignment controls constrain interpretation. These preliminary validation
+findings establish neither held-out test superiority nor a general benefit
+of playtime weighting.
 
 ## Introduction
 
@@ -44,20 +43,23 @@ the evidence that a game is owned from the evidence about how long it was played
 The present study therefore examines both game-relative weighting and a simple
 shrinkage rule that reduces reliance on small local samples.
 
-Two research questions guide the comparison. RQ1 asks whether game-relative
-playtime weights improve held-out interaction recovery over binary and
+Two original research questions guide the comparison. Primary RQ1 asks whether
+game-relative playtime weights improve held-out ownership recovery over binary and
 logarithmic weights when the recommendation model and evaluation protocol are
 held constant. RQ2 asks whether shrinking local percentiles toward the global
 training distribution helps games with few observed playtimes. Accuracy is
 considered alongside catalog coverage and tail share because recovering more
 targets and distributing recommendation slots more broadly are different outcomes.
 CPGRec provides a relevant game-recommendation setting for considering accuracy
-and diversity together [3].
+and diversity together [3]. The post-hoc RQ1b secondary analysis asks how the
+comparison changes when relevance requires game-relative engagement; it cannot
+replace the primary ownership question or identify an independent user type.
 
 The contribution is a controlled operationalization of these questions within
 Turbo-CF [4], rather than a new graph architecture. The pipeline separates weighted
 graph input from ownership masking, fits all duration transformations on training
-data, and preserves the same full catalog and relevance definition across arms.
+data, and preserves the same full catalog and, within each stated target analysis, relevance definition
+across arms.
 The intermediate results concern the supplied validation split and recovery of
 held-out interactions. They do not identify causal effects of playtime, predict
 future playtime, or establish which recommendations players would enjoy.
@@ -135,9 +137,11 @@ For the multiset \(T_i\) of observed training durations of game \(i\), including
 zeros, \(n_i=|T_i|\) and the midrank percentile is
 
 \[
-p_i(t)=\frac{|\{x\in T_i:x<t\}|+\tfrac12|\{x\in T_i:x=t\}|}{n_i}.
+p_i(t)=\frac{L_i(t)+\tfrac12 E_i(t)}{n_i}.
 \]
 
+Here \(L_i(t)\) counts training durations strictly below \(t\), and \(E_i(t)\)
+counts durations equal to \(t\); this is the empirical midrank, including ties.
 W3 combines this local estimate with the corresponding midrank
 \(p_{\mathrm{all}}(t)\) over all observed training durations:
 
@@ -146,7 +150,8 @@ q_i(t)=\frac{n_i p_i(t)+\lambda p_{\mathrm{all}}(t)}{n_i+\lambda},
 \qquad \lambda=15.
 \]
 
-The local contribution increases with \(n_i\); large samples approach W2, while
+Equations (1)-(3) keep the proposal's weighting definitions; the fixed floor is
+epsilon=0.05. The local contribution increases with \(n_i\); large samples approach W2, while
 small samples give more influence to the global distribution. This is the
 project's shrinkage rule, without a claim of calibrated posterior uncertainty.
 Missing durations receive percentile 0.5 in W2/W3, including games without observed
@@ -172,6 +177,7 @@ f_1(P)=P,\quad f_2(P)=2P-P^2,\quad
 f_3(P)=P+0.01(-P^3+10P^2-29P).
 \]
 
+Equations (4)-(5) specify the unchanged reference normalization and filters.
 The graph diagonal is retained, and zero degrees are handled safely. The CPU
 implementation uses sparse user input and batches scoring; only item-item
 matrices are dense. Independent small-matrix calculations check these filters.
@@ -190,7 +196,7 @@ exact ties.
 
 Coverage@20 is the fraction of catalog items recommended at least once. Tail
 Share@20 is the fraction of actual recommendation slots assigned to the
-least-popular \(\lceil|I|/3\rceil=825\) games, using binary training ownership
+least-popular \(\lceil|I|/3\rceil\) games, using binary training ownership
 counts and catalog-order boundary ties. RQ2 groups use observed-duration counts
 \(n_i<30\), \(30\le n_i<100\), and \(n_i\ge100\). Group recall uses relevant
 interaction counts; group coverage uses group catalog size. Neither is macro
@@ -199,199 +205,256 @@ bootstrap resampling [7]. These intervals hold preprocessing and models fixed;
 they do not capture uncertainty from validation selection [6]. The complete
 policies are specified in the [experiment protocol](EXPERIMENT_PROTOCOL.md).
 
-Two controls help interpret differences between weights. W2_SHUF permutes
-observed-duration W2 assignments within each game while preserving its weight
-multiset and leaving missing durations neutral. Three fixed shuffle seeds provide
-diagnostic evidence about duration-to-user assignment; they are not a formal
-permutation test. W1_CAL is a separately labelled global scale control. Under
-Turbo-CF's weighted-degree normalization, a positive global multiplier cancels
-from the normalized graph and only scales scores, preserving rankings in exact
-arithmetic. Configuration records retain input, mapping, source and cohort hashes
-with parameters and resource measurements. Paired comparisons require matching
-evaluation indices and provenance. These controls and records support attribution
-of differences while keeping the core W0-W3 definitions unchanged.
+The primary ownership definition retains every validation interaction, regardless
+of duration. The post-hoc median-engaged definition instead requires positive
+observed duration at least the game's observed training median (linear quantile,
+including training zeros). Missing validation duration is not imputed. Cold games
+and games without observed training thresholds cannot supply relative labels.
+Estimand A averages users with nonempty engaged truth; estimand B retains all
+original warm users with empty-truth Recall/NDCG zero. The same-user disjoint
+analysis fixes A's users across engaged, observed below-median or zero, and
+missing targets, assigning zero for empty subgroup truth. Their NDCGs have
+different ideal denominators and do not add to ownership NDCG. Q75 and H60 are
+separate descriptive sensitivities, not alternative primary outcomes.
+
+Controls are distinct from the four proposal schemes. GLOBAL is the finite
+W3 endpoint lambda=1e9, approximating global-percentile weights; its maximum
+measured weight deviation from the pure global reference is
+{{endpoint/measured_max_abs_weight_deviation::.3g}}. W2_SHUF permutes eligible
+observed weights within each game, preserving the weight multiset and neutral
+missing weights. GLOBAL_SHUF applies the same control to GLOBAL. Their fixed
+permutation seeds are negative controls, not new recommenders or formal
+permutation tests. W1_CAL remains a separately named scale control: positive
+global rescaling cancels in the normalized graph and only scales scores in exact
+arithmetic. Spectral rescaling, discussed below, changes the filter input and
+is a diagnostic outside the primary Turbo-CF method.
 
 ## Experimental Results
 
-**Dataset and integrity.** The usable train/validation statistics are in Table I.
-The released training files terminate mid-record; only complete, aligned game/time
-lines are retained. Zero recorded duration is treated as observed ownership, not
-as missing. There are 1,314,514 missing training durations and 59,483 zero-minute
-interactions. Train/validation checks find no duplicate pairs, overlap, negative
-or nonfinite observed durations, or blank identifiers. Ten targets on nine games
-absent from training remain misses; all validation users are warm. The full
-2,473-item training catalog remains the ranking universe. No held-out test data
-is accessed in this study.
+**Dataset and integrity.** Table I describes model-development data. Released
+training files terminate mid-record; only complete aligned game/time lines are
+retained. Training has {{data/train_missing_durations::,d}} missing durations
+and {{w1/zero_duration_interactions::,d}} observed zeros. The saved audit finds
+no train/validation duplicates or overlapping pairs, invalid observed durations
+or blank identifiers. All validation users are warm;
+{{integrity/cold_item_interactions/valid::d}} targets on
+{{integrity/cold_item_counts/valid::d}} unseen games remain ownership misses.
+The full {{data/train_items::,d}}-item training catalog remains the candidate
+universe. No held-out test evaluation is performed.
 
-Table I. Dataset used for model development.
+Table I. Development data; distinct games differ from interaction counts.
 
-| Split | Users | Distinct games | Interactions |
+| Split | Users | Games | Interactions |
 |---|---:|---:|---:|
-| Usable train | 149,377 | 2,473 | 3,608,947 |
-| Validation | 50,000 | 2,110 | 116,314 |
+| Train | {{data/train_users::,d}} | {{data/train_items::,d}} | {{data/train_interactions::,d}} |
+| Validation | {{data/valid_users::,d}} | {{audit/valid/items::,d}} | {{data/valid_interactions::,d}} |
 
-**Baselines and filter choice.** Historical MostPopular validation results are
-Recall@20=0.458045 and NDCG@20=0.223265. ItemKNN was also implemented as a diagnostic;
-its neighborhood-size comparison is separate from the Turbo-CF study. A controlled
-W0-W3 comparison of linear, second-order and cubic filters at alpha=0.5, power=1
-selects second-order by validation NDCG@20 for every scheme. The fixed-alpha values
-are retained in Table II. W2/W3 have wider coverage than binary W0 but lower NDCG.
-W1's original logarithm gives 59,483 owned edges zero graph weight, leaving 38
-zero-weight users and nine zero-weight games, while the binary mask remains intact.
-Its separately labelled W1_EPS floor increases NDCG@20 from 0.471099 to 0.472344;
-the floor also changes short positive durations below about 3.076 minutes.
+**Baselines and fixed-parameter RQ1.** Historical MostPopular gives Recall@20
+{{baseline/mostpopular_W0/recall@20::.6f}} and NDCG@20
+{{baseline/mostpopular_W0/ndcg@20::.6f}}. ItemKNN is a separate neighborhood
+diagnostic, not the primary backbone. The matched linear/second-order/cubic
+comparison selects second-order by validation NDCG@20 for every core weight at
+alpha=0.5, power=1. Fig. 1 compares fixed-parameter accuracy and coverage;
+Table II supplies complementary Recall and tail share. W2/W3 cover more items
+but do not exceed W0 in ownership NDCG. GLOBAL is a control, not primary W3.
 
-Table II. Established fixed alpha=0.5, second-order results.
+![Figure 1. Fixed second-order Turbo-CF, alpha=0.5, power=1: macro ownership NDCG@20 and catalog Coverage@20 on the same {{data/valid_users::,d}} users and {{data/valid_interactions::,d}} targets. GLOBAL is the finite lambda=1e9 endpoint control. Panels show descriptive validation means; no statistical-superiority claim is implied.](../reports/figures/report_primary_weighting.png)
 
-| Weight | Recall@20 | NDCG@20 | Coverage@20 | Tail Share@20 |
+Table II. Fixed alpha=0.5 Recall and Tail Share@20; NDCG and coverage are in Fig. 1.
+
+| Weight | Recall@20 | Tail Share@20 |
+|---|---:|---:|
+| W0 | {{primary/W0/recall@20::.6f}} | {{primary/W0/tail_share@20::.6f}} |
+| W1 | {{primary/W1/recall@20::.6f}} | {{primary/W1/tail_share@20::.6f}} |
+| W2 | {{primary/W2/recall@20::.6f}} | {{primary/W2/tail_share@20::.6f}} |
+| W3 | {{primary/W3/recall@20::.6f}} | {{primary/W3/tail_share@20::.6f}} |
+| GLOBAL | {{primary/GLOBAL/recall@20::.6f}} | {{primary/GLOBAL/tail_share@20::.6f}} |
+
+Original W1 gives {{w1/zero_duration_interactions::,d}} owned edges zero graph
+weight, leaving {{w1/zero_weight_users::d}} zero-weight users and
+{{w1/zero_weight_items::d}} zero-weight games. Binary ownership masking remains
+intact. W1_EPS increases NDCG from {{primary/W1/ndcg@20::.6f}} to
+{{eps/ndcg@20::.6f}}, but also changes positive durations below
+{{eps/minutes::.3f}} minutes; it does not silently redefine W1.
+
+**Matched alpha sensitivity.** Each core scheme receives the same grid
+{0.3,0.5,0.7}, second-order filter, power=1, batch=256, epsilon=0.05 and
+lambda=15. Validation ownership NDCG@20 is primary; Recall and coverage are
+descriptive. Exact ties choose closest to 0.5, then lower. Prior alpha=0.5
+results are reused only after matching input, implementation, settings, cohort
+and artifact identities. No alpha-lambda joint optimization is performed.
+
+All schemes select 0.3, only the best value within this three-value validation
+grid (Table III), not a global optimum. Ordering changes from W0 > W2 > W3 > W1
+at fixed alpha=0.5 to W0 > W3 > W2 > W1 after matched selection. W3-W2 is
+{{alpha/selected-W3-minus-W2::.6f}} NDCG at selected alpha, without independent
+confirmation. W0 remains highest in accuracy; W2 has the widest coverage among
+these NDCG-selected configurations. Fixed-alpha intervals do not transfer here.
+
+Table III. Best validation alpha within {0.3,0.5,0.7}: 0.3 for each scheme.
+
+| Weight | Recall@20 | NDCG@20 | Coverage@20 |
+|---|---:|---:|---:|
+| W0 | {{alpha/e05_W0_a03/recall@20::.6f}} | {{alpha/e05_W0_a03/ndcg@20::.6f}} | {{alpha/e05_W0_a03/coverage_at_max_k::.6f}} |
+| W1 | {{alpha/e05_W1_a03/recall@20::.6f}} | {{alpha/e05_W1_a03/ndcg@20::.6f}} | {{alpha/e05_W1_a03/coverage_at_max_k::.6f}} |
+| W2 | {{alpha/e05_W2_a03/recall@20::.6f}} | {{alpha/e05_W2_a03/ndcg@20::.6f}} | {{alpha/e05_W2_a03/coverage_at_max_k::.6f}} |
+| W3 | {{alpha/e05_W3_a03/recall@20::.6f}} | {{alpha/e05_W3_a03/ndcg@20::.6f}} | {{alpha/e05_W3_a03/coverage_at_max_k::.6f}} |
+
+**Spectral diagnosis, not method replacement.** At W0 alpha=0.7 the maximum
+graph eigenvalue is {{spectrum/W0/07/maximum_eigenvalue::.6f}}, with
+{{spectrum/W0/07/eigenvalues_gt_2::d}} modes above 2. The second-order response
+f(t)=2t-t^2 is negative above 2; its response at the maximum eigenvalue is
+{{spectrum/W0/07/dominant_second_order_response::.6f}}. At alpha=0.5 the measured
+radius is {{spectrum/W0/05/maximum_eigenvalue::.6f}}. Full-validation diagnostic
+controls and fixed-batch score/rank diagnostics support excessive negative
+polynomial amplification as an explanation of the alpha=0.7 collapse. They do
+not establish a coding defect, a universal safe alpha range or a causal model
+of user preference. Explicit division by the spectral radius is a separate
+diagnostic operation, not an unreported correction to the original equations.
+
+**RQ2: bounded shrinkage.** Hold alpha=0.5, second-order and power=1 fixed.
+Lambda values {0,3.75,15,60} probe sensitivity separately from alpha tuning.
+Lambda=0 gives identical W2 training weights and independently tested small-matrix
+graphs, scores and metrics; the valid W2 observation is the anchor. The sparse
+band has {{lambda-group/0/n_lt_30/catalog_items::d}} catalog games and
+{{lambda-group/0/n_lt_30/relevant_interactions::d}} relevant target interactions
+on {{lambda-group/0/n_lt_30/relevant_unique_items::d}} unique games. Middle/dense
+bands have {{lambda-group/0/n_30_99/relevant_interactions::,d}}/
+{{lambda-group/0/n_ge_100/relevant_interactions::,d}} targets. All arms retain
+identical targets and the same full-catalog ranking universe.
+
+Table IV. Shrinkage at fixed alpha=0.5; sparse recall divides hits by {{lambda-group/0/n_lt_30/relevant_interactions::d}}.
+
+| Lambda | NDCG@20 | Coverage@20 | Sparse hits | Sparse recall |
 |---|---:|---:|---:|---:|
-| W0 | 0.720465 | 0.514147 | 0.615042 | 0.002808 |
-| W1 | 0.684289 | 0.471099 | 0.669632 | 0.003652 |
-| W2 | 0.719309 | 0.508472 | 0.692681 | 0.003620 |
-| W3 | 0.719156 | 0.508310 | 0.681359 | 0.003399 |
+| 0 (W2) | {{lambda/0/ndcg@20::.6f}} | {{lambda/0/coverage_at_max_k::.6f}} | {{lambda-group/0/n_lt_30/hits@20::d}} | {{lambda-group/0/n_lt_30/recall@20::.6f}} |
+| 3.75 | {{lambda/1/ndcg@20::.6f}} | {{lambda/1/coverage_at_max_k::.6f}} | {{lambda-group/1/n_lt_30/hits@20::d}} | {{lambda-group/1/n_lt_30/recall@20::.6f}} |
+| 15 | {{lambda/2/ndcg@20::.6f}} | {{lambda/2/coverage_at_max_k::.6f}} | {{lambda-group/2/n_lt_30/hits@20::d}} | {{lambda-group/2/n_lt_30/recall@20::.6f}} |
+| 60 | {{lambda/3/ndcg@20::.6f}} | {{lambda/3/coverage_at_max_k::.6f}} | {{lambda-group/3/n_lt_30/hits@20::d}} | {{lambda-group/3/n_lt_30/recall@20::.6f}} |
 
-**Matched alpha sensitivity.** Every core scheme receives exactly the same
-alpha choices {0.3,0.5,0.7}, with second-order filtering, power=1, batch=256,
-epsilon=0.05 and lambda=15 fixed. The primary criterion is validation NDCG@20;
-Recall and coverage are descriptive secondary outcomes. Exact ties would select
-the alpha closest to 0.5, then the lower value. The four prior alpha=0.5 results
-are reused only after matching input hashes, numerical implementation, settings,
-cohort and artifacts. Eight new configurations complete the grid. No alpha-lambda
-joint optimization is performed.
+No tested positive lambda improves sparse recall over W2 (Table IV). Smaller
+positive shrinkage recovers a hit relative to lambda=15 while still losing hits
+to W2. This is an exploratory negative result conditional on alpha=0.5, the
+selected protocol and few sparse targets. Observed-duration count also reflects
+missingness, so sparse playtime support is not identical to game popularity.
 
-All four schemes select alpha=0.3 (Table III). The ranking changes from
-W0 > W2 > W3 > W1 at alpha=0.5 to W0 > W3 > W2 > W1 after matched selection.
-W0 remains highest in NDCG and Recall. W3's advantage over W2 at alpha=0.3 is
-0.000419 NDCG, whereas it was lower at alpha=0.5. This reversal demonstrates
-configuration dependence rather than an independently confirmed weighting gain.
-All selected configurations improve both accuracy and coverage over their own
-alpha=0.5 values. W2 retains the highest selected-config coverage, 0.933279,
-compared with W0's 0.877477, at lower NDCG and Recall than W0.
+**Post-hoc RQ1b: target and cohort dependence.** Median-engaged relevance yields
+{{target-count/median/eligible_targets::,d}} targets on
+{{target-count/median/eligible_users::,d}} eligible users. W0/W2 NDCG is
+{{engaged/W0/median/A/ndcg@20::.6f}}/{{engaged/W2/median/A/ndcg@20::.6f}}.
+Fig. 2 contrasts the existing ownership W2-W0 difference with this secondary
+estimand. Both relevance and users change: eligibility is outcome-defined by
+validation labels. This comparison neither isolates an independent cohort
+effect nor rescues the negative primary ownership result.
 
-Table III. NDCG-selected alpha from the identical three-value grid.
+Across original validation truth, {{target-exclusion/median/missing_validation_duration::,d}}
+durations are missing and {{target-exclusion/median/zero_validation_duration::,d}}
+are observed zeros. Neither supplies an engaged label; the exclusions are not
+evidence of disinterest or missing-at-random sampling.
 
-| Weight | Alpha | Recall@20 | NDCG@20 | Coverage@20 | Tail Share@20 |
-|---|---:|---:|---:|---:|---:|
-| W0 | 0.3 | 0.734023 | 0.533654 | 0.877477 | 0.016580 |
-| W1 | 0.3 | 0.696073 | 0.475083 | 0.899717 | 0.017777 |
-| W2 | 0.3 | 0.724471 | 0.518384 | 0.933279 | 0.020345 |
-| W3 | 0.3 | 0.724807 | 0.518803 | 0.922766 | 0.019221 |
+![Figure 2. W2-W0 absolute NDCG@20 differences: full ownership uses {{data/valid_users::,d}} users and {{data/valid_interactions::,d}} targets; median-engaged evaluation uses {{target-count/median/eligible_users::,d}} eligible users and {{target-count/median/eligible_targets::,d}} targets. Fixed second-order Turbo-CF, alpha=0.5, power=1. Existing pointwise 95% paired user-bootstrap intervals are exploratory; target definitions and outcome-defined cohorts both differ.](../reports/figures/report_target_dependence.png)
 
-The negative alpha=0.7 outcomes are preserved: NDCG@20 ranges from 0.008532 to
-0.015412, with Recall@20 from 0.010231 to 0.017207. Tail share approaches 99%,
-which illustrates why maximizing a breadth measure is not a substitute for the
-predeclared accuracy criterion. W2 is not the coverage leader at every alpha:
-W1 has higher coverage at 0.7, despite severe accuracy loss. The cause of the
-accuracy collapse is not isolated by this bounded study; no corrective change
-to the reference graph/filter mathematics was introduced.
+**Same users, disjoint targets.** Fix the
+{{target-count/median/eligible_users::,d}} median-eligible users for all three
+subgroups in Fig. 3. Engaged, observed below-median or zero, and missing-duration
+targets respectively contain
+{{disjoint/engaged/fixed_user_metrics/ndcg@20/W0@targets::,d}},
+{{disjoint/below_or_zero/fixed_user_metrics/ndcg@20/W0@targets::,d}} and
+{{disjoint/missing/fixed_user_metrics/ndcg@20/W0@targets::,d}} interactions.
+One additional observed-positive cold-item target has no training median and
+is inapplicable to this partition; it remains an original ownership miss.
+Both arms give zero for empty subgroup truth. These all-user means differ from
+nonempty-user subgroup means, and subgroup NDCGs do not add to ownership NDCG.
 
-![Figure 1. Matched alpha sensitivity: NDCG and catalog coverage; no error bars or confirmatory inference.](../reports/figures/early_dec05_alpha.png)
+![Figure 3. Same {{target-count/median/eligible_users::,d}} users for each disjoint target group, including empty-truth users with zero scores. W2-W0 absolute NDCG@20 differences and pointwise exploratory 95% user-bootstrap intervals; second-order Turbo-CF, alpha=0.5, power=1. Missing duration is unknown, not observed zero. Fixing users within the outcome-defined cohort does not remove its selection limitation.](../reports/figures/report_disjoint_targets.png)
 
-**Bounded shrinkage sensitivity.** W3 uses the proposal's local/global percentile
-mixture. Its positive baseline lambda=15 defines {0,3.75,15,60}; alpha=0.5,
-second-order and power=1 remain fixed. Lambda=0 yields byte-identical W2 weights
-on all 3,608,947 training interactions. Independent synthetic checks also match
-matrices, graphs, scores and metrics, including tied/zero/missing durations.
-Consequently, the W2 result is an explicitly equivalent lambda-zero anchor, not
-a newly executed W3 run. The lambda=15 observation is reused; two new runs
-measure 3.75 and 60.
+The fixed-user W2-W0 NDCG differences are positive for engaged targets and
+negative for below-median/zero and missing-duration targets. Direct target-rank
+measurements record actual movement, not uniform promotion of whole categories.
+For missing targets, aggregate hit counts increase while macro NDCG decreases;
+user weighting and rank discounts differ. The graph scores are unchanged across
+these relevance analyses. Q75 and H60 remain separate sensitivities: GLOBAL and
+W1 exceed W2 on H60 eligible-user NDCG, unlike median engagement. Training-median
+recommendation proxies and training-only observability strata are descriptive
+associations; neither establishes intrinsic game length, causal missingness
+effects or pre-existing user types.
 
-The sparse band has 599 catalog games and 516 relevant target interactions on
-273 unique games, matching prior evidence exactly. Middle/high bands contain
-2,395/113,393 target interactions on 485/1,343 unique games. All lambda conditions
-use the same 116,314 targets and rank against the full catalog. Table IV shows
-that no positive lambda exceeds W2's 59 sparse hits. Reducing lambda from 15 to
-3.75 recovers one sparse hit and improves NDCG slightly, yet still trails the
-lambda-zero anchor. The tested rule therefore has no demonstrated sparse-item
-recall benefit in this setting. Sparse target counts are limited, and observed
-playtime counts also depend on missingness, so this is not a general rejection
-of shrinkage or a pure popularity-group analysis.
+**Paired uncertainty and assignment controls.** Existing intervals use 10,000
+paired whole-user percentile bootstrap resamples, PCG64 seed 20261204, batch 16,
+95% confidence and linear quantiles. The fixed-cohort disjoint groups share user
+draws. Intervals are pointwise, not simultaneous, and hold training, items,
+models and permutation seeds fixed. They do not remove post-hoc selection [6],[7].
+Supplementary ownership Wilcoxon tests [8] are two-sided asymptotic,
+zero_method=wilcox, without continuity correction, using average ties and
+12-decimal rounding only for signed ranks. Holm uses one 12-test family across
+six core pairs and both metrics; it does not make selected-validation inference confirmatory. No new
+inference or post-tuning significance tests were run for this report integration.
 
-Table IV. Shrinkage sensitivity at alpha=0.5; sparse denominator is 516 targets.
+Under ownership, W2_SHUF seeds 0/1/2 give NDCG
+{{engaged/W2_SHUF0/ownership/B/ndcg@20::.6f}}/
+{{engaged/W2_SHUF1/ownership/B/ndcg@20::.6f}}/
+{{engaged/W2_SHUF2/ownership/B/ndcg@20::.6f}}, above unshuffled W2 but below W0.
+GLOBAL_SHUF0 similarly exceeds GLOBAL. On median-engaged targets, unshuffled W2
+exceeds all three W2 shuffles, and GLOBAL exceeds its shuffle. Per-item weight
+multisets remain fixed, but assignments change weighted user histories, degrees
+and graph structure. Thus item means alone do not explain these outcomes;
+mechanism attribution remains incomplete. Few fixed seeds do not establish that
+playtime is useless, harmful or generally beneficial.
 
-| Lambda | Recall@20 | NDCG@20 | Coverage@20 | Tail Share@20 | Sparse hits |
-|---|---:|---:|---:|---:|---:|
-| 0 (W2 anchor) | 0.719309 | 0.508472 | 0.692681 | 0.003620 | 59 |
-| 3.75 | 0.719274 | 0.508446 | 0.686211 | 0.003492 | 55 |
-| 15 | 0.719156 | 0.508310 | 0.681359 | 0.003399 | 54 |
-| 60 | 0.718866 | 0.507826 | 0.670441 | 0.003338 | 54 |
-
-![Figure 2. Lambda sensitivity at fixed alpha=0.5; sparse recall and exact hits over the shared 516 targets.](../reports/figures/early_dec05_lambda.png)
-
-**Paired evidence and negative controls.** Earlier alpha=0.5 user-paired analyses
-use 10,000 percentile bootstrap resamples, PCG64 seed 20261204, batch 16, and
-whole-user clusters for group recall. Supplementary Wilcoxon tests use two-sided
-asymptotic inference, zero_method=wilcox, no continuity correction and average
-tied ranks, with differences rounded to 12 decimals only for ranking. Holm
-adjustment covers six core pairs and both metrics. These analyses follow
-validation-based filter selection and remain exploratory [6]-[8]. For example,
-W2-W0 mean NDCG is -0.005676 with a 95% user-bootstrap interval
-[-0.006870,-0.004497], while its Recall interval crosses zero. These intervals
-are not transferred to the newly selected alpha configurations. No new interval
-or post-tuning significance test is computed.
-
-Three within-game W2_SHUF seeds at alpha=0.5 give NDCG@20 of 0.510462, 0.510891
-and 0.509862, compared with unshuffled W2=0.508472. Each changes over 2.27 million
-eligible assignments while preserving game weight multisets and missing weights.
-The control questions whether duration-to-user assignment explains the observed
-ranking behavior, but it does not isolate graph normalization from weight-shape
-effects. It is not a proposed recommender or a formal permutation test; three
-seeds cannot establish that playtime is useless or harmful.
-
-**Reproducibility and limits.** Ten new model runs use 120-second/1792-MiB guards
-and available-RAM preflight. Aggregate records retain all Recall/NDCG@10/20 values,
-coverage, tail share, input/source/configuration hashes, original execution times,
-revisions and resource measurements. User-aligned and target-aligned artifacts
-stay private; reused observations retain their original provenance. The full
-12-cell grid, all group denominators and resource measurements accompany the
-[consolidated evidence](../reports/early_dec05_sensitivity.md). The study is
-conditional on one validation split, fixed training data and a small parameter
-grid. It does not estimate training uncertainty or remove selection bias.
+**Reproducibility and limitations.** The
+[verified evidence index](../reports/report_numbers.md) links every empirical
+number to saved JSON fields, exact configurations, source/data hashes and user/
+target definitions. Full candidate catalogs, binary masking and stable ties are
+shared within matched analyses. The input files are truncated releases; duration
+missingness is substantial and missing-at-random is not established. Engaged
+labels cannot recover unknown duration or measure satisfaction. Cumulative data
+do not justify temporal, completion-time or causal claims. Evidence is conditional
+on one validation split, fixed training and limited grids. iALS, protocol approval
+and final held-out evaluation remain unfinished.
 
 ## Conclusion
 
-The intermediate study establishes a reproducible training/validation pipeline
-for comparing playtime weights under common graph filtering and binary masking.
-At fixed alpha=0.5, W2/W3 spread recommendations more broadly but do not exceed
-binary W0 in NDCG. Matched alpha selection chooses 0.3 for all four schemes;
-W3 overtakes W2 slightly, while W0 remains highest in accuracy and W2 retains
-higher selected-config coverage. The bounded lambda study does not support the
-proposed sparse-item recall advantage: every tested positive lambda loses sparse
-target hits relative to the W2 anchor.
+The reproducible pipeline compares proposal W0-W3 under common full-catalog
+ranking and binary ownership masking. W2/W3 increase fixed-parameter catalog
+coverage but do not exceed W0 in primary ownership NDCG. Matched three-value
+alpha selection retains W0 as the accuracy leader; positive shrinkage has no
+demonstrated sparse-item recall benefit at alpha=0.5. Post-hoc median-engaged
+results favor W2 over W0 within an outcome-defined cohort, while same-user
+disjoint targets show different outcomes for observed low-duration and unknown
+duration targets. These secondary results do not establish general preference
+improvement. Spectral and shuffled controls clarify some behavior but leave
+assignment, normalization and missingness effects incompletely explained.
 
-These negative findings are informative about this operationalization rather
-than definitive statements about playtime. The permutation controls leave the
-mechanism of the weighting effects unresolved. Future work should use a separately
-locked evaluation protocol, examine missingness and graph behavior, and consider
-the planned second backbone. iALS and final test evaluation remain unperformed.
-The report supports preliminary validation conclusions, not test superiority,
-causal preference claims or confirmatory statistical significance.
+The intermediate contribution is a controlled implementation and preliminary
+evidence, including negative findings. Student revision, a frozen protocol and
+the planned second backbone remain necessary before broader claims or separately
+authorized final evaluation.
+
+**Draft provenance.** AI tools assisted software, analysis, drafting and layout.
+This integrated preview has not yet received final student verification. The
+student must review the arguments, numerical definitions, citations and disclosure
+under the actual course policy before taking responsibility for submission.
 
 ## References
 
 1. Y. Hu, Y. Koren and C. Volinsky, “Collaborative Filtering for Implicit Feedback
    Datasets,” in *Proc. IEEE Int. Conf. Data Mining (ICDM)*, 2008, pp. 263-272,
    doi: [10.1109/ICDM.2008.22](https://doi.org/10.1109/ICDM.2008.22).
-   [Author manuscript](https://yifanhu.net/PUB/cf.pdf).
 2. L. Yang, Z. Liu, Y. Wang, C. Wang, Z. Fan and P. S. Yu, “Large-scale
    Personalized Video Game Recommendation via Social-aware Contextualized Graph
    Neural Network,” in *Proc. ACM Web Conf. (WWW)*, 2022, pp. 3376-3386,
    doi: [10.1145/3485447.3512273](https://doi.org/10.1145/3485447.3512273).
-   [Author preprint](https://arxiv.org/abs/2202.03392).
 3. X. Li, J. Ma, K. Liu, S. Feng, H. Zhang and Y. Wang, “Category-based and
    Popularity-guided Video Game Recommendation: A Balance-oriented Framework,”
-   in *Proc. ACM Web Conf. (WWW)*, 2024,
+   in *Proc. ACM Web Conf. (WWW)*, 2024, pp. 3734-3744,
    doi: [10.1145/3589334.3645573](https://doi.org/10.1145/3589334.3645573).
-   [ACM SIGWEB proceedings record](https://www.sigweb.org/toc/www24.html).
 4. J.-D. Park, Y.-M. Shin and W.-Y. Shin, “Turbo-CF: Matrix Decomposition-Free
    Graph Filtering for Fast Recommendation,” in *Proc. Int. ACM SIGIR Conf.
-   Research and Development in Information Retrieval*, 2024,
+   Research and Development in Information Retrieval*, 2024, pp. 2672-2676,
    doi: [10.1145/3626772.3657916](https://doi.org/10.1145/3626772.3657916).
-   [Author preprint, arXiv:2404.14243v1](https://arxiv.org/abs/2404.14243v1).
 5. W. Krichene and S. Rendle, “On Sampled Metrics for Item Recommendation,” in
-   *Proc. ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining*, 2020,
+   *Proc. ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining*, 2020, pp. 1748-1757,
    doi: [10.1145/3394486.3403226](https://doi.org/10.1145/3394486.3403226).
-   [Authors' publication record](https://research.google/pubs/on-sampled-metrics-for-item-recommendation/).
 6. G. C. Cawley and N. L. C. Talbot, “On Over-fitting in Model Selection and
    Subsequent Selection Bias in Performance Evaluation,” *J. Mach. Learn. Res.*,
    vol. 11, pp. 2079-2107, 2010.
