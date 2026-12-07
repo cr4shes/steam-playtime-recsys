@@ -1,0 +1,26 @@
+% AI assistance and final academic review are documented in DISCLOSURE.md.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\input{numbers.tex}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplement: Conditional Target-Specific Retrieval}
+\author{\IEEEauthorblockN{Hac{\i} Din\c{c} \c{C}elik}
+\IEEEauthorblockA{Computer Engineering\\Atat\"urk University}}
+\begin{document}\maketitle
+\section*{Nonempty-user sensitivity}
+The primary Figure 3 retains the same \Num{target-count/median/eligible_users}{,d}
+median-eligible users for all disjoint groups, assigning zero to empty subgroup
+truth. Table~\ref{tab:nonempty} instead averages each subgroup's nonempty users.
+Targets are unchanged but user denominators differ. These user sets may overlap;
+the rows are not independent populations or direct paired contrasts between groups.
+They must not be relabelled as a common-user analysis.
+\input{nonempty_targets.tex}
+All results are validation-only, post-hoc and exploratory. Models, full-catalog
+rankings and binary masking are fixed; the cohort remains outcome-defined.
+Existing intervals use 10,000 paired user percentile resamples, PCG64 seed
+20261204, batch 16 and linear quantiles within the stated nonempty user groups.
+They are pointwise intervals, not simultaneous inference or confirmation after
+target/filter selection. Missing duration remains unknown.
+\end{document}

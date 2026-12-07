@@ -2,6 +2,11 @@
 *.py text eol=lf
 *.md text eol=lf
 *.toml text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+# Preserve authentic upstream class/style bytes and their provenance hashes.
+report/IEEEtran.cls -text
+report/IEEEtran.bst -text
 *.png binary
 *.pdf binary
 # keep fixture files byte-exact (one has no final newline on purpose)

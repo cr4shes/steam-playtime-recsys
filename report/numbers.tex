@@ -1,0 +1,1067 @@
+% GENERATED: scripts/build_ieeetran_report.py; do not edit numerical definitions.
+% Authority: reports/report_numbers.md and the committed aggregate JSON it cites.
+% ReportRaw keeps the full round-trippable value. ReportDisplay applies explicit formatting.
+\DeclareRobustCommand{\Num}[2]{%
+  \ifcsname ReportDisplay:#1:#2\endcsname%
+    \csname ReportDisplay:#1:#2\endcsname%
+  \else\PackageError{report-numbers}{Undefined evidence #1 (#2)}{Regenerate numbers.tex}\fi}
+\newcommand{\RawNum}[1]{\csname ReportRaw:#1\endcsname}
+
+% alpha/e05_W0_a03/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][0]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.8774767488879903
+% display format: .6f; display: 0.877477
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W0_a03/coverage_at_max_k\endcsname{0.8774767488879903}
+\expandafter\def\csname ReportDisplay:alpha/e05_W0_a03/coverage_at_max_k:.6f\endcsname{0.877477}
+
+% alpha/e05_W0_a03/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][0]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.533654158537414
+% display format: .6f; display: 0.533654
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W0_a03/ndcg@20\endcsname{0.533654158537414}
+\expandafter\def\csname ReportDisplay:alpha/e05_W0_a03/ndcg@20:.6f\endcsname{0.533654}
+
+% alpha/e05_W0_a03/recall@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][0]["metrics"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.7340227327120016
+% display format: .6f; display: 0.734023
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W0_a03/recall@20\endcsname{0.7340227327120016}
+\expandafter\def\csname ReportDisplay:alpha/e05_W0_a03/recall@20:.6f\endcsname{0.734023}
+
+% alpha/e05_W1_a03/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][3]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.8997169429842297
+% display format: .6f; display: 0.899717
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W1_a03/coverage_at_max_k\endcsname{0.8997169429842297}
+\expandafter\def\csname ReportDisplay:alpha/e05_W1_a03/coverage_at_max_k:.6f\endcsname{0.899717}
+
+% alpha/e05_W1_a03/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][3]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.47508338601054895
+% display format: .6f; display: 0.475083
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W1_a03/ndcg@20\endcsname{0.47508338601054895}
+\expandafter\def\csname ReportDisplay:alpha/e05_W1_a03/ndcg@20:.6f\endcsname{0.475083}
+
+% alpha/e05_W1_a03/recall@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][3]["metrics"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.6960726630822666
+% display format: .6f; display: 0.696073
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W1_a03/recall@20\endcsname{0.6960726630822666}
+\expandafter\def\csname ReportDisplay:alpha/e05_W1_a03/recall@20:.6f\endcsname{0.696073}
+
+% alpha/e05_W2_a03/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][6]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.9332794177112819
+% display format: .6f; display: 0.933279
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][6]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W2_a03/coverage_at_max_k\endcsname{0.9332794177112819}
+\expandafter\def\csname ReportDisplay:alpha/e05_W2_a03/coverage_at_max_k:.6f\endcsname{0.933279}
+
+% alpha/e05_W2_a03/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][6]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.5183840673795869
+% display format: .6f; display: 0.518384
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][6]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W2_a03/ndcg@20\endcsname{0.5183840673795869}
+\expandafter\def\csname ReportDisplay:alpha/e05_W2_a03/ndcg@20:.6f\endcsname{0.518384}
+
+% alpha/e05_W2_a03/recall@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][6]["metrics"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.7244714264515194
+% display format: .6f; display: 0.724471
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][6]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W2_a03/recall@20\endcsname{0.7244714264515194}
+\expandafter\def\csname ReportDisplay:alpha/e05_W2_a03/recall@20:.6f\endcsname{0.724471}
+
+% alpha/e05_W3_a03/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.9227658714112414
+% display format: .6f; display: 0.922766
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W3_a03/coverage_at_max_k\endcsname{0.9227658714112414}
+\expandafter\def\csname ReportDisplay:alpha/e05_W3_a03/coverage_at_max_k:.6f\endcsname{0.922766}
+
+% alpha/e05_W3_a03/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.5188026021689415
+% display format: .6f; display: 0.518803
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W3_a03/ndcg@20\endcsname{0.5188026021689415}
+\expandafter\def\csname ReportDisplay:alpha/e05_W3_a03/ndcg@20:.6f\endcsname{0.518803}
+
+% alpha/e05_W3_a03/recall@20
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["metrics"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.7248068843718375
+% display format: .6f; display: 0.724807
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["configuration"]
+\expandafter\def\csname ReportRaw:alpha/e05_W3_a03/recall@20\endcsname{0.7248068843718375}
+\expandafter\def\csname ReportDisplay:alpha/e05_W3_a03/recall@20:.6f\endcsname{0.724807}
+
+% alpha/selected-W3-minus-W2
+% source: results/early_dec05_sensitivity.json::$["alpha_runs"][9]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.00041853478935460764
+% display format: .6f; display: 0.000419
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["model_selection"]
+% derived: subtract; inputs: [{"file": "results/early_dec05_sensitivity.json", "field": "$[\"alpha_runs\"][6][\"metrics\"][\"ndcg@20\"]"}]
+\expandafter\def\csname ReportRaw:alpha/selected-W3-minus-W2\endcsname{0.00041853478935460764}
+\expandafter\def\csname ReportDisplay:alpha/selected-W3-minus-W2:.6f\endcsname{0.000419}
+
+% audit/valid/items
+% source: reports/data_audit.json::$["splits"]["valid"]["items"]
+% source SHA256: a333e3c9a06a0109d4054c2431535153a7f7f849d4cee9d8819a54a0074d0026
+% raw (round-trip): 2110
+% display format: ,d; display: 2,110
+% split: valid; target: ownership; averaging: descriptive count/share
+% status: training/validation descriptive; exploratory study context
+% configuration: reports/data_audit.json::$["parse"]["valid"]
+\expandafter\def\csname ReportRaw:audit/valid/items\endcsname{2110}
+\expandafter\def\csname ReportDisplay:audit/valid/items:,d\endcsname{2{,}110}
+
+% baseline/mostpopular_W0/ndcg@20
+% source: results/day1_validation.json::$["runs"][0]["metrics"]["ndcg@20"]
+% source SHA256: d7416331930458b343566d57054d504dbb81cd517bbed10ec563934790910727
+% raw (round-trip): 0.2232650307270953
+% display format: .6f; display: 0.223265
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/day1_validation.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:baseline/mostpopular_W0/ndcg@20\endcsname{0.2232650307270953}
+\expandafter\def\csname ReportDisplay:baseline/mostpopular_W0/ndcg@20:.6f\endcsname{0.223265}
+
+% baseline/mostpopular_W0/recall@20
+% source: results/day1_validation.json::$["runs"][0]["metrics"]["recall@20"]
+% source SHA256: d7416331930458b343566d57054d504dbb81cd517bbed10ec563934790910727
+% raw (round-trip): 0.4580450757176811
+% display format: .6f; display: 0.458045
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/day1_validation.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:baseline/mostpopular_W0/recall@20\endcsname{0.4580450757176811}
+\expandafter\def\csname ReportDisplay:baseline/mostpopular_W0/recall@20:.6f\endcsname{0.458045}
+
+% data/train_interactions
+% source: results/dec04_validation.json::$["data"]["train_interactions"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 3608947
+% display format: ,d; display: 3,608,947
+% split: train; target: training ownership; averaging: descriptive count; no user averaging
+% status: training/validation descriptive; exploratory study context
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:data/train_interactions\endcsname{3608947}
+\expandafter\def\csname ReportDisplay:data/train_interactions:,d\endcsname{3{,}608{,}947}
+
+% data/train_items
+% source: results/dec04_validation.json::$["data"]["train_items"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 2473
+% display format: ,d; display: 2,473
+% split: train; target: training ownership; averaging: descriptive count; no user averaging
+% status: training/validation descriptive; exploratory study context
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:data/train_items\endcsname{2473}
+\expandafter\def\csname ReportDisplay:data/train_items:,d\endcsname{2{,}473}
+
+% data/train_missing_durations
+% source: results/dec04_validation.json::$["data"]["train_missing_durations"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 1314514
+% display format: ,d; display: 1,314,514
+% split: train; target: training ownership; averaging: descriptive count; no user averaging
+% status: training/validation descriptive; exploratory study context
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:data/train_missing_durations\endcsname{1314514}
+\expandafter\def\csname ReportDisplay:data/train_missing_durations:,d\endcsname{1{,}314{,}514}
+
+% data/train_users
+% source: results/dec04_validation.json::$["data"]["train_users"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 149377
+% display format: ,d; display: 149,377
+% split: train; target: training ownership; averaging: descriptive count; no user averaging
+% status: training/validation descriptive; exploratory study context
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:data/train_users\endcsname{149377}
+\expandafter\def\csname ReportDisplay:data/train_users:,d\endcsname{149{,}377}
+
+% data/valid_interactions
+% source: results/dec04_validation.json::$["data"]["valid_interactions"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 116314
+% display format: ,d; display: 116,314
+% split: valid; target: ownership; averaging: descriptive count; no user averaging
+% status: training/validation descriptive; exploratory study context
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:data/valid_interactions\endcsname{116314}
+\expandafter\def\csname ReportDisplay:data/valid_interactions:,d\endcsname{116{,}314}
+
+% data/valid_users
+% source: results/dec04_validation.json::$["data"]["valid_users"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 50000
+% display format: ,d; display: 50,000
+% split: valid; target: ownership; averaging: descriptive count; no user averaging
+% status: training/validation descriptive; exploratory study context
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:data/valid_users\endcsname{50000}
+\expandafter\def\csname ReportDisplay:data/valid_users:,d\endcsname{50{,}000}
+
+% disjoint/below_or_zero/fixed_user_metrics/ndcg@20/W0@targets
+% source: results/dec06_analysis.json::$["partition"][1]["targets"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 20717
+% display format: ,d; display: 20,717
+% split: valid; target: below_or_zero; averaging: fixed median-eligible users; empty subgroup truth zero
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/below_or_zero/fixed_user_metrics/ndcg@20/W0@targets\endcsname{20717}
+\expandafter\def\csname ReportDisplay:disjoint/below_or_zero/fixed_user_metrics/ndcg@20/W0@targets:,d\endcsname{20{,}717}
+
+% disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0
+% source: results/dec06_analysis.json::$["partition"][1]["nonempty_user_metrics"]["ndcg@20"]["difference_W2_minus_W0"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): -0.011034677339372427
+% display format: +.6f; display: -0.011035
+% split: valid; target: below_or_zero; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0\endcsname{-0.011034677339372427}
+\expandafter\def\csname ReportDisplay:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0:+.6f\endcsname{-0.011035}
+
+% disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high
+% source: results/dec06_analysis.json::$["partition"][1]["nonempty_user_metrics"]["ndcg@20"]["ci95"][1]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): -0.008790361209619348
+% display format: +.6f; display: -0.008790
+% split: valid; target: below_or_zero; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high\endcsname{-0.008790361209619348}
+\expandafter\def\csname ReportDisplay:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high:+.6f\endcsname{-0.008790}
+
+% disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low
+% source: results/dec06_analysis.json::$["partition"][1]["nonempty_user_metrics"]["ndcg@20"]["ci95"][0]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): -0.013302741794366421
+% display format: +.6f; display: -0.013303
+% split: valid; target: below_or_zero; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low\endcsname{-0.013302741794366421}
+\expandafter\def\csname ReportDisplay:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low:+.6f\endcsname{-0.013303}
+
+% disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets
+% source: results/dec06_analysis.json::$["partition"][1]["targets"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 20717
+% display format: ,d; display: 20,717
+% split: valid; target: below_or_zero; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets\endcsname{20717}
+\expandafter\def\csname ReportDisplay:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets:,d\endcsname{20{,}717}
+
+% disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users
+% source: results/dec06_analysis.json::$["partition"][1]["nonempty_users"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 7733
+% display format: ,d; display: 7,733
+% split: valid; target: below_or_zero; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users\endcsname{7733}
+\expandafter\def\csname ReportDisplay:disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users:,d\endcsname{7{,}733}
+
+% disjoint/engaged/fixed_user_metrics/ndcg@20/W0@targets
+% source: results/dec06_analysis.json::$["partition"][0]["targets"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 34106
+% display format: ,d; display: 34,106
+% split: valid; target: engaged; averaging: fixed median-eligible users; empty subgroup truth zero
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/engaged/fixed_user_metrics/ndcg@20/W0@targets\endcsname{34106}
+\expandafter\def\csname ReportDisplay:disjoint/engaged/fixed_user_metrics/ndcg@20/W0@targets:,d\endcsname{34{,}106}
+
+% disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0
+% source: results/dec06_analysis.json::$["partition"][0]["nonempty_user_metrics"]["ndcg@20"]["difference_W2_minus_W0"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 0.01222664281712282
+% display format: +.6f; display: +0.012227
+% split: valid; target: engaged; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0\endcsname{0.01222664281712282}
+\expandafter\def\csname ReportDisplay:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0:+.6f\endcsname{+0.012227}
+
+% disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high
+% source: results/dec06_analysis.json::$["partition"][0]["nonempty_user_metrics"]["ndcg@20"]["ci95"][1]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 0.01393775471914976
+% display format: +.6f; display: +0.013938
+% split: valid; target: engaged; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high\endcsname{0.01393775471914976}
+\expandafter\def\csname ReportDisplay:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high:+.6f\endcsname{+0.013938}
+
+% disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low
+% source: results/dec06_analysis.json::$["partition"][0]["nonempty_user_metrics"]["ndcg@20"]["ci95"][0]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 0.01051074648833405
+% display format: +.6f; display: +0.010511
+% split: valid; target: engaged; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low\endcsname{0.01051074648833405}
+\expandafter\def\csname ReportDisplay:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low:+.6f\endcsname{+0.010511}
+
+% disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets
+% source: results/dec06_analysis.json::$["partition"][0]["targets"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 34106
+% display format: ,d; display: 34,106
+% split: valid; target: engaged; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets\endcsname{34106}
+\expandafter\def\csname ReportDisplay:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets:,d\endcsname{34{,}106}
+
+% disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users
+% source: results/dec06_analysis.json::$["partition"][0]["nonempty_users"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 21223
+% display format: ,d; display: 21,223
+% split: valid; target: engaged; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users\endcsname{21223}
+\expandafter\def\csname ReportDisplay:disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users:,d\endcsname{21{,}223}
+
+% disjoint/missing/fixed_user_metrics/ndcg@20/W0@targets
+% source: results/dec06_analysis.json::$["partition"][2]["targets"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 21463
+% display format: ,d; display: 21,463
+% split: valid; target: missing; averaging: fixed median-eligible users; empty subgroup truth zero
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/missing/fixed_user_metrics/ndcg@20/W0@targets\endcsname{21463}
+\expandafter\def\csname ReportDisplay:disjoint/missing/fixed_user_metrics/ndcg@20/W0@targets:,d\endcsname{21{,}463}
+
+% disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0
+% source: results/dec06_analysis.json::$["partition"][2]["nonempty_user_metrics"]["ndcg@20"]["difference_W2_minus_W0"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): -0.005628471815579216
+% display format: +.6f; display: -0.005628
+% split: valid; target: missing; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0\endcsname{-0.005628471815579216}
+\expandafter\def\csname ReportDisplay:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0:+.6f\endcsname{-0.005628}
+
+% disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high
+% source: results/dec06_analysis.json::$["partition"][2]["nonempty_user_metrics"]["ndcg@20"]["ci95"][1]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): -0.0031291497243643987
+% display format: +.6f; display: -0.003129
+% split: valid; target: missing; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high\endcsname{-0.0031291497243643987}
+\expandafter\def\csname ReportDisplay:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high:+.6f\endcsname{-0.003129}
+
+% disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low
+% source: results/dec06_analysis.json::$["partition"][2]["nonempty_user_metrics"]["ndcg@20"]["ci95"][0]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): -0.008070991137842331
+% display format: +.6f; display: -0.008071
+% split: valid; target: missing; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low\endcsname{-0.008070991137842331}
+\expandafter\def\csname ReportDisplay:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low:+.6f\endcsname{-0.008071}
+
+% disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets
+% source: results/dec06_analysis.json::$["partition"][2]["targets"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 21463
+% display format: ,d; display: 21,463
+% split: valid; target: missing; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets\endcsname{21463}
+\expandafter\def\csname ReportDisplay:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets:,d\endcsname{21{,}463}
+
+% disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users
+% source: results/dec06_analysis.json::$["partition"][2]["nonempty_users"]
+% source SHA256: 5584b0ce579b82e908dfc4f999bf47612164adb3d46cedec285c79b15e034a2d
+% raw (round-trip): 6349
+% display format: ,d; display: 6,349
+% split: valid; target: missing; averaging: nonempty subgroup users only
+% status: validation-only; exploratory
+% configuration: results/dec06_analysis.json::$["configuration"]
+\expandafter\def\csname ReportRaw:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users\endcsname{6349}
+\expandafter\def\csname ReportDisplay:disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users:,d\endcsname{6{,}349}
+
+% endpoint/measured_max_abs_weight_deviation
+% source: results/dec05_controls/dec05_GLOBAL_1E9.json::$["global_endpoint_check"]["measured_max_abs_weight_deviation"]
+% source SHA256: ef8687f530eb48a828036b734301d50d8df2b3a5d053bf8813b992599deba5df
+% raw (round-trip): 1.3589859008789062e-05
+% display format: .3g; display: 1.36e-05
+% split: train; target: training weights; averaging: weight deviation diagnostic
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec05_controls/dec05_GLOBAL_1E9.json::$["global_endpoint_check"]
+\expandafter\def\csname ReportRaw:endpoint/measured_max_abs_weight_deviation\endcsname{1.3589859008789062e-05}
+\expandafter\def\csname ReportDisplay:endpoint/measured_max_abs_weight_deviation:.3g\endcsname{\ensuremath{1.36\times10^{-5}}}
+
+% engaged/W0/median/A/ndcg@20
+% source: results/engaged_models/W0.json::$["metrics"]["median"]["A"]["ndcg@20"]
+% source SHA256: 46f2463fd61b86028ca206aad9e4b7c469bb9ff1dbb192683b5b8abe3407e6c4
+% raw (round-trip): 0.3563412594842099
+% display format: .6f; display: 0.356341
+% split: valid; target: median; averaging: nonempty-user macro mean
+% status: validation-only; exploratory
+% configuration: results/engaged_models/W0.json::$["configuration"]["model"]
+\expandafter\def\csname ReportRaw:engaged/W0/median/A/ndcg@20\endcsname{0.3563412594842099}
+\expandafter\def\csname ReportDisplay:engaged/W0/median/A/ndcg@20:.6f\endcsname{0.356341}
+
+% engaged/W2/median/A/ndcg@20
+% source: results/engaged_models/W2.json::$["metrics"]["median"]["A"]["ndcg@20"]
+% source SHA256: dcf10876b9e381da4de0252f239dd208bea4751866defca4436894e8fd96c5ea
+% raw (round-trip): 0.3685679023013328
+% display format: .6f; display: 0.368568
+% split: valid; target: median; averaging: nonempty-user macro mean
+% status: validation-only; exploratory
+% configuration: results/engaged_models/W2.json::$["configuration"]["model"]
+\expandafter\def\csname ReportRaw:engaged/W2/median/A/ndcg@20\endcsname{0.3685679023013328}
+\expandafter\def\csname ReportDisplay:engaged/W2/median/A/ndcg@20:.6f\endcsname{0.368568}
+
+% engaged/W2_SHUF0/ownership/B/ndcg@20
+% source: results/engaged_models/W2_SHUF0.json::$["metrics"]["ownership"]["B"]["ndcg@20"]
+% source SHA256: 51b9a21ce36a3537de49f096d9996e482de0d3779cc922e08e6e95774288fdc9
+% raw (round-trip): 0.5104620803386117
+% display format: .6f; display: 0.510462
+% split: valid; target: ownership; averaging: all original warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/engaged_models/W2_SHUF0.json::$["configuration"]["model"]
+\expandafter\def\csname ReportRaw:engaged/W2_SHUF0/ownership/B/ndcg@20\endcsname{0.5104620803386117}
+\expandafter\def\csname ReportDisplay:engaged/W2_SHUF0/ownership/B/ndcg@20:.6f\endcsname{0.510462}
+
+% engaged/W2_SHUF1/ownership/B/ndcg@20
+% source: results/engaged_models/W2_SHUF1.json::$["metrics"]["ownership"]["B"]["ndcg@20"]
+% source SHA256: 5c8fd6784dc40efb27dfa966205e815e7e73e5c3c69706fcad9d09ccfc36e21f
+% raw (round-trip): 0.5108911258650335
+% display format: .6f; display: 0.510891
+% split: valid; target: ownership; averaging: all original warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/engaged_models/W2_SHUF1.json::$["configuration"]["model"]
+\expandafter\def\csname ReportRaw:engaged/W2_SHUF1/ownership/B/ndcg@20\endcsname{0.5108911258650335}
+\expandafter\def\csname ReportDisplay:engaged/W2_SHUF1/ownership/B/ndcg@20:.6f\endcsname{0.510891}
+
+% engaged/W2_SHUF2/ownership/B/ndcg@20
+% source: results/engaged_models/W2_SHUF2.json::$["metrics"]["ownership"]["B"]["ndcg@20"]
+% source SHA256: 83a9c6f6aa56ca438477d74056509aeb8bd6f8801bfc33ebd0c1420ac83cf663
+% raw (round-trip): 0.5098616762402378
+% display format: .6f; display: 0.509862
+% split: valid; target: ownership; averaging: all original warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/engaged_models/W2_SHUF2.json::$["configuration"]["model"]
+\expandafter\def\csname ReportRaw:engaged/W2_SHUF2/ownership/B/ndcg@20\endcsname{0.5098616762402378}
+\expandafter\def\csname ReportDisplay:engaged/W2_SHUF2/ownership/B/ndcg@20:.6f\endcsname{0.509862}
+
+% eps/minutes
+% source: results/dec04_validation.json::$["runs"][4]["configuration"]["w1_floor"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 3.0762657825614435
+% display format: .3f; display: 3.076
+% split: train; target: ownership; averaging: configured transformation boundary, not a new experiment
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec04_validation.json::$["runs"][4]["configuration"]
+% derived: minutes_at_log_floor; inputs: [{"file": "results/dec04_validation.json", "field": "$[\"runs\"][4][\"configuration\"][\"c_minutes\"]"}]
+\expandafter\def\csname ReportRaw:eps/minutes\endcsname{3.0762657825614435}
+\expandafter\def\csname ReportDisplay:eps/minutes:.3f\endcsname{3.076}
+
+% eps/ndcg@20
+% source: results/dec04_validation.json::$["runs"][4]["metrics"]["ndcg@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.47234366562332075
+% display format: .6f; display: 0.472344
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][4]["configuration"]
+\expandafter\def\csname ReportRaw:eps/ndcg@20\endcsname{0.47234366562332075}
+\expandafter\def\csname ReportDisplay:eps/ndcg@20:.6f\endcsname{0.472344}
+
+% integrity/cold_item_counts/valid
+% source: results/dec04_validation.json::$["data"]["integrity"]["cold_item_counts"]["valid"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 9
+% display format: d; display: 9
+% split: valid; target: train/validation integrity; averaging: descriptive integrity count
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:integrity/cold_item_counts/valid\endcsname{9}
+\expandafter\def\csname ReportDisplay:integrity/cold_item_counts/valid:d\endcsname{9}
+
+% integrity/cold_item_interactions/valid
+% source: results/dec04_validation.json::$["data"]["integrity"]["cold_item_interactions"]["valid"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 10
+% display format: d; display: 10
+% split: valid; target: train/validation integrity; averaging: descriptive integrity count
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["evaluation"]
+\expandafter\def\csname ReportRaw:integrity/cold_item_interactions/valid\endcsname{10}
+\expandafter\def\csname ReportDisplay:integrity/cold_item_interactions/valid:d\endcsname{10}
+
+% lambda-group/0/n_30_99/relevant_interactions
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_30_99"]["relevant_interactions"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 2395
+% display format: ,d; display: 2,395
+% split: valid; target: ownership, training-derived n_30_99; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_30_99/relevant_interactions\endcsname{2395}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_30_99/relevant_interactions:,d\endcsname{2{,}395}
+
+% lambda-group/0/n_ge_100/relevant_interactions
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_ge_100"]["relevant_interactions"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 113393
+% display format: ,d; display: 113,393
+% split: valid; target: ownership, training-derived n_ge_100; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_ge_100/relevant_interactions\endcsname{113393}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_ge_100/relevant_interactions:,d\endcsname{113{,}393}
+
+% lambda-group/0/n_lt_30/catalog_items
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["catalog_items"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 599
+% display format: d; display: 599
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_lt_30/catalog_items\endcsname{599}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_lt_30/catalog_items:d\endcsname{599}
+
+% lambda-group/0/n_lt_30/hits@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["hits@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 59
+% display format: d; display: 59
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_lt_30/hits@20\endcsname{59}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_lt_30/hits@20:d\endcsname{59}
+
+% lambda-group/0/n_lt_30/recall@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.11434108527131782
+% display format: .6f; display: 0.114341
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_lt_30/recall@20\endcsname{0.11434108527131782}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_lt_30/recall@20:.6f\endcsname{0.114341}
+
+% lambda-group/0/n_lt_30/relevant_interactions
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["relevant_interactions"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 516
+% display format: d; display: 516
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_lt_30/relevant_interactions\endcsname{516}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_lt_30/relevant_interactions:d\endcsname{516}
+
+% lambda-group/0/n_lt_30/relevant_unique_items
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["relevant_unique_items"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 273
+% display format: d; display: 273
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/0/n_lt_30/relevant_unique_items\endcsname{273}
+\expandafter\def\csname ReportDisplay:lambda-group/0/n_lt_30/relevant_unique_items:d\endcsname{273}
+
+% lambda-group/1/n_lt_30/hits@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["hits@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 55
+% display format: d; display: 55
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/1/n_lt_30/hits@20\endcsname{55}
+\expandafter\def\csname ReportDisplay:lambda-group/1/n_lt_30/hits@20:d\endcsname{55}
+
+% lambda-group/1/n_lt_30/recall@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.1065891472868217
+% display format: .6f; display: 0.106589
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/1/n_lt_30/recall@20\endcsname{0.1065891472868217}
+\expandafter\def\csname ReportDisplay:lambda-group/1/n_lt_30/recall@20:.6f\endcsname{0.106589}
+
+% lambda-group/2/n_lt_30/hits@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["hits@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 54
+% display format: d; display: 54
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/2/n_lt_30/hits@20\endcsname{54}
+\expandafter\def\csname ReportDisplay:lambda-group/2/n_lt_30/hits@20:d\endcsname{54}
+
+% lambda-group/2/n_lt_30/recall@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.10465116279069768
+% display format: .6f; display: 0.104651
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/2/n_lt_30/recall@20\endcsname{0.10465116279069768}
+\expandafter\def\csname ReportDisplay:lambda-group/2/n_lt_30/recall@20:.6f\endcsname{0.104651}
+
+% lambda-group/3/n_lt_30/hits@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["hits@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 54
+% display format: d; display: 54
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/3/n_lt_30/hits@20\endcsname{54}
+\expandafter\def\csname ReportDisplay:lambda-group/3/n_lt_30/hits@20:d\endcsname{54}
+
+% lambda-group/3/n_lt_30/recall@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["metrics"]["item_group_metrics"]["groups"]["n_lt_30"]["recall@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.10465116279069768
+% display format: .6f; display: 0.104651
+% split: valid; target: ownership, training-derived n_lt_30; averaging: micro relevant-target recall; group item coverage; exact denominators
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:lambda-group/3/n_lt_30/recall@20\endcsname{0.10465116279069768}
+\expandafter\def\csname ReportDisplay:lambda-group/3/n_lt_30/recall@20:.6f\endcsname{0.104651}
+
+% lambda/0/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.6926809543065103
+% display format: .6f; display: 0.692681
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/0/coverage_at_max_k\endcsname{0.6926809543065103}
+\expandafter\def\csname ReportDisplay:lambda/0/coverage_at_max_k:.6f\endcsname{0.692681}
+
+% lambda/0/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.5084717954614806
+% display format: .6f; display: 0.508472
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/0/ndcg@20\endcsname{0.5084717954614806}
+\expandafter\def\csname ReportDisplay:lambda/0/ndcg@20:.6f\endcsname{0.508472}
+
+% lambda/1/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.6862110796603316
+% display format: .6f; display: 0.686211
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/1/coverage_at_max_k\endcsname{0.6862110796603316}
+\expandafter\def\csname ReportDisplay:lambda/1/coverage_at_max_k:.6f\endcsname{0.686211}
+
+% lambda/1/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.5084460431849995
+% display format: .6f; display: 0.508446
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/1/ndcg@20\endcsname{0.5084460431849995}
+\expandafter\def\csname ReportDisplay:lambda/1/ndcg@20:.6f\endcsname{0.508446}
+
+% lambda/2/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.6813586736756976
+% display format: .6f; display: 0.681359
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/2/coverage_at_max_k\endcsname{0.6813586736756976}
+\expandafter\def\csname ReportDisplay:lambda/2/coverage_at_max_k:.6f\endcsname{0.681359}
+
+% lambda/2/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.5083101609688939
+% display format: .6f; display: 0.508310
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/2/ndcg@20\endcsname{0.5083101609688939}
+\expandafter\def\csname ReportDisplay:lambda/2/ndcg@20:.6f\endcsname{0.508310}
+
+% lambda/3/coverage_at_max_k
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["metrics"]["coverage_at_max_k"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.6704407602102709
+% display format: .6f; display: 0.670441
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/3/coverage_at_max_k\endcsname{0.6704407602102709}
+\expandafter\def\csname ReportDisplay:lambda/3/coverage_at_max_k:.6f\endcsname{0.670441}
+
+% lambda/3/ndcg@20
+% source: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["metrics"]["ndcg@20"]
+% source SHA256: d21885a32a2b2840797a959ab0bec713f94bd9df14abfbec86e8d5273c84e8ed
+% raw (round-trip): 0.5078262350384576
+% display format: .6f; display: 0.507826
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/early_dec05_sensitivity.json::$["lambda_runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:lambda/3/ndcg@20\endcsname{0.5078262350384576}
+\expandafter\def\csname ReportDisplay:lambda/3/ndcg@20:.6f\endcsname{0.507826}
+
+% primary/GLOBAL/ndcg@20
+% source: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["metrics"]["ndcg@20"]
+% source SHA256: ef8687f530eb48a828036b734301d50d8df2b3a5d053bf8813b992599deba5df
+% raw (round-trip): 0.4920556516354658
+% display format: .6f; display: 0.492056
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/GLOBAL/ndcg@20\endcsname{0.4920556516354658}
+\expandafter\def\csname ReportDisplay:primary/GLOBAL/ndcg@20:.6f\endcsname{0.492056}
+
+% primary/GLOBAL/recall@20
+% source: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["metrics"]["recall@20"]
+% source SHA256: ef8687f530eb48a828036b734301d50d8df2b3a5d053bf8813b992599deba5df
+% raw (round-trip): 0.7016021733235661
+% display format: .6f; display: 0.701602
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/GLOBAL/recall@20\endcsname{0.7016021733235661}
+\expandafter\def\csname ReportDisplay:primary/GLOBAL/recall@20:.6f\endcsname{0.701602}
+
+% primary/GLOBAL/tail_share@20
+% source: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["metrics"]["tail_share@20"]
+% source SHA256: ef8687f530eb48a828036b734301d50d8df2b3a5d053bf8813b992599deba5df
+% raw (round-trip): 0.003023
+% display format: .6f; display: 0.003023
+% split: valid; target: ownership; averaging: pooled recommendation slots
+% status: validation-only; exploratory
+% configuration: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/GLOBAL/tail_share@20\endcsname{0.003023}
+\expandafter\def\csname ReportDisplay:primary/GLOBAL/tail_share@20:.6f\endcsname{0.003023}
+
+% primary/W0/ndcg@20
+% source: results/dec04_validation.json::$["runs"][0]["metrics"]["ndcg@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.5141474068902654
+% display format: .6f; display: 0.514147
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W0/ndcg@20\endcsname{0.5141474068902654}
+\expandafter\def\csname ReportDisplay:primary/W0/ndcg@20:.6f\endcsname{0.514147}
+
+% primary/W0/recall@20
+% source: results/dec04_validation.json::$["runs"][0]["metrics"]["recall@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.7204646646840536
+% display format: .6f; display: 0.720465
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W0/recall@20\endcsname{0.7204646646840536}
+\expandafter\def\csname ReportDisplay:primary/W0/recall@20:.6f\endcsname{0.720465}
+
+% primary/W0/tail_share@20
+% source: results/dec04_validation.json::$["runs"][0]["metrics"]["tail_share@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.002808
+% display format: .6f; display: 0.002808
+% split: valid; target: ownership; averaging: pooled recommendation slots
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W0/tail_share@20\endcsname{0.002808}
+\expandafter\def\csname ReportDisplay:primary/W0/tail_share@20:.6f\endcsname{0.002808}
+
+% primary/W1/ndcg@20
+% source: results/dec04_validation.json::$["runs"][1]["metrics"]["ndcg@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.47109940581784865
+% display format: .6f; display: 0.471099
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W1/ndcg@20\endcsname{0.47109940581784865}
+\expandafter\def\csname ReportDisplay:primary/W1/ndcg@20:.6f\endcsname{0.471099}
+
+% primary/W1/recall@20
+% source: results/dec04_validation.json::$["runs"][1]["metrics"]["recall@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.6842885996023438
+% display format: .6f; display: 0.684289
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W1/recall@20\endcsname{0.6842885996023438}
+\expandafter\def\csname ReportDisplay:primary/W1/recall@20:.6f\endcsname{0.684289}
+
+% primary/W1/tail_share@20
+% source: results/dec04_validation.json::$["runs"][1]["metrics"]["tail_share@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.003652
+% display format: .6f; display: 0.003652
+% split: valid; target: ownership; averaging: pooled recommendation slots
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W1/tail_share@20\endcsname{0.003652}
+\expandafter\def\csname ReportDisplay:primary/W1/tail_share@20:.6f\endcsname{0.003652}
+
+% primary/W2/ndcg@20
+% source: results/dec04_validation.json::$["runs"][2]["metrics"]["ndcg@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.5084717954614806
+% display format: .6f; display: 0.508472
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W2/ndcg@20\endcsname{0.5084717954614806}
+\expandafter\def\csname ReportDisplay:primary/W2/ndcg@20:.6f\endcsname{0.508472}
+
+% primary/W2/recall@20
+% source: results/dec04_validation.json::$["runs"][2]["metrics"]["recall@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.7193089811316182
+% display format: .6f; display: 0.719309
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W2/recall@20\endcsname{0.7193089811316182}
+\expandafter\def\csname ReportDisplay:primary/W2/recall@20:.6f\endcsname{0.719309}
+
+% primary/W2/tail_share@20
+% source: results/dec04_validation.json::$["runs"][2]["metrics"]["tail_share@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.00362
+% display format: .6f; display: 0.003620
+% split: valid; target: ownership; averaging: pooled recommendation slots
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W2/tail_share@20\endcsname{0.00362}
+\expandafter\def\csname ReportDisplay:primary/W2/tail_share@20:.6f\endcsname{0.003620}
+
+% primary/W3/recall@20
+% source: results/dec04_validation.json::$["runs"][3]["metrics"]["recall@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.7191558699274627
+% display format: .6f; display: 0.719156
+% split: valid; target: ownership; averaging: macro over all warm users; empty truth zero
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W3/recall@20\endcsname{0.7191558699274627}
+\expandafter\def\csname ReportDisplay:primary/W3/recall@20:.6f\endcsname{0.719156}
+
+% primary/W3/tail_share@20
+% source: results/dec04_validation.json::$["runs"][3]["metrics"]["tail_share@20"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.003399
+% display format: .6f; display: 0.003399
+% split: valid; target: ownership; averaging: pooled recommendation slots
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W3/tail_share@20\endcsname{0.003399}
+\expandafter\def\csname ReportDisplay:primary/W3/tail_share@20:.6f\endcsname{0.003399}
+
+% spectrum/W0/05/maximum_eigenvalue
+% source: results/dec05_spectra/dec05_W0_a05_spectrum.json::$["maximum_eigenvalue"]
+% source SHA256: 2102bbaeb2922765e640e5fb9d9faf895dfb5418be3465f1685526c095941951
+% raw (round-trip): 0.9999999999999973
+% display format: .6f; display: 1.000000
+% split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec05_spectra/dec05_W0_a05_spectrum.json::$["requested_configuration"]["runs"][0]
+\expandafter\def\csname ReportRaw:spectrum/W0/05/maximum_eigenvalue\endcsname{0.9999999999999973}
+\expandafter\def\csname ReportDisplay:spectrum/W0/05/maximum_eigenvalue:.6f\endcsname{1.000000}
+
+% spectrum/W0/07/dominant_second_order_response
+% source: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["dominant_second_order_response"]
+% source SHA256: 037d81445bd14d608edd6ea4be758e9af2d1de5f1e2a116f34a1cb386c009ecf
+% raw (round-trip): -453.9327604573732
+% display format: .6f; display: -453.932760
+% split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["requested_configuration"]["runs"][0]
+\expandafter\def\csname ReportRaw:spectrum/W0/07/dominant_second_order_response\endcsname{-453.9327604573732}
+\expandafter\def\csname ReportDisplay:spectrum/W0/07/dominant_second_order_response:.6f\endcsname{-453.932760}
+
+% spectrum/W0/07/eigenvalues_gt_2
+% source: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["eigenvalues_gt_2"]
+% source SHA256: 037d81445bd14d608edd6ea4be758e9af2d1de5f1e2a116f34a1cb386c009ecf
+% raw (round-trip): 9
+% display format: d; display: 9
+% split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["requested_configuration"]["runs"][0]
+\expandafter\def\csname ReportRaw:spectrum/W0/07/eigenvalues_gt_2\endcsname{9}
+\expandafter\def\csname ReportDisplay:spectrum/W0/07/eigenvalues_gt_2:d\endcsname{9}
+
+% spectrum/W0/07/maximum_eigenvalue
+% source: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["maximum_eigenvalue"]
+% source SHA256: 037d81445bd14d608edd6ea4be758e9af2d1de5f1e2a116f34a1cb386c009ecf
+% raw (round-trip): 22.329152830278403
+% display format: .6f; display: 22.329153
+% split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["requested_configuration"]["runs"][0]
+\expandafter\def\csname ReportRaw:spectrum/W0/07/maximum_eigenvalue\endcsname{22.329152830278403}
+\expandafter\def\csname ReportDisplay:spectrum/W0/07/maximum_eigenvalue:.6f\endcsname{22.329153}
+
+% target-count/median/eligible_targets
+% source: results/engaged_targets.json::$["counts"]["median"]["eligible_targets"]
+% source SHA256: 7d9f8c34b9d59778a22d2d2efe8965cd0d0748ed30152cff3e6223ccff8de00a
+% raw (round-trip): 34106
+% display format: ,d; display: 34,106
+% split: valid; target: median; averaging: descriptive target/user count
+% status: validation-only; exploratory
+% configuration: results/engaged_targets.json::$["threshold_policy"]
+\expandafter\def\csname ReportRaw:target-count/median/eligible_targets\endcsname{34106}
+\expandafter\def\csname ReportDisplay:target-count/median/eligible_targets:,d\endcsname{34{,}106}
+
+% target-count/median/eligible_users
+% source: results/engaged_targets.json::$["counts"]["median"]["eligible_users"]
+% source SHA256: 7d9f8c34b9d59778a22d2d2efe8965cd0d0748ed30152cff3e6223ccff8de00a
+% raw (round-trip): 21223
+% display format: ,d; display: 21,223
+% split: valid; target: median; averaging: descriptive target/user count
+% status: validation-only; exploratory
+% configuration: results/engaged_targets.json::$["threshold_policy"]
+\expandafter\def\csname ReportRaw:target-count/median/eligible_users\endcsname{21223}
+\expandafter\def\csname ReportDisplay:target-count/median/eligible_users:,d\endcsname{21{,}223}
+
+% target-exclusion/median/missing_validation_duration
+% source: results/engaged_targets.json::$["counts"]["median"]["partition"]["missing_validation_duration"]
+% source SHA256: 7d9f8c34b9d59778a22d2d2efe8965cd0d0748ed30152cff3e6223ccff8de00a
+% raw (round-trip): 42129
+% display format: ,d; display: 42,129
+% split: valid; target: median; averaging: mutually exclusive target counts
+% status: validation-only; exploratory
+% configuration: results/engaged_targets.json::$["threshold_policy"]
+\expandafter\def\csname ReportRaw:target-exclusion/median/missing_validation_duration\endcsname{42129}
+\expandafter\def\csname ReportDisplay:target-exclusion/median/missing_validation_duration:,d\endcsname{42{,}129}
+
+% target-exclusion/median/zero_validation_duration
+% source: results/engaged_targets.json::$["counts"]["median"]["partition"]["zero_validation_duration"]
+% source SHA256: 7d9f8c34b9d59778a22d2d2efe8965cd0d0748ed30152cff3e6223ccff8de00a
+% raw (round-trip): 4898
+% display format: ,d; display: 4,898
+% split: valid; target: median; averaging: mutually exclusive target counts
+% status: validation-only; exploratory
+% configuration: results/engaged_targets.json::$["threshold_policy"]
+\expandafter\def\csname ReportRaw:target-exclusion/median/zero_validation_duration\endcsname{4898}
+\expandafter\def\csname ReportDisplay:target-exclusion/median/zero_validation_duration:,d\endcsname{4{,}898}
+
+% w1/zero_duration_interactions
+% source: results/dec04_validation.json::$["runs"][1]["weight_support"]["zero_duration_interactions"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 59483
+% display format: ,d; display: 59,483
+% split: train; target: ownership; averaging: training graph count
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:w1/zero_duration_interactions\endcsname{59483}
+\expandafter\def\csname ReportDisplay:w1/zero_duration_interactions:,d\endcsname{59{,}483}
+
+% w1/zero_weight_items
+% source: results/dec04_validation.json::$["runs"][1]["zero_weight_items"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 9
+% display format: d; display: 9
+% split: train; target: ownership; averaging: training graph count
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:w1/zero_weight_items\endcsname{9}
+\expandafter\def\csname ReportDisplay:w1/zero_weight_items:d\endcsname{9}
+
+% w1/zero_weight_users
+% source: results/dec04_validation.json::$["runs"][1]["zero_weight_users"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 38
+% display format: d; display: 38
+% split: train; target: ownership; averaging: training graph count
+% status: training-only diagnostic; exploratory study context
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:w1/zero_weight_users\endcsname{38}
+\expandafter\def\csname ReportDisplay:w1/zero_weight_users:d\endcsname{38}
+

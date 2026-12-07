@@ -1,0 +1,11 @@
+% Separate conditional estimands; never substituted for the fixed-cohort Figure 3.
+\begin{table*}[t]\centering
+\caption{Nonempty-user subgroup means (separate estimands). Each row includes only users with at least one target in that subgroup; user sets differ and can overlap. Differences are W2--W0 macro NDCG@20 with existing pointwise exploratory 95\% paired user-bootstrap intervals. These are not the fixed-21,223-user zero-filled means plotted in the primary Figure 3.}
+\label{tab:nonempty}
+\begin{tabular}{lrrrr}\hline
+Targets & Nonempty users & Target interactions & Difference & Pointwise 95\% CI \\\hline
+Engaged & \Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users}{,d} & \Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets}{,d} & \Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0}{+.6f} & [\Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low}{+.6f}, \Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high}{+.6f}] \\
+Below median or zero & \Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users}{,d} & \Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets}{,d} & \Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0}{+.6f} & [\Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low}{+.6f}, \Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high}{+.6f}] \\
+Missing duration & \Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users}{,d} & \Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@targets}{,d} & \Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0}{+.6f} & [\Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@low}{+.6f}, \Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@high}{+.6f}] \\
+\hline\end{tabular}
+\end{table*}

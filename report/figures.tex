@@ -1,0 +1,17 @@
+% Original public vector figures; no change to their numerical content.
+\IfFileExists{figures/report_primary_weighting.pdf}{\def\ReportFigurePath{figures}}{\def\ReportFigurePath{../reports/figures}}
+\newcommand{\PrimaryWeightingFigure}{%
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{\ReportFigurePath/report_primary_weighting.pdf}
+\caption{Fixed second-order Turbo-CF, $\alpha=0.5$, power $s=1$: ownership NDCG@20 and catalog Coverage@20 on the same \Num{data/valid_users}{,d} users and \Num{data/valid_interactions}{,d} targets. GLOBAL is the finite global-percentile endpoint control, not an original fifth scheme. These descriptive validation estimates do not establish statistical superiority.}
+\label{fig:primary}\end{figure*}}
+\newcommand{\TargetDependenceFigure}{%
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{\ReportFigurePath/report_target_dependence.pdf}
+\caption{W2--W0 absolute NDCG@20 differences: ownership uses \Num{data/valid_users}{,d} users and \Num{data/valid_interactions}{,d} targets; median-engaged evaluation uses \Num{target-count/median/eligible_users}{,d} users and \Num{target-count/median/eligible_targets}{,d} targets. Both relevance and the outcome-defined cohort change. Existing pointwise 95\% paired user-bootstrap intervals are exploratory, at fixed second-order filtering, $\alpha=0.5$, $s=1$.}
+\label{fig:targets}\end{figure*}}
+\newcommand{\SameUserTargetsFigure}{%
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{\ReportFigurePath/report_disjoint_targets.pdf}
+\caption{Primary same-user disjoint-target analysis: all \Num{target-count/median/eligible_users}{,d} users remain in every subgroup, with empty-truth scores zero. W2--W0 absolute NDCG@20 differences and pointwise exploratory 95\% user-bootstrap intervals; second-order filtering, $\alpha=0.5$, $s=1$. Missing duration is unknown, not observed zero. Fixing users does not remove selection into the outcome-defined cohort. Nonempty-user estimates are a separate estimand in Supplementary Table~S1.}
+\label{fig:disjoint}\end{figure*}}

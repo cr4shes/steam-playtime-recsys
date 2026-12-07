@@ -9,7 +9,8 @@ from .paths import is_local_absolute_path
 
 # Exclude decimal fractions and substrings of hashes; do not echo matching text.
 IDENTIFIER = re.compile(r'(?<![\w.])\d{17}(?!\w)')
-TEXT_SUFFIXES = {'.py', '.md', '.json', '.toml', '.txt', '.ps1', '.yml', '.yaml', '.cfg'}
+TEXT_SUFFIXES = {'.py', '.md', '.json', '.toml', '.txt', '.ps1', '.yml', '.yaml', '.cfg',
+                 '.tex', '.bib', '.cls', '.bst'}
 ABSOLUTE_IN_TEXT = re.compile(
     r'''(?<![\w./:\\}$~-])(?:[A-Za-z]:[\\/][^\s`"'<>]*'''
     r'''|\\\\[A-Za-z0-9_.-]+\\[A-Za-z0-9_.-][A-Za-z0-9_.$-]+'''
