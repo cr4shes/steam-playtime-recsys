@@ -43,6 +43,42 @@ def test_generated_macros_are_deterministic_and_unique(evidence):
     assert first.decode().count(r'\csname ReportDisplay:data/train_users:,d\endcsname')==1
 
 
+def test_revision_support_definitions_resolve_to_authoritative_evidence(evidence):
+    from gamerel.latex_report import REVISION_NUMBERS
+    point = evidence.figure2[1]
+    expected = {(f'primary/{arm}/coverage_at_max_k', '.4f')
+                for arm in ('W0', 'W1', 'W2', 'W3', 'GLOBAL')}
+    expected |= {(point.id + suffix, '+.6f') for suffix in ('', '@low', '@high')}
+    assert set(REVISION_NUMBERS) == expected
+    data = generate_numbers(evidence, [], extra_requests=REVISION_NUMBERS).decode()
+    for arm in ('W0', 'W1', 'W2', 'W3', 'GLOBAL'):
+        entry = evidence.by_id[f'primary/{arm}/coverage_at_max_k']
+        assert r'ReportRaw:' + entry.id + r'\endcsname{' + repr(entry.value) + '}' in data
+        assert format(entry.value, '.4f') in data
+    for suffix, value in zip(('', '@low', '@high'), (point.value, *point.ci)):
+        assert r'ReportRaw:' + point.id + suffix + r'\endcsname{' + repr(value) + '}' in data
+        assert format(value, '+.6f') in data
+
+
+def test_extra_requests_merge_deterministically_with_manuscript_usages(evidence):
+    key = 'primary/W0/coverage_at_max_k'
+    source = r'\Num{' + key + '}{.4f}'
+    requested = [(key, '.4f'), (key, '.4f')]
+    assert generate_numbers(evidence, [source], extra_requests=requested) == generate_numbers(evidence, [source])
+
+
+@pytest.mark.parametrize('key,spec', [
+    ('spectrum/W0/07/maximum_eigenvalue', '.2f'),
+    ('spectrum/W0/07/dominant_second_order_response', '.1f'),
+    ('spectrum/W0/05/maximum_eigenvalue', '.2f'),
+])
+def test_spectral_display_is_concise_without_rounding_raw_values(evidence, key, spec):
+    data = generate_numbers(evidence, [r'\Num{' + key + '}{' + spec + '}']).decode()
+    value = evidence.by_id[key].value
+    assert r'ReportRaw:' + key + r'\endcsname{' + repr(value) + '}' in data
+    assert r'ReportDisplay:' + key + ':' + spec + r'\endcsname{' + format(value, spec) + '}' in data
+
+
 def test_project_uses_conference_mode_and_preserves_primary_figure_and_citation_integrity():
     status=validate_project(ROOT/'report')
     assert status['figures']==3 and status['references']==8

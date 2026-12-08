@@ -9,6 +9,11 @@ from .report_evidence import require
 
 AUTHORED_TEX = ('main.tex', 'figures.tex', 'nonempty_targets.tex', 'supplement.tex')
 NUMBER = re.compile(r'\\Num\{([^{}]+)\}\{([^{}]+)\}')
+# Evidence requests for student revision; no values are stored here. Keep these
+# available even before the student uses them in manuscript prose.
+REVISION_NUMBERS = tuple((f'primary/{arm}/coverage_at_max_k', '.4f')
+                         for arm in ('W0', 'W1', 'W2', 'W3', 'GLOBAL')) + tuple(
+    ('engaged-pair/median/A/3' + suffix, '+.6f') for suffix in ('', '@low', '@high'))
 
 
 def tex_number(value):
@@ -19,8 +24,8 @@ def tex_number(value):
     return value.replace(',', '{,}')
 
 
-def generate_numbers(index, sources):
-    requested = sorted(set(NUMBER.findall('\n'.join(sources))))
+def generate_numbers(index, sources, *, extra_requests=()):
+    requested = sorted(set(NUMBER.findall('\n'.join(sources))) | set(extra_requests))
     require(bool(requested), 'No numerical evidence references in LaTeX sources')
     lines = ['% GENERATED: scripts/build_ieeetran_report.py; do not edit numerical definitions.',
              '% Authority: reports/report_numbers.md and the committed aggregate JSON it cites.',

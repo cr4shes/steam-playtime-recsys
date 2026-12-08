@@ -28,7 +28,9 @@ def test_only_descriptive_values_change_precision():
     assert r'\Num{alpha/e05_W0_a03/ndcg@20}{.4f}' in source
     assert r'\Num{alpha/selected-W3-minus-W2}{.6f}' in source
     assert r'\Num{lambda/0/ndcg@20}{.6f}' in source
-    assert r'\Num{spectrum/W0/07/maximum_eigenvalue}{.6f}' in source
+    assert r'\Num{spectrum/W0/07/maximum_eigenvalue}{.2f}' in source
+    assert r'\Num{spectrum/W0/07/dominant_second_order_response}{.1f}' in source
+    assert r'\Num{spectrum/W0/05/maximum_eigenvalue}{.2f}' in source
     abstract=re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}',source,re.S)[1]
     assert r'\Num{primary/W0/ndcg@20}{.4f}' in abstract
 

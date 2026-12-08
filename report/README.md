@@ -44,12 +44,35 @@ using the unchanged committed aggregate JSON extractor, not copied previews:
 Run these from the repository root. `\Num{evidence-id}{.6f}` selects a readable
 display; `\RawNum{evidence-id}` retains the round-trippable underlying value.
 Selectors `@users`, `@targets`, `@low`, `@high` refer to saved denominators and
-pointwise CI bounds. Six decimals are retained for small metric differences and
-intervals and shrinkage/diagnostic values. Standard descriptive NDCG, Recall and
+pointwise CI bounds. Six decimals are retained for small metric differences,
+intervals and shrinkage values. Standard descriptive NDCG, Recall and
 Coverage in prose and primary tables use four decimals. Counts use grouped
 integers and the approximation bound uses explicit
 scientific notation. Display rounding never changes the raw stored precision.
 The macros contain no raw user identifiers or private sidecars.
+
+The generator also requests eight revision-support definitions in
+`gamerel.latex_report.REVISION_NUMBERS`, independently of current prose usages.
+This list stores evidence IDs and display formats only; all values, intervals
+and source hashes still come from the authoritative evidence index:
+
+```latex
+\Num{primary/W0/coverage_at_max_k}{.4f}
+\Num{primary/W2/coverage_at_max_k}{.4f}
+\Num{engaged-pair/median/A/3}{+.6f}
+[\Num{engaged-pair/median/A/3@low}{+.6f},
+ \Num{engaged-pair/median/A/3@high}{+.6f}]
+```
+
+Coverage definitions are also available for W1, W3 and GLOBAL. Coverage here is
+ownership Coverage@20 at fixed second-order filtering, alpha=0.5, power=1.
+The paired difference and pointwise 95% bootstrap interval concern post-hoc
+median-engaged NDCG@20, not ownership retrieval; they remain validation-only
+and exploratory. Adding these definitions does not insert academic claims
+into the student's Abstract, Introduction or Conclusion.
+The three spectral displays use two, one and two decimal places respectively
+(maximum eigenvalue at alpha=0.7, its dominant second-order response, and the
+maximum eigenvalue at alpha=0.5). Their raw values remain unrounded.
 
 ## Overleaf and local builds
 

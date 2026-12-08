@@ -6,7 +6,7 @@ from .report_evidence import EvidenceError, require
 SECTIONS = ['Abstract', 'Introduction', 'Related Work', 'Proposed Work',
             'Experimental Results', 'Conclusion', 'References']
 FIGURES = ['report_primary_weighting', 'report_target_dependence', 'report_disjoint_targets']
-FORMATS = {',d', 'd', '.0f', '.3f', '.4f', '.6f', '+.6f', '.3g', '.6g'}
+FORMATS = {',d', 'd', '.0f', '.1f', '.2f', '.3f', '.4f', '.6f', '+.6f', '.3g', '.6g'}
 
 
 def resolve_numbers(text, index):

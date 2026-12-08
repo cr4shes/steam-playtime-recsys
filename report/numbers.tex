@@ -459,6 +459,39 @@
 \expandafter\def\csname ReportRaw:endpoint/measured_max_abs_weight_deviation\endcsname{1.3589859008789062e-05}
 \expandafter\def\csname ReportDisplay:endpoint/measured_max_abs_weight_deviation:.3g\endcsname{\ensuremath{1.36\times10^{-5}}}
 
+% engaged-pair/median/A/3
+% source: results/engaged_paired/median_A.json::$["comparisons"][3]["mean_difference"]
+% source SHA256: ffa3e572573dfa8605df03fda7922ba2beb10d91b87a0abaddafd53cf1d1f654
+% raw (round-trip): 0.01222664281712282
+% display format: +.6f; display: +0.012227
+% split: valid; target: median; averaging: nonempty-user macro mean
+% status: validation-only; exploratory
+% configuration: results/engaged_paired/median_A.json::$["bootstrap_settings"]
+\expandafter\def\csname ReportRaw:engaged-pair/median/A/3\endcsname{0.01222664281712282}
+\expandafter\def\csname ReportDisplay:engaged-pair/median/A/3:+.6f\endcsname{+0.012227}
+
+% engaged-pair/median/A/3@high
+% source: results/engaged_paired/median_A.json::$["comparisons"][3]["ci95"][1]
+% source SHA256: ffa3e572573dfa8605df03fda7922ba2beb10d91b87a0abaddafd53cf1d1f654
+% raw (round-trip): 0.01393775471914976
+% display format: +.6f; display: +0.013938
+% split: valid; target: median; averaging: nonempty-user macro mean
+% status: validation-only; exploratory
+% configuration: results/engaged_paired/median_A.json::$["bootstrap_settings"]
+\expandafter\def\csname ReportRaw:engaged-pair/median/A/3@high\endcsname{0.01393775471914976}
+\expandafter\def\csname ReportDisplay:engaged-pair/median/A/3@high:+.6f\endcsname{+0.013938}
+
+% engaged-pair/median/A/3@low
+% source: results/engaged_paired/median_A.json::$["comparisons"][3]["ci95"][0]
+% source SHA256: ffa3e572573dfa8605df03fda7922ba2beb10d91b87a0abaddafd53cf1d1f654
+% raw (round-trip): 0.01051074648833405
+% display format: +.6f; display: +0.010511
+% split: valid; target: median; averaging: nonempty-user macro mean
+% status: validation-only; exploratory
+% configuration: results/engaged_paired/median_A.json::$["bootstrap_settings"]
+\expandafter\def\csname ReportRaw:engaged-pair/median/A/3@low\endcsname{0.01051074648833405}
+\expandafter\def\csname ReportDisplay:engaged-pair/median/A/3@low:+.6f\endcsname{+0.010511}
+
 % engaged/W0/median/A/ndcg@20
 % source: results/engaged_models/W0.json::$["metrics"]["median"]["A"]["ndcg@20"]
 % source SHA256: 46f2463fd61b86028ca206aad9e4b7c469bb9ff1dbb192683b5b8abe3407e6c4
@@ -790,6 +823,17 @@
 \expandafter\def\csname ReportRaw:lambda/3/ndcg@20\endcsname{0.5078262350384576}
 \expandafter\def\csname ReportDisplay:lambda/3/ndcg@20:.6f\endcsname{0.507826}
 
+% primary/GLOBAL/coverage_at_max_k
+% source: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["metrics"]["coverage_at_max_k"]
+% source SHA256: ef8687f530eb48a828036b734301d50d8df2b3a5d053bf8813b992599deba5df
+% raw (round-trip): 0.6231298018600889
+% display format: .4f; display: 0.6231
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/GLOBAL/coverage_at_max_k\endcsname{0.6231298018600889}
+\expandafter\def\csname ReportDisplay:primary/GLOBAL/coverage_at_max_k:.4f\endcsname{0.6231}
+
 % primary/GLOBAL/ndcg@20
 % source: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["metrics"]["ndcg@20"]
 % source SHA256: ef8687f530eb48a828036b734301d50d8df2b3a5d053bf8813b992599deba5df
@@ -822,6 +866,17 @@
 % configuration: results/dec05_controls/dec05_GLOBAL_1E9.json::$["runs"][0]["configuration"]
 \expandafter\def\csname ReportRaw:primary/GLOBAL/tail_share@20\endcsname{0.003023}
 \expandafter\def\csname ReportDisplay:primary/GLOBAL/tail_share@20:.6f\endcsname{0.003023}
+
+% primary/W0/coverage_at_max_k
+% source: results/dec04_validation.json::$["runs"][0]["metrics"]["coverage_at_max_k"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.6150424585523655
+% display format: .4f; display: 0.6150
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][0]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W0/coverage_at_max_k\endcsname{0.6150424585523655}
+\expandafter\def\csname ReportDisplay:primary/W0/coverage_at_max_k:.4f\endcsname{0.6150}
 
 % primary/W0/ndcg@20
 % source: results/dec04_validation.json::$["runs"][0]["metrics"]["ndcg@20"]
@@ -856,6 +911,17 @@
 \expandafter\def\csname ReportRaw:primary/W0/tail_share@20\endcsname{0.002808}
 \expandafter\def\csname ReportDisplay:primary/W0/tail_share@20:.6f\endcsname{0.002808}
 
+% primary/W1/coverage_at_max_k
+% source: results/dec04_validation.json::$["runs"][1]["metrics"]["coverage_at_max_k"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.6696320258794985
+% display format: .4f; display: 0.6696
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W1/coverage_at_max_k\endcsname{0.6696320258794985}
+\expandafter\def\csname ReportDisplay:primary/W1/coverage_at_max_k:.4f\endcsname{0.6696}
+
 % primary/W1/ndcg@20
 % source: results/dec04_validation.json::$["runs"][1]["metrics"]["ndcg@20"]
 % source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
@@ -888,6 +954,17 @@
 % configuration: results/dec04_validation.json::$["runs"][1]["configuration"]
 \expandafter\def\csname ReportRaw:primary/W1/tail_share@20\endcsname{0.003652}
 \expandafter\def\csname ReportDisplay:primary/W1/tail_share@20:.6f\endcsname{0.003652}
+
+% primary/W2/coverage_at_max_k
+% source: results/dec04_validation.json::$["runs"][2]["metrics"]["coverage_at_max_k"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.6926809543065103
+% display format: .4f; display: 0.6927
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][2]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W2/coverage_at_max_k\endcsname{0.6926809543065103}
+\expandafter\def\csname ReportDisplay:primary/W2/coverage_at_max_k:.4f\endcsname{0.6927}
 
 % primary/W2/ndcg@20
 % source: results/dec04_validation.json::$["runs"][2]["metrics"]["ndcg@20"]
@@ -922,6 +999,17 @@
 \expandafter\def\csname ReportRaw:primary/W2/tail_share@20\endcsname{0.00362}
 \expandafter\def\csname ReportDisplay:primary/W2/tail_share@20:.6f\endcsname{0.003620}
 
+% primary/W3/coverage_at_max_k
+% source: results/dec04_validation.json::$["runs"][3]["metrics"]["coverage_at_max_k"]
+% source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
+% raw (round-trip): 0.6813586736756976
+% display format: .4f; display: 0.6814
+% split: valid; target: ownership; averaging: unique recommended items / full training catalog
+% status: validation-only; exploratory
+% configuration: results/dec04_validation.json::$["runs"][3]["configuration"]
+\expandafter\def\csname ReportRaw:primary/W3/coverage_at_max_k\endcsname{0.6813586736756976}
+\expandafter\def\csname ReportDisplay:primary/W3/coverage_at_max_k:.4f\endcsname{0.6814}
+
 % primary/W3/recall@20
 % source: results/dec04_validation.json::$["runs"][3]["metrics"]["recall@20"]
 % source SHA256: 9f4b4ed1b8c7cb93937addcc7aaa6dd497d10eaa15586d4bcc644912db8e489b
@@ -948,23 +1036,23 @@
 % source: results/dec05_spectra/dec05_W0_a05_spectrum.json::$["maximum_eigenvalue"]
 % source SHA256: 2102bbaeb2922765e640e5fb9d9faf895dfb5418be3465f1685526c095941951
 % raw (round-trip): 0.9999999999999973
-% display format: .6f; display: 1.000000
+% display format: .2f; display: 1.00
 % split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
 % status: training-only diagnostic; exploratory study context
 % configuration: results/dec05_spectra/dec05_W0_a05_spectrum.json::$["requested_configuration"]["runs"][0]
 \expandafter\def\csname ReportRaw:spectrum/W0/05/maximum_eigenvalue\endcsname{0.9999999999999973}
-\expandafter\def\csname ReportDisplay:spectrum/W0/05/maximum_eigenvalue:.6f\endcsname{1.000000}
+\expandafter\def\csname ReportDisplay:spectrum/W0/05/maximum_eigenvalue:.2f\endcsname{1.00}
 
 % spectrum/W0/07/dominant_second_order_response
 % source: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["dominant_second_order_response"]
 % source SHA256: 037d81445bd14d608edd6ea4be758e9af2d1de5f1e2a116f34a1cb386c009ecf
 % raw (round-trip): -453.9327604573732
-% display format: .6f; display: -453.932760
+% display format: .1f; display: -453.9
 % split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
 % status: training-only diagnostic; exploratory study context
 % configuration: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["requested_configuration"]["runs"][0]
 \expandafter\def\csname ReportRaw:spectrum/W0/07/dominant_second_order_response\endcsname{-453.9327604573732}
-\expandafter\def\csname ReportDisplay:spectrum/W0/07/dominant_second_order_response:.6f\endcsname{-453.932760}
+\expandafter\def\csname ReportDisplay:spectrum/W0/07/dominant_second_order_response:.1f\endcsname{-453.9}
 
 % spectrum/W0/07/eigenvalues_gt_2
 % source: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["eigenvalues_gt_2"]
@@ -981,12 +1069,12 @@
 % source: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["maximum_eigenvalue"]
 % source SHA256: 037d81445bd14d608edd6ea4be758e9af2d1de5f1e2a116f34a1cb386c009ecf
 % raw (round-trip): 22.329152830278403
-% display format: .6f; display: 22.329153
+% display format: .2f; display: 22.33
 % split: train; target: training item graph; no relevance target denominator; averaging: graph spectral diagnostic
 % status: training-only diagnostic; exploratory study context
 % configuration: results/dec05_spectra/dec05_W0_a07_spectrum.json::$["requested_configuration"]["runs"][0]
 \expandafter\def\csname ReportRaw:spectrum/W0/07/maximum_eigenvalue\endcsname{22.329152830278403}
-\expandafter\def\csname ReportDisplay:spectrum/W0/07/maximum_eigenvalue:.6f\endcsname{22.329153}
+\expandafter\def\csname ReportDisplay:spectrum/W0/07/maximum_eigenvalue:.2f\endcsname{22.33}
 
 % target-count/median/eligible_targets
 % source: results/engaged_targets.json::$["counts"]["median"]["eligible_targets"]

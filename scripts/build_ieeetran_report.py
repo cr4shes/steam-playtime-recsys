@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from gamerel.latex_report import AUTHORED_TEX, NUMBER, export_overleaf, generate_numbers, validate_project
+from gamerel.latex_report import AUTHORED_TEX, NUMBER, REVISION_NUMBERS, export_overleaf, generate_numbers, validate_project
 from gamerel.report_evidence import build_index, require
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,8 +23,10 @@ def main():
     status=validate_project(directory)
     sources=[(directory/n).read_text(encoding='utf-8') for n in AUTHORED_TEX]
     evidence=(ROOT/'reports/report_numbers.md').read_text(encoding='utf-8')
-    generated=generate_numbers(index,sources)
-    for identity,_ in set(NUMBER.findall('\n'.join(sources))):
+    usages=set(NUMBER.findall('\n'.join(sources)))
+    requests=usages | set(REVISION_NUMBERS)
+    generated=generate_numbers(index,sources,extra_requests=REVISION_NUMBERS)
+    for identity,_ in requests:
         prefix,_,selector=identity.rpartition('@')
         entry=index.by_id[prefix if selector in ('users','targets','low','high') else identity]
         require(entry.reference.file in evidence and entry.reference.field in evidence,
@@ -40,7 +42,9 @@ def main():
         status['archive_files']=export_overleaf(directory,archive)
         status['archive']='outputs/ieeetran/overleaf_source.zip'
     status.update(mode='checked' if args.check else 'generated',
-                  unique_numerical_references=len(set(NUMBER.findall('\n'.join(sources)))),
+                  unique_numerical_references=len(usages),
+                  generated_numerical_definitions=len(requests),
+                  revision_support_definitions=len(REVISION_NUMBERS),
                   raw_data_or_private_sidecars_required=False)
     print(json.dumps(status))
 
