@@ -105,19 +105,24 @@ scientific summary from the committed aggregate evidence:
 .\.venv-clean\Scripts\python.exe -B scripts/summarize_sensitivity.py --render-only
 ```
 
-The authoritative [report source](intermediate_report_skeleton.md) is developed
-in place. Its derived [IEEE-style review PDF](intermediate_report_draft.pdf)
+The canonical intermediate-report manuscript is now
+[report/main.tex](../report/main.tex). Its
+[build guide](../report/README.md) describes evidence-number regeneration,
+the built-in editor's complete-project compiler and the optional separate supplement.
+The earlier [Markdown source](intermediate_report_skeleton.md) and derived
+[IEEE-style ReportLab PDF](intermediate_report_draft.pdf) are preserved
+historical/provisional fallbacks. Their historical rendering workflow
 uses `scripts/report_math.py` with the locked Matplotlib environment, followed by
 `scripts/render_intermediate_report.py` with optional document tooling
 (ReportLab/Pillow and the STIX fonts distributed with Matplotlib). The bundled
 document runtime was used; these are not new dependencies of the recommendation
 package. Equation caches and rendered QA pages remain outside the public file set.
-The PDF requires student review and course-template checks before submission.
-The December 8 report-integration workload updates this source/PDF in place to a
+The fallback PDF requires student review and course-template checks before any reuse.
+The earlier December 8 report-integration workload updated that source/PDF to a
 six-page provisional conference preview, with three unchanged verified figures,
 evidence-reference numerical resolution and a
 [section-by-section student revision checklist](INTERMEDIATE_REPORT_REVIEW.md).
-That checklist contains the current preparation/render commands; resolved prose,
+That checklist documents the historical preparation/render commands; resolved prose,
 equation caches and reconciliation records remain under ignored `outputs/`.
 No course-specific template compliance or completed student verification is claimed.
 

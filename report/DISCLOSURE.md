@@ -7,7 +7,8 @@ affiliation details are invented.
 AI tools assisted software development, analyses, drafting, document conversion
 and language/layout editing. This provenance is retained here and in source
 comments. The existing Markdown and ReportLab PDF retain their original
-disclosure and remain unchanged. The alternative submission text does not
+disclosure and remain unchanged as historical/provisional fallbacks. The canonical
+`report/main.tex` submission text does not
 contain operational review notes or claims of completed student verification.
 Abstract, Introduction and Conclusion each have a source-only academic-revision
 comment. All manuscript sections still require final author review.

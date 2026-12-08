@@ -158,9 +158,13 @@ docs/             approved proposal, data contract, protocol, reproduction guide
 
 The [early December 5 study](reports/early_dec05_sensitivity.md) was executed on
 December 4. It preserves fixed-alpha comparisons separately from matched-grid
-selections. The existing [report source](docs/intermediate_report_skeleton.md)
-now contains a substantive seven-section draft and a derived
-[five-page IEEE-style review PDF](docs/intermediate_report_draft.pdf).
+selections. The canonical intermediate-report manuscript is
+[report/main.tex](report/main.tex), with its
+[build and presentation guide](report/README.md) and
+[student academic-revision checklist](report/STUDENT_REVISION.md).
+The earlier [Markdown manuscript](docs/intermediate_report_skeleton.md) and
+[ReportLab PDF](docs/intermediate_report_draft.pdf) are preserved
+historical/provisional fallbacks; edit the canonical LaTeX source for current work.
 
 Proposal Nov 4 · Intermediate report December 11, 2026 · Demo, presentation
 and all code Dec 23 · Presentations Dec 23–30 · Final report Jan 2.

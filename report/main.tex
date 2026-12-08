@@ -1,4 +1,4 @@
-% Alternative manuscript; working docs/ Markdown and ReportLab PDF are preserved.
+% Canonical intermediate-report manuscript; historical Markdown/ReportLab fallbacks are preserved.
 % AI-assisted software, analysis and drafting provenance: see DISCLOSURE.md.
 % Confirmed author and affiliation; final academic responsibility remains with the student.
 \documentclass[conference]{IEEEtran}
@@ -14,7 +14,7 @@
 \maketitle
 % ACADEMIC REVISION PENDING: Abstract
 \begin{abstract}
-Cumulative playtime provides an additional interaction signal beyond game ownership, but its scale varies across games. This project compares binary ownership (W0), logarithmic duration (W1), within-game percentiles (W2), and percentiles shrunk toward a global distribution (W3) within a common Turbo-CF pipeline. All preprocessing and graph statistics use training data only. Original ownership retrieval is the primary outcome; median-engaged retrieval is a post-hoc secondary analysis. On \Num{data/valid_users}{,d} validation users, fixed-parameter NDCG@20 is \Num{primary/W0/ndcg@20}{.6f} for W0 and \Num{primary/W2/ndcg@20}{.6f} for W2, although W2 has wider catalog coverage. Matched selection from alpha values \{0.3,0.5,0.7\} retains W0 as the accuracy leader. No tested positive shrinkage improves sparse-item recall over W2. An engaged-target comparison reverses the W2-W0 NDCG difference, but changes both relevance and an outcome-defined cohort. Same-user disjoint targets clarify this dependence without establishing causality. Spectral diagnostics and shuffled assignment controls constrain interpretation. These preliminary validation findings establish neither held-out test superiority nor a general benefit of playtime weighting.
+Cumulative playtime provides an additional interaction signal beyond game ownership, but its scale varies across games. This project compares binary ownership (W0), logarithmic duration (W1), within-game percentiles (W2), and percentiles shrunk toward a global distribution (W3) within a common Turbo-CF pipeline. All preprocessing and graph statistics use training data only. Original ownership retrieval is the primary outcome; median-engaged retrieval is a post-hoc secondary analysis. On \Num{data/valid_users}{,d} validation users, fixed-parameter NDCG@20 is \Num{primary/W0/ndcg@20}{.4f} for W0 and \Num{primary/W2/ndcg@20}{.4f} for W2, although W2 has wider catalog coverage. Matched selection from alpha values \{0.3,0.5,0.7\} retains W0 as the accuracy leader. No tested positive shrinkage improves sparse-item recall over W2. An engaged-target comparison reverses the W2-W0 NDCG difference, but changes both relevance and an outcome-defined cohort. Same-user disjoint targets clarify this dependence without establishing causality. Spectral diagnostics and shuffled assignment controls constrain interpretation. These preliminary validation findings establish neither held-out test superiority nor a general benefit of playtime weighting.
 \end{abstract}
 
 % ACADEMIC REVISION PENDING: Introduction
@@ -110,8 +110,8 @@ Validation & \Num{data/valid_users}{,d} & \Num{audit/valid/items}{,d} & \Num{dat
 \hline\end{tabular}
 \end{table}
 
-\textbf{Baselines and fixed-parameter RQ1.} Historical MostPopular gives Recall@20 \Num{baseline/mostpopular_W0/recall@20}{.6f} and NDCG@20 \Num{baseline/mostpopular_W0/ndcg@20}{.6f}. ItemKNN is a separate neighborhood diagnostic, not the primary backbone. The matched linear/second-order/cubic comparison selects second-order by validation NDCG@20 for every core weight at \(\alpha=0.5\), power=1. Fig.~\ref{fig:primary} compares fixed-parameter accuracy and coverage; Table~\ref{tab:complementary} supplies complementary Recall and tail share. W2/W3 cover more items but do not exceed W0 in ownership NDCG. Among the local-percentile W2, GLOBAL and logarithmic W1 alternatives, the ordering is % Fixed ownership ordering: W2 > GLOBAL > W1.
-\(\mathrm{W2}>\mathrm{GLOBAL}>\mathrm{W1}\): \Num{primary/W2/ndcg@20}{.6f} $>$ \Num{primary/GLOBAL/ndcg@20}{.6f} $>$ \Num{primary/W1/ndcg@20}{.6f}. W0 remains highest overall; W3 lies slightly below W2 and above GLOBAL. This comparison distinguishes local and global percentile definitions within this validation protocol; it does not prove a causal benefit from precise playtime assignment.
+\textbf{Baselines and fixed-parameter RQ1.} Historical MostPopular gives Recall@20 \Num{baseline/mostpopular_W0/recall@20}{.4f} and NDCG@20 \Num{baseline/mostpopular_W0/ndcg@20}{.4f}. ItemKNN is a separate neighborhood diagnostic, not the primary backbone. The matched linear/second-order/cubic comparison selects second-order by validation NDCG@20 for every core weight at \(\alpha=0.5\), power=1. Fig.~\ref{fig:primary} compares fixed-parameter accuracy and coverage; Table~\ref{tab:complementary} supplies complementary Recall and tail share. W2/W3 cover more items but do not exceed W0 in ownership NDCG. Among the local-percentile W2, GLOBAL and logarithmic W1 alternatives, the ordering is % Fixed ownership ordering: W2 > GLOBAL > W1.
+\(\mathrm{W2}>\mathrm{GLOBAL}>\mathrm{W1}\): \Num{primary/W2/ndcg@20}{.4f} $>$ \Num{primary/GLOBAL/ndcg@20}{.4f} $>$ \Num{primary/W1/ndcg@20}{.4f}. W0 remains highest overall; W3 lies slightly below W2 and above GLOBAL. This comparison distinguishes local and global percentile definitions within this validation protocol; it does not prove a causal benefit from precise playtime assignment.
 
 \PrimaryWeightingFigure
 
@@ -123,15 +123,15 @@ Validation & \Num{data/valid_users}{,d} & \Num{audit/valid/items}{,d} & \Num{dat
 \hline
 Weight & \shortstack{Recall\\@20} & \shortstack{Tail share\\@20} \\
 \hline
-W0 & \Num{primary/W0/recall@20}{.6f} & \Num{primary/W0/tail_share@20}{.6f} \\
-W1 & \Num{primary/W1/recall@20}{.6f} & \Num{primary/W1/tail_share@20}{.6f} \\
-W2 & \Num{primary/W2/recall@20}{.6f} & \Num{primary/W2/tail_share@20}{.6f} \\
-W3 & \Num{primary/W3/recall@20}{.6f} & \Num{primary/W3/tail_share@20}{.6f} \\
-GLOBAL & \Num{primary/GLOBAL/recall@20}{.6f} & \Num{primary/GLOBAL/tail_share@20}{.6f} \\
+W0 & \Num{primary/W0/recall@20}{.4f} & \Num{primary/W0/tail_share@20}{.6f} \\
+W1 & \Num{primary/W1/recall@20}{.4f} & \Num{primary/W1/tail_share@20}{.6f} \\
+W2 & \Num{primary/W2/recall@20}{.4f} & \Num{primary/W2/tail_share@20}{.6f} \\
+W3 & \Num{primary/W3/recall@20}{.4f} & \Num{primary/W3/tail_share@20}{.6f} \\
+GLOBAL & \Num{primary/GLOBAL/recall@20}{.4f} & \Num{primary/GLOBAL/tail_share@20}{.6f} \\
 \hline\end{tabular}
 \end{table}
 
-Original W1 gives \Num{w1/zero_duration_interactions}{,d} owned edges zero graph weight, leaving \Num{w1/zero_weight_users}{d} zero-weight users and \Num{w1/zero_weight_items}{d} zero-weight games. Binary ownership masking remains intact. W1\_EPS increases NDCG from \Num{primary/W1/ndcg@20}{.6f} to \Num{eps/ndcg@20}{.6f}, but also changes positive durations below \Num{eps/minutes}{.3f} minutes; it does not silently redefine W1.
+Original W1 gives \Num{w1/zero_duration_interactions}{,d} owned edges zero graph weight, leaving \Num{w1/zero_weight_users}{d} zero-weight users and \Num{w1/zero_weight_items}{d} zero-weight games. Binary ownership masking remains intact. W1\_EPS increases NDCG from \Num{primary/W1/ndcg@20}{.4f} to \Num{eps/ndcg@20}{.4f}, but also changes positive durations below \Num{eps/minutes}{.3f} minutes; it does not silently redefine W1.
 
 \textbf{Matched alpha sensitivity.} Each core scheme receives the same grid \{0.3,0.5,0.7\}, second-order filter, power=1, batch=256, \(\epsilon=0.05\) and \(\lambda=15\). Validation ownership NDCG@20 is primary; Recall and coverage are descriptive. Exact ties choose closest to 0.5, then lower. Prior \(\alpha=0.5\) results are reused only after matching input, implementation, settings, cohort and artifact identities. No alpha-lambda joint optimization is performed.
 
@@ -145,10 +145,10 @@ All schemes select 0.3, only the best value within this three-value validation g
 \hline
 Weight & \shortstack{Recall\\@20} & \shortstack{NDCG\\@20} & \shortstack{Coverage\\@20} \\
 \hline
-W0 & \Num{alpha/e05_W0_a03/recall@20}{.6f} & \Num{alpha/e05_W0_a03/ndcg@20}{.6f} & \Num{alpha/e05_W0_a03/coverage_at_max_k}{.6f} \\
-W1 & \Num{alpha/e05_W1_a03/recall@20}{.6f} & \Num{alpha/e05_W1_a03/ndcg@20}{.6f} & \Num{alpha/e05_W1_a03/coverage_at_max_k}{.6f} \\
-W2 & \Num{alpha/e05_W2_a03/recall@20}{.6f} & \Num{alpha/e05_W2_a03/ndcg@20}{.6f} & \Num{alpha/e05_W2_a03/coverage_at_max_k}{.6f} \\
-W3 & \Num{alpha/e05_W3_a03/recall@20}{.6f} & \Num{alpha/e05_W3_a03/ndcg@20}{.6f} & \Num{alpha/e05_W3_a03/coverage_at_max_k}{.6f} \\
+W0 & \Num{alpha/e05_W0_a03/recall@20}{.4f} & \Num{alpha/e05_W0_a03/ndcg@20}{.4f} & \Num{alpha/e05_W0_a03/coverage_at_max_k}{.4f} \\
+W1 & \Num{alpha/e05_W1_a03/recall@20}{.4f} & \Num{alpha/e05_W1_a03/ndcg@20}{.4f} & \Num{alpha/e05_W1_a03/coverage_at_max_k}{.4f} \\
+W2 & \Num{alpha/e05_W2_a03/recall@20}{.4f} & \Num{alpha/e05_W2_a03/ndcg@20}{.4f} & \Num{alpha/e05_W2_a03/coverage_at_max_k}{.4f} \\
+W3 & \Num{alpha/e05_W3_a03/recall@20}{.4f} & \Num{alpha/e05_W3_a03/ndcg@20}{.4f} & \Num{alpha/e05_W3_a03/coverage_at_max_k}{.4f} \\
 \hline\end{tabular}
 \end{table}
 
@@ -171,21 +171,23 @@ Lambda & \shortstack{NDCG\\@20} & \shortstack{Coverage\\@20} & \shortstack{Spars
 
 No tested positive lambda improves sparse recall over W2 (Table~\ref{tab:lambda}). Smaller positive shrinkage recovers a hit relative to \(\lambda=15\) while still losing hits to W2. This is an exploratory negative result conditional on \(\alpha=0.5\), the selected protocol and few sparse targets. Observed-duration count also reflects missingness, so sparse playtime support is not identical to game popularity.
 
-\textbf{Post-hoc RQ1b: target and cohort dependence.} Median-engaged relevance yields \Num{target-count/median/eligible_targets}{,d} targets on \Num{target-count/median/eligible_users}{,d} eligible users. W0/W2 NDCG is \Num{engaged/W0/median/A/ndcg@20}{.6f}/\Num{engaged/W2/median/A/ndcg@20}{.6f}. Fig.~\ref{fig:targets} contrasts the existing ownership W2-W0 difference with this secondary estimand. Both relevance and users change: eligibility is outcome-defined by validation labels. This comparison neither isolates an independent cohort effect nor rescues the negative primary ownership result.
+\textbf{Post-hoc RQ1b: target and cohort dependence.} Median-engaged relevance yields \Num{target-count/median/eligible_targets}{,d} targets on \Num{target-count/median/eligible_users}{,d} eligible users. W0/W2 NDCG is \Num{engaged/W0/median/A/ndcg@20}{.4f}/\Num{engaged/W2/median/A/ndcg@20}{.4f}. Fig.~\ref{fig:targets} contrasts the existing ownership W2-W0 difference with this secondary estimand. Both relevance and users change: eligibility is outcome-defined by validation labels. This comparison neither isolates an independent cohort effect nor rescues the negative primary ownership result.
 
 Across original validation truth, \Num{target-exclusion/median/missing_validation_duration}{,d} durations are missing and \Num{target-exclusion/median/zero_validation_duration}{,d} are observed zeros. Neither supplies an engaged label; the exclusions are not evidence of disinterest or missing-at-random sampling.
 
 \TargetDependenceFigure
 
-\textbf{Same users, disjoint targets.} Fix the \Num{target-count/median/eligible_users}{,d} median-eligible users for all three subgroups in Fig.~\ref{fig:disjoint}. Engaged, observed below-median or zero, and missing-duration targets respectively contain \Num{disjoint/engaged/fixed_user_metrics/ndcg@20/W0@targets}{,d}, \Num{disjoint/below_or_zero/fixed_user_metrics/ndcg@20/W0@targets}{,d} and \Num{disjoint/missing/fixed_user_metrics/ndcg@20/W0@targets}{,d} interactions. One additional observed-positive cold-item target has no training median and is inapplicable to this partition; it remains an original ownership miss. Both arms give zero for empty subgroup truth. These all-user means differ from nonempty-user subgroup means, and subgroup NDCGs do not add to ownership NDCG. Supplementary Table S1 reports the conditional nonempty-user estimands separately, with each row's own user denominator; it does not replace the fixed-cohort Figure 3.
+\textbf{Same users, disjoint targets.} Fix the \Num{target-count/median/eligible_users}{,d} median-eligible users for all three subgroups in Fig.~\ref{fig:disjoint}. Engaged, observed below-median or zero, and missing-duration targets respectively contain \Num{disjoint/engaged/fixed_user_metrics/ndcg@20/W0@targets}{,d}, \Num{disjoint/below_or_zero/fixed_user_metrics/ndcg@20/W0@targets}{,d} and \Num{disjoint/missing/fixed_user_metrics/ndcg@20/W0@targets}{,d} interactions. One additional observed-positive cold-item target has no training median and is inapplicable to this partition; it remains an original ownership miss. Both arms give zero for empty subgroup truth. These all-user means differ from nonempty-user subgroup means, and subgroup NDCGs do not add to ownership NDCG.
 
 \SameUserTargetsFigure
+
+\textbf{Conditional nonempty-user means.} Averaging only users with nonempty subgroup truth, W2--W0 NDCG@20 differences are \Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0}{+.6f} for engaged (\Num{disjoint/engaged/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users}{,d} users), \Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0}{+.6f} for below/zero (\Num{disjoint/below_or_zero/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users}{,d} users), and \Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0}{+.6f} for missing-duration (\Num{disjoint/missing/nonempty_user_metrics/ndcg@20/difference_W2_minus_W0@users}{,d} users). These conditional means use different user denominators and do not replace the fixed-cohort estimates in Fig.~\ref{fig:disjoint}.
 
 The fixed-user W2-W0 NDCG differences are positive for engaged targets and negative for below-median/zero and missing-duration targets. Direct target-rank measurements record actual movement, not uniform promotion of whole categories. For missing targets, aggregate hit counts increase while macro NDCG decreases; user weighting and rank discounts differ. The graph scores are unchanged across these relevance analyses. Q75 and H60 remain separate sensitivities: GLOBAL and W1 exceed W2 on H60 eligible-user NDCG, unlike median engagement. Training-median recommendation proxies and training-only observability strata are descriptive associations; neither establishes intrinsic game length, causal missingness effects or pre-existing user types.
 
 \textbf{Paired uncertainty and assignment controls.} Existing intervals use 10,000 paired whole-user percentile bootstrap resamples, PCG64 seed 20261204, batch 16, 95\% confidence and linear quantiles. The fixed-cohort disjoint groups share user draws. Intervals are pointwise, not simultaneous, and hold training, items, models and permutation seeds fixed. They do not remove post-hoc selection \cite{cawley2010,efron1979}. Supplementary ownership Wilcoxon tests \cite{wilcoxon1945} are two-sided asymptotic, zero\_method=wilcox, without continuity correction, using average ties and 12-decimal rounding only for signed ranks. Holm uses one 12-test family across six core pairs and both metrics; it does not make selected-validation inference confirmatory. Fixed-parameter intervals are not transferred to selected-alpha results.
 
-Under ownership, W2\_SHUF seeds 0/1/2 give NDCG \Num{engaged/W2_SHUF0/ownership/B/ndcg@20}{.6f}/ \Num{engaged/W2_SHUF1/ownership/B/ndcg@20}{.6f}/ \Num{engaged/W2_SHUF2/ownership/B/ndcg@20}{.6f}, above unshuffled W2 but below W0. GLOBAL\_SHUF0 similarly exceeds GLOBAL. On median-engaged targets, unshuffled W2 exceeds all three W2 shuffles, and GLOBAL exceeds its shuffle. Per-item weight multisets remain fixed, but assignments change weighted user histories, degrees and graph structure. Thus item means alone do not explain these outcomes; mechanism attribution remains incomplete. Few fixed seeds do not establish that playtime is useless, harmful or generally beneficial.
+Under ownership, W2\_SHUF seeds 0/1/2 give NDCG \Num{engaged/W2_SHUF0/ownership/B/ndcg@20}{.4f}/ \Num{engaged/W2_SHUF1/ownership/B/ndcg@20}{.4f}/ \Num{engaged/W2_SHUF2/ownership/B/ndcg@20}{.4f}, above unshuffled W2 but below W0. GLOBAL\_SHUF0 similarly exceeds GLOBAL. On median-engaged targets, unshuffled W2 exceeds all three W2 shuffles, and GLOBAL exceeds its shuffle. Per-item weight multisets remain fixed, but assignments change weighted user histories, degrees and graph structure. Thus item means alone do not explain these outcomes; mechanism attribution remains incomplete. Few fixed seeds do not establish that playtime is useless, harmful or generally beneficial.
 
 \textbf{Secondary spectral diagnostics.} At W0 \(\alpha=0.7\) the maximum graph eigenvalue is \Num{spectrum/W0/07/maximum_eigenvalue}{.6f}, with \Num{spectrum/W0/07/eigenvalues_gt_2}{d} modes above 2. The second-order response \(f(t)=2t-t^2\) is negative above 2; its response at the maximum eigenvalue is \Num{spectrum/W0/07/dominant_second_order_response}{.6f}. At \(\alpha=0.5\) the measured radius is \Num{spectrum/W0/05/maximum_eigenvalue}{.6f}. Full-validation diagnostic controls and fixed-batch score/rank diagnostics support excessive negative polynomial amplification as an explanation of the \(\alpha=0.7\) collapse. They do not establish a coding defect, a universal safe alpha range or a causal model of user preference. Explicit division by the spectral radius is a separate diagnostic operation, not an unreported correction to the original equations.
 

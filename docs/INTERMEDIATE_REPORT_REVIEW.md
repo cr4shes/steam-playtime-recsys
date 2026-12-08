@@ -1,5 +1,13 @@
 # Intermediate-report student revision checklist
 
+**Historical/provisional ReportLab workflow.** As of December 8, 2026,
+[report/main.tex](../report/main.tex) is the canonical intermediate-report manuscript.
+This earlier checklist is retained as a record of the Markdown/ReportLab stage;
+its source-status and rendering instructions below describe that historical stage.
+Use the [current LaTeX guide](../report/README.md) and
+[student academic-revision note](../report/STUDENT_REVISION.md) for present work.
+Neither the historical Markdown nor its PDF is rewritten by this transition.
+
 This is a student-review preview, not a submission-ready or course-certified
 manuscript. The course-specific IEEE template has not been verified. The student
 authorized the existing layout as a provisional IEEE conference layout. The
