@@ -48,6 +48,82 @@ fallback is binary ones; W1_CAL rescales that fallback to the W2 mean. W1_CAL
 rejects an observed all-zero dataset because its log-weight mean cannot be
 multiplicatively calibrated to a positive mean. Default epsilon=0.05, lambda=15.
 
+## iALS development contract — December 11; not a final protocol lock
+
+The submitted report is preserved. This backbone follows Hu, Koren and Volinsky,
+ICDM 2008, [equations (3)--(5)](https://spaces-cdn.owlstown.com/blobs/iny6erd47p1pybgoslfal4yzh8b7).
+The mapping of binary ownership B and proposal weights w is this project's
+declared adaptation, not explicit-rating matrix factorization:
+
+```text
+p_ui = B_ui
+c_ui = 1 + beta*w_ui for B_ui=1; c_ui=1 for B_ui=0
+L = sum_ALL_pairs c_ui*(B_ui - x_u^T y_i)^2
+    + regularization*(sum_u ||x_u||^2 + sum_i ||y_i||^2)
+```
+
+Regularization is plain L2, not degree-scaled ALS-WR. `beta` is separate from
+Turbo-CF's `alpha`. Owned W1 zeros retain p=1,c=1; absent pairs have p=0,c=1.
+Original W0--W3, W1's training-median missing imputation/all-missing fallback,
+W2/W3 neutral missing weights and the binary seen mask remain unchanged.
+
+`ImplicitALS.fit(weighted_train, ownership=binary_train)` requires canonical
+sparse inputs. Only owned confidences are stored, in CSR and transposed CSR;
+absent entries mean the unobserved baseline 1. User normal equations are
+`A=Y.T@Y + sum_owned (c-1)*y*y.T + regularization*I`,
+`b=sum_owned c*y`; solve `A*x=b`. The Gram includes all unobserved pairs.
+Item updates exchange users/items. No dense user-item confidence array or matrix
+inverse is used. Existing weights remain float32; solver/factors are float64.
+Initialization is PCG64(seed), normal mean 0/std .01, users then items.
+Same-environment determinism is tested; cross-BLAS bitwise equality is not promised.
+
+Each iteration updates all users then items. `tolerance=null` uses fixed
+iterations. An explicit tolerance stops on training-objective improvement divided
+by max(1,abs(previous objective)); validation does not control stopping. The full
+all-pair objective is computed initially and after every iteration using
+rank-sized Grams plus observed corrections. Increase above
+1e-8*max(1,abs(previous)) or nonfinite arithmetic fails visibly; regularization
+is never adjusted silently. A tolerance stop is not global convergence: the joint
+problem is nonconvex. Objective history, actual iterations, settings, seed,
+confidence statistics and phase timings are saved by the existing runner.
+Objective magnitudes diagnose one fit; different confidence matrices define
+different losses, so a smaller objective across W arms is not better ranking.
+
+The evaluator uses `predict_users(training_row_indices)` for factor models,
+otherwise the existing history-based `predict`. Known indices avoid recovering
+user identity from zeroed W1 histories. Batch/full-catalog ranking, stable ties,
+independent B masking, cold-user exclusion, cold-target misses, private alignment,
+RQ2 denominators and Tail Share are unchanged. There is no new-user fold-in.
+
+### Confidence scale: primary mapping and a separate sensitivity
+
+Equal beta does not equalize mean confidence: observed excess mean is
+beta*mean_owned(w), including zero weights. Primary `confidence_calibration=none`
+preserves the submitted weights but combines shape and scale effects.
+The separately labelled `mean_observed` sensitivity divides w by its training-owned
+mean before constructing confidence. Record the mean, multiplier and effective
+beta; use distinct IDs such as `W1_CONF_MEAN` while `weight` stays `W1`.
+It preserves zero weights and within-arm shape, not per-user/item confidence.
+A zero mean is rejected. This is not W1_EPS or a silent W1 replacement.
+Constant rescaling changes iALS effective beta; Turbo-CF's scale invariance does
+not transfer. No matched-beta result alone isolates weighting shape.
+
+### Scope and memory boundary
+
+`configs/ials_toy.json` uses synthetic fixtures: rank 3, regularization .2,
+beta 3, three iterations, seed 0. These are arithmetic smoke settings, not
+CPGRec-selected parameters. Full-data feasibility/convergence/quality are unverified.
+The existing guarded benchmark worker still accepts only Turbo-CF and must be
+extended before iALS resource trials. No real-data iALS run is part of this slice.
+
+From committed training counts (149,377 users, 2,473 games, 3,608,947 edges):
+a forbidden dense float64 confidence array needs 2,818.37 MiB; rank-16/32 factors
+18.54/37.07 MiB; two float64/int32 confidence CSR orientations about 83.18 MiB;
+a 256-user score batch 4.83 MiB. These exclude input dataframes, binary/weighted
+matrices, copies, row workspaces and library allocations, so are not peak memory.
+Direct-solve work per iteration includes O(nnz*rank^2+(users+items)*rank^3),
+plus Python loop overhead. Measure before extrapolating cost.
+
 ## ItemKNN and scale controls
 
 ItemKNN forms G=X^T X in float64 and S_ij=G_ij/(||X_i|| ||X_j||+shrink),

@@ -51,7 +51,8 @@ Exclude/report cold users in every estimand. Do not hardcode validation's
   Shuffles are assignment negative controls, not proposed recommenders or formal
   permutation tests. Deterministic Turbo-CF has no training-seed variation;
   bootstrap seeds are distinct from control permutation seeds.
-- Proposal iALS remains missing: binary/log baselines plus W0-W3 confidence
+- Proposal iALS has a toy-tested direct-solver slice; full-data feasibility and
+  binary/log/W0-W3 experiments remain missing. W0-W3 confidence
   c_ui=1+beta*w_ui and three seeds (proposed0/1/2) require independent arithmetic
   tests, a representative resource profile and equal predeclared validation
   budgets. Factors, regularization, beta, iterations/solver/stopping rule remain

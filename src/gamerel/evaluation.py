@@ -67,7 +67,11 @@ def evaluate(model, train_matrix: sparse.csr_matrix, holdout: pd.DataFrame,
         row_ids = user_to_row.loc[known].to_numpy(dtype=int)
         history = train_matrix[row_ids]
         ownership = seen_matrix[row_ids].tocsr()
-        scores = np.array(model.predict(history), dtype=float, copy=True)
+        # Factor models score known training rows directly. Recovering row identity
+        # from weighted histories would lose owned W1 zero-duration interactions.
+        indexed = getattr(model, 'predict_users', None)
+        scores = np.array(indexed(row_ids) if callable(indexed) else model.predict(history),
+                          dtype=float, copy=True)
         if scores.shape != (len(known), len(cols)) or not np.isfinite(scores).all():
             raise ValueError('Model must return finite scores for the full training catalog')
         for j, user in enumerate(known):

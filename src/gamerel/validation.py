@@ -21,6 +21,7 @@ from .data import SPLIT_FILES, load_validation, matrix_from_train
 from .evaluation import evaluate
 from .models import ItemKNN, MostPopular
 from .turbocf import TurboCF
+from .ials import ImplicitALS
 from .weighting import VARIANTS, weight_summary, weights, shuffle_w2_weights
 from .grouping import observed_playtime_groups, popularity_tail
 from .paths import is_local_absolute_path, public_configuration, resolve_data_dir
@@ -49,15 +50,22 @@ def _effective_runs(config):
                 'c_minutes': 60.0, 'lambda': 15.0, 'epsilon': 0.05,
                 'weight_scale': 1.0, 'adjust_shrink_for_scale': False,
                 'alpha': 0.5, 'power': 1.0, 'filter_order': 1, 'w1_floor': 0.05, 'permutation_seed':None}
+    als_defaults = {'factors': 16, 'regularization': .1, 'iterations': 10, 'beta': 40.,
+                    'seed': 0, 'tolerance': None, 'confidence_calibration': 'none'}
     for row in requested:
-        _check_keys(row, {*defaults, 'id'}, 'run')
+        _check_keys(row, {*defaults, *als_defaults, 'id'}, 'run')
         run = {**defaults, **row}
+        if run['model'] == 'ials':
+            run = {**als_defaults, **run}
+            ImplicitALS(**{key: run[key] for key in als_defaults})
+        elif set(row) & set(als_defaults):
+            raise ValueError('iALS settings require model=ials')
         identifier = run.get('id')
         reserved = {'con', 'prn', 'aux', 'nul'} | {f'{p}{i}' for p in ('com', 'lpt') for i in range(1, 10)}
         if not isinstance(identifier, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,79}', identifier) or identifier.casefold() in ids or identifier.casefold() in reserved:
             raise ValueError('Run id must be unique and contain only safe filename characters')
         ids.add(identifier.casefold())
-        if run['model'] not in ('mostpopular', 'itemknn', 'turbocf') or run['weight'] not in VARIANTS:
+        if run['model'] not in ('mostpopular', 'itemknn', 'turbocf', 'ials') or run['weight'] not in VARIANTS:
             raise ValueError('Unsupported model or weight')
         seed = run['permutation_seed']
         if run['weight']=='W2_SHUF':
@@ -189,6 +197,10 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
             model = MostPopular().fit(binary)
         elif run['model'] == 'itemknn':
             model = ItemKNN(run['n_neighbors'], actual_shrink).fit(matrix)
+        elif run['model'] == 'ials':
+            model = ImplicitALS(**{key: run[key] for key in
+                ('factors', 'regularization', 'iterations', 'beta', 'seed', 'tolerance',
+                 'confidence_calibration')}).fit(matrix, ownership=binary)
         else:
             model = TurboCF(run['alpha'], run['power'], run['filter_order'])
             requested_graph = (key, run['alpha'], run['power'], 'float64')
@@ -219,6 +231,17 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
         elif run['model'] == 'turbocf':
             actual.update(dtype_similarity='float64', similarity='degree_normalized_gram_elementwise_power',
                           neighbor_pruning='none', unused_parameters=['n_neighbors', 'shrink'])
+        elif run['model'] == 'ials':
+            actual.update(dtype_similarity='not_applicable', similarity='latent_factor_inner_product',
+                          dtype_factors='float64', preference='independent_binary_training_ownership',
+                          unobserved_preference=0, unobserved_confidence=1,
+                          regularization_policy='plain_L2_not_degree_scaled', solver='direct_numpy_solve',
+                          initialization='PCG64_normal_mean_0_std_0.01_users_then_items',
+                          stopping_rule='fixed_iterations' if run['tolerance'] is None else
+                              'relative_training_objective_improvement_over_max_1_abs_previous',
+                          implementation_status='development_vertical_slice_not_full_data_validated',
+                          neighbor_pruning='none',
+                          unused_parameters=['n_neighbors', 'shrink', 'alpha', 'power', 'filter_order'])
         else:
             actual.update(dtype_similarity='not_applicable', similarity='binary_interaction_counts',
                           neighbor_pruning='none',
@@ -250,10 +273,19 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
             row['target_metrics'] = target_metrics
         if permutation is not None:
             row['permutation_control'] = permutation
-        if run['model'] == 'turbocf':
+        if run['model'] in ('turbocf', 'ials'):
             row['timings_seconds'].update(model.fit_timings_)
             row['timings_seconds']['scoring'] = model.scoring_seconds_
             row['timings_seconds']['evaluation_excluding_scoring'] = max(0, eval_seconds - model.scoring_seconds_)
+        if run['model'] == 'ials':
+            row['ials_diagnostics'] = {'confidence': model.confidence_summary_,
+                'objective_history': model.objective_history_,
+                'objective_definition': 'sum_all_pairs_c_times_squared_B_minus_score_plus_plain_L2',
+                'objective_increase_relative_guard': 1e-8,
+                'iterations_completed': model.n_iter_, 'converged_by_tolerance': model.converged_,
+                'factor_bytes': model.user_factors_.nbytes + model.item_factors_.nbytes,
+                'prediction_batches': model.prediction_batches_}
+            row['weight_support']['weighted_input_interactions'] = row['weight_support'].pop('graph_interactions')
         result['runs'].append(row)
         if progress:
             print(json.dumps({'id': run['id'], 'metrics': metrics, 'seconds': row['timings_seconds']['total']}), flush=True)

@@ -50,7 +50,7 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
 | Paired analysis, RQ2, W2_SHUF and W1_EPS | matched second-order validation evidence; exploratory intervals/tests and private target alignment |
 | Matched alpha and W3 lambda sensitivity | bounded grids completed; verified reuse, negative outcomes and two scientific figures |
-| iALS baseline and second-backbone check | planned |
+| iALS baseline and second-backbone check | toy-tested direct-solver vertical slice; full-data feasibility and experiments pending |
 | Sensitivity analyses, significance tests, demo | planned |
 
 ## Data
@@ -141,6 +141,28 @@ registry to the new output (paths resolve relative to the config). Run
 `gamerel.research_analysis` without `--rq1-only`, supplying a new `--output` and
 `--private-dir results/private/...`. Existing outputs are never overwritten.
 Settings, results, uncertainty and limitations: [research fact sheet](reports/dec04_fact_sheet.md).
+
+## iALS development slice
+
+The submitted intermediate report is closed. The separate second-backbone work
+uses Hu--Koren--Volinsky implicit ALS: binary ownership supplies preference,
+duration weights supply confidence, and unobserved pairs remain in the objective.
+The float64 direct solver and runner integration have independent small-matrix
+tests. Full-data runtime, convergence and accuracy remain unverified. No new
+dependency is required. See [the contract](docs/EXPERIMENT_PROTOCOL.md) and
+[the December 12--16 plan](docs/RESEARCH_PLAN.md).
+
+This configuration uses **synthetic fixtures only**. Choose a new output filename
+if an earlier smoke output exists:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pytest tests/test_ials.py
+.\.venv\Scripts\python.exe -B -m gamerel.validation --config configs/ials_toy.json --output outputs/ials_toy.json --private-dir results/private/ials_toy
+```
+
+The existing benchmark worker currently accepts Turbo-CF only. Extend that same
+guarded worker before any real-data iALS resource trial; do not bypass its memory
+and timeout controls. No test access is authorized.
 
 ## Repository layout
 

@@ -1,0 +1,15 @@
+{
+  "data_dir": "../tests/fixtures",
+  "evaluation": {
+    "k_values": [10, 20], "batch_size": 2, "save_per_user": true,
+    "item_groups": true, "save_targets": true, "tail_share": true
+  },
+  "runs": [
+    {
+      "id": "ials_toy_W1", "model": "ials", "weight": "W1",
+      "factors": 3, "regularization": 0.2, "iterations": 3,
+      "beta": 3.0, "seed": 0, "tolerance": null,
+      "confidence_calibration": "none", "c_minutes": 60.0
+    }
+  ]
+}
