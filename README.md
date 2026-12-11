@@ -50,7 +50,7 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
 | Paired analysis, RQ2, W2_SHUF and W1_EPS | matched second-order validation evidence; exploratory intervals/tests and private target alignment |
 | Matched alpha and W3 lambda sensitivity | bounded grids completed; verified reuse, negative outcomes and two scientific figures |
-| iALS baseline and second-backbone check | toy-tested direct-solver vertical slice; full-data feasibility and experiments pending |
+| iALS baseline and second-backbone check | toy-tested direct solver; one guarded full-training W0 profile passed; validation comparisons pending |
 | Sensitivity analyses, significance tests, demo | planned |
 
 ## Data
@@ -148,7 +148,8 @@ The submitted intermediate report is closed. The separate second-backbone work
 uses Hu--Koren--Volinsky implicit ALS: binary ownership supplies preference,
 duration weights supply confidence, and unobserved pairs remain in the objective.
 The float64 direct solver and runner integration have independent small-matrix
-tests. Full-data runtime, convergence and accuracy remain unverified. No new
+tests. One rank-16/two-iteration full-training W0 profile passed its resource gate;
+other settings, convergence and validation accuracy remain unverified. No new
 dependency is required. See [the contract](docs/EXPERIMENT_PROTOCOL.md) and
 [the December 12--16 plan](docs/RESEARCH_PLAN.md).
 
@@ -160,9 +161,20 @@ if an earlier smoke output exists:
 .\.venv\Scripts\python.exe -B -m gamerel.validation --config configs/ials_toy.json --output outputs/ials_toy.json --private-dir results/private/ials_toy
 ```
 
-The existing benchmark worker currently accepts Turbo-CF only. Extend that same
-guarded worker before any real-data iALS resource trial; do not bypass its memory
-and timeout controls. No test access is authorized.
+The existing benchmark supports `--training-only` iALS profiling with a supervised
+startup channel, train-only loader and fixed 120 s / 1792 MiB limits. It never
+scores validation. Direct real-data iALS validation is blocked; the normal runner
+only permits the verified bundled synthetic fixture without a guard.
+The primary iALS comparison is mean_observed confidence calibration; none remains
+a separate fixed-setting sensitivity. iALS rejects W1_CAL and weight_scale!=1.
+See the protocol for the predeclared policy and run this profile only when a new
+bounded measurement is explicitly intended (existing outputs are never overwritten):
+
+```powershell
+.\.venv\Scripts\python.exe -B -m gamerel.benchmark --training-only --config configs/ials_training_profile.json --output results/ials_training_profile_dec12.json --timeout-seconds 120 --memory-limit-mib 1792
+```
+
+No test access or W0--W3 tuning campaign is authorized by this profile.
 
 ## Repository layout
 

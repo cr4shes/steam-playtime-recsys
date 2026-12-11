@@ -187,6 +187,25 @@ def load_splits(data_dir: str | Path) -> dict[str, pd.DataFrame]:
 
 
 @dataclass
+class TrainingData:
+    train: pd.DataFrame
+    users: pd.Index
+    items: pd.Index
+    parse_report: ParseReport
+    integrity: dict
+
+
+def load_training(data_dir: str | Path) -> TrainingData:
+    """Read only the two training files; no held-out path is opened or required."""
+    train, report = read_split(data_dir, 'train')
+    integrity = check_integrity({'train': train})
+    if train.empty or report.mismatched_lines or report.bad_duration_tokens:
+        raise DataIntegrityError('Require nonempty, well-formed paired training interactions')
+    return TrainingData(train, pd.Index(pd.unique(train[USER])),
+                        pd.Index(pd.unique(train[ITEM])), report, integrity)
+
+
+@dataclass
 class ValidationData:
     train: pd.DataFrame
     valid: pd.DataFrame

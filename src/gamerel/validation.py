@@ -51,11 +51,13 @@ def _effective_runs(config):
                 'weight_scale': 1.0, 'adjust_shrink_for_scale': False,
                 'alpha': 0.5, 'power': 1.0, 'filter_order': 1, 'w1_floor': 0.05, 'permutation_seed':None}
     als_defaults = {'factors': 16, 'regularization': .1, 'iterations': 10, 'beta': 40.,
-                    'seed': 0, 'tolerance': None, 'confidence_calibration': 'none'}
+                    'seed': 0, 'tolerance': None, 'confidence_calibration': 'mean_observed'}
     for row in requested:
         _check_keys(row, {*defaults, *als_defaults, 'id'}, 'run')
         run = {**defaults, **row}
         if run['model'] == 'ials':
+            if run['weight_scale'] != 1 or run['weight'] == 'W1_CAL':
+                raise ValueError('iALS requires weight_scale=1 and rejects W1_CAL; use explicit confidence calibration')
             run = {**als_defaults, **run}
             ImplicitALS(**{key: run[key] for key in als_defaults})
         elif set(row) & set(als_defaults):
@@ -112,6 +114,8 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
     if 'data_dir' not in config:
         raise ValueError('data_dir is required')
     data_dir = resolve_data_dir(config['data_dir'],base_dir)
+    if any(run['model'] == 'ials' for run in runs) and not _bundled_ials_fixture(data_dir, base_dir):
+        raise ValueError('Real-data iALS requires a guard; only the guarded training-only profile is currently enabled')
     started = time.perf_counter()
     data = load_validation(data_dir)
     binary = matrix_from_train(data.train, data.users, data.items)
@@ -233,6 +237,8 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
                           neighbor_pruning='none', unused_parameters=['n_neighbors', 'shrink'])
         elif run['model'] == 'ials':
             actual.update(dtype_similarity='not_applicable', similarity='latent_factor_inner_product',
+                          confidence_comparison_role='primary_scale_controlled' if run['confidence_calibration']=='mean_observed'
+                              else 'fixed_setting_sensitivity',
                           dtype_factors='float64', preference='independent_binary_training_ownership',
                           unobserved_preference=0, unobserved_confidence=1,
                           regularization_policy='plain_L2_not_degree_scaled', solver='direct_numpy_solve',
@@ -291,6 +297,23 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
             print(json.dumps({'id': run['id'], 'metrics': metrics, 'seconds': row['timings_seconds']['total']}), flush=True)
     result['timings_seconds']['total'] = time.perf_counter() - started
     return result
+
+
+def _bundled_ials_fixture(data_dir, base_dir):
+    """Only the exact bundled synthetic files may bypass the real-data guard.
+
+    Location is checked BEFORE reading any dataset bytes; run IDs grant no access.
+    Hashes prevent a real dataset substituted under a fixture name from qualifying.
+    """
+    root = repository_root(base_dir) or repository_root(Path(__file__).parent)
+    if root is None or data_dir.resolve() != (root/'tests/fixtures').resolve():
+        return False
+    expected = {
+        'train_game.txt': '27f0c84f059235fcfbb5e3a0c51a37bb455b938f20e047a62977636c5b9c9285',
+        'train_time.txt': 'e5df36ade3df1a7daf9a1d5ede764ff20805c59aa89d5bc539355b6c382b490e',
+        'valid_data/valid_game.txt': 'e0e230e37296333a47721676b34312ba6ddba0604620f3955d1dbb91534f3436',
+        'valid_data/valid_time.txt': 'ff49e866ea48fadb514ac7b4218a3430397848d38890e61236ddb66e6c0269a3'}
+    return all((data_dir/name).is_file() and sha256(data_dir/name)==digest for name,digest in expected.items())
 
 
 def code_revision(base_dir):

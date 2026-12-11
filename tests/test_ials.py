@@ -189,6 +189,9 @@ def test_factor_batch_scores_match_inner_products_and_reject_unknown_training_ro
     {'id': 'bad', 'model': 'ials', 'regularization': 0},
     {'id': 'bad', 'model': 'ials', 'confidence_calibration': 'silent'},
     {'id': 'bad', 'model': 'turbocf', 'beta': 40},
+    {'id': 'bad', 'model': 'ials', 'weight_scale': 2},
+    {'id': 'bad', 'model': 'ials', 'weight_scale': .5},
+    {'id': 'bad', 'model': 'ials', 'weight': 'W1_CAL'},
 ])
 def test_invalid_als_configuration_is_rejected_before_any_data_access(monkeypatch, run):
     from gamerel import validation
@@ -219,8 +222,30 @@ def test_validation_runner_uses_only_train_valid_and_records_ials_contract(monke
     assert all(c == cohorts[0] for c in cohorts)
     for run in result['runs']:
         assert run['configuration']['preference'] == 'independent_binary_training_ownership'
-        assert run['configuration']['confidence_calibration'] == 'none'
+        assert run['configuration']['confidence_calibration'] == 'mean_observed'
         assert run['ials_diagnostics']['confidence']['owned_interactions'] == result['data']['train_interactions']
         assert run['ials_diagnostics']['iterations_completed'] == 2
         assert run['metrics']['item_group_metrics']['ranking_universe'] == 'full_training_catalog'
         assert 'tail_share@20' in run['metrics'] and np.isfinite(run['metrics']['ndcg@20'])
+
+
+@pytest.mark.parametrize('calibration', ['none', 'mean_observed'])
+def test_legitimate_synthetic_confidence_modes_remain_explicit_and_recorded(calibration):
+    from gamerel.validation import run_validation
+    result = run_validation({'data_dir': str(Path(__file__).parent/'fixtures'),
+        'runs': [{'id': 'legitimate', 'model': 'ials', 'weight': 'W1',
+                  'factors': 2, 'iterations': 1, 'confidence_calibration': calibration}]})
+    confidence = result['runs'][0]['ials_diagnostics']['confidence']
+    assert confidence['calibration'] == calibration
+    assert confidence['raw_observed_confidence']['mean'] == pytest.approx(1+40*confidence['raw_owned_weight_mean'])
+    expected = 41 if calibration == 'mean_observed' else confidence['raw_observed_confidence']['mean']
+    assert confidence['effective_observed_confidence']['mean'] == pytest.approx(expected)
+
+
+def test_real_data_validation_cannot_bypass_guard_by_using_a_toy_run_id(tmp_path, monkeypatch):
+    from gamerel import validation
+    def forbidden(*args, **kwargs):raise AssertionError('Unguarded data access')
+    monkeypatch.setattr(validation, 'load_validation', forbidden)
+    with pytest.raises(ValueError, match='guard'):
+        validation.run_validation({'data_dir': str(tmp_path),
+            'runs': [{'id': 'ials_toy_W1', 'model': 'ials', 'weight': 'W0'}]})

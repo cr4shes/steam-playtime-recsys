@@ -60,10 +60,22 @@ def build_confidence(train, ownership, *, beta, calibration='none'):
                'owned_interactions': int(b.nnz), 'positive_weight_interactions': int(w.nnz),
                'zero_weight_owned_interactions': int(b.nnz-w.nnz),
                'raw_owned_weight_mean': mean, 'calibration': calibration,
+               'calibration_fitted_on': 'training_owned_edges_including_zero_weights',
                'calibration_factor': scale, 'beta': float(beta),
                'effective_beta': float(beta)*scale,
                'observed_confidence_min': float(confidence.data.min()) if b.nnz else None,
                'observed_confidence_max': float(confidence.data.max()) if b.nnz else None}
+    raw_min = 0. if w.nnz < b.nnz or not w.nnz else float(w.data.min())
+    raw_max = float(w.data.max()) if w.nnz else 0.
+    summary['raw_observed_confidence'] = {
+        'min': 1+float(beta)*raw_min, 'max': 1+float(beta)*raw_max,
+        'mean': 1+float(beta)*mean, 'mean_excess': float(beta)*mean}
+    summary['effective_observed_confidence'] = {
+        'min': summary['observed_confidence_min'], 'max': summary['observed_confidence_max'],
+        'mean': 1+float(beta)*scale*mean, 'mean_excess': float(beta)*scale*mean}
+    if not all(value is None or np.isfinite(value) for values in
+               (summary['raw_observed_confidence'], summary['effective_observed_confidence']) for value in values.values()):
+        raise ValueError('Confidence summary overflowed; refuse nonfinite result metadata')
     return confidence, summary
 
 

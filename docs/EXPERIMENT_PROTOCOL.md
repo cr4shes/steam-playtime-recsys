@@ -97,24 +97,59 @@ RQ2 denominators and Tail Share are unchanged. There is no new-user fold-in.
 
 ### Confidence scale: primary mapping and a separate sensitivity
 
-Equal beta does not equalize mean confidence: observed excess mean is
-beta*mean_owned(w), including zero weights. Primary `confidence_calibration=none`
-preserves the submitted weights but combines shape and scale effects.
-The separately labelled `mean_observed` sensitivity divides w by its training-owned
-mean before constructing confidence. Record the mean, multiplier and effective
-beta; use distinct IDs such as `W1_CONF_MEAN` while `weight` stays `W1`.
-It preserves zero weights and within-arm shape, not per-user/item confidence.
-A zero mean is rejected. This is not W1_EPS or a silent W1 replacement.
-Constant rescaling changes iALS effective beta; Turbo-CF's scale invariance does
-not transfer. No matched-beta result alone isolates weighting shape.
+December 12 policy declaration, before any real-data iALS validation results:
+**`confidence_calibration=mean_observed` is the primary scale-controlled iALS
+comparison.** It divides each original W weight by its mean over training-owned
+edges, including owned zero-weight edges and the declared training-only missing
+imputations. Thus mean observed excess confidence is beta for every core arm.
+`confidence_calibration=none` is a separate **fixed-setting sensitivity**.
+This supersedes the December 11 proposed ordering of these analyses; the earlier
+synthetic raw-weight smoke is not a CPGRec validation result. The decision cannot
+be reversed retrospectively using validation outcomes. The overall final protocol
+is still unapproved.
+
+Use identical rank, beta, plain-L2 regularization, iteration/stopping rules,
+seeds and selection budgets for W0--W3. The runner defaults to mean_observed;
+experiment configurations must record the explicit choice. The low-level solver's
+raw-confidence default remains available for arithmetic references. Store the
+training-owned mean, calibration multiplier, effective beta and raw/effective
+observed-confidence min/max/mean/excess-mean. Equal mean excess confidence does
+not equalize confidence distributions, per-user/item strength, conditioning or
+regularization effects, and does not isolate causality.
+
+For iALS, `weight_scale!=1` and `weight=W1_CAL` are rejected before dataset access;
+confidence calibration is its only permitted global rescaling control. Original
+W definitions and W1 zeros remain unchanged. Zero-mean calibration is rejected.
+Turbo-CF and ItemKNN scale experiments retain their existing definitions.
 
 ### Scope and memory boundary
 
 `configs/ials_toy.json` uses synthetic fixtures: rank 3, regularization .2,
 beta 3, three iterations, seed 0. These are arithmetic smoke settings, not
-CPGRec-selected parameters. Full-data feasibility/convergence/quality are unverified.
-The existing guarded benchmark worker still accepts only Turbo-CF and must be
-extended before iALS resource trials. No real-data iALS run is part of this slice.
+CPGRec-selected parameters. One full-training W0 feasibility result is recorded in
+`results/ials_training_profile_dec12.json`; other settings, convergence and
+validation quality remain unverified.
+The existing benchmark now has explicit `--training-only` iALS mode. It loads only
+train_game.txt/train_time.txt through load_training, checks training integrity,
+fits once, and records objectives, phase times and memory, without constructing
+validation truth or calling an evaluator. Actual Path.open instrumentation tests
+reject any validation/test dataset open. No validation/test file is needed.
+
+The parent performs available-RAM preflight, starts one isolated worker with
+OMP/OpenBLAS/MKL thread settings of 1, monitors its actual PID, and enforces at most
+120 seconds and 1792 MiB for both peak working set and private committed memory.
+The fixed budget must be <=half available physical RAM. After the first successful
+memory query, the supervisor activates a worker/PID/config-hash-bound startup
+channel. Direct training-worker launches without acknowledgment fail before loading;
+preflight refusal, termination and failures are recorded without relaxed limits.
+This protects accidental execution paths, not hostile Python/control-file tampering.
+
+Unguarded iALS validation is restricted to the exact bundled synthetic fixture
+location and verified file hashes; a run ID cannot grant access. Real-data iALS
+validation remains disabled until its guarded evaluation path is reviewed.
+`configs/ials_training_profile.json` declares the sole authorized real-training
+feasibility configuration for this milestone: W0, rank16, regularization1, beta20,
+two fixed iterations, seed0, mean_observed. This profile is not validation tuning.
 
 From committed training counts (149,377 users, 2,473 games, 3,608,947 edges):
 a forbidden dense float64 confidence array needs 2,818.37 MiB; rank-16/32 factors
