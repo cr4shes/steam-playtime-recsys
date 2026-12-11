@@ -81,6 +81,10 @@ def _await_training_guard(pid_file, config_path):
         raise ValueError('Training-only worker requires a resource guard channel')
     from .validation import sha256
     activation = pid_file.with_suffix('.guard.json')
+    def valid_pid(value):
+        return isinstance(value, int) and not isinstance(value, bool) and 0 < value <= 2**32-1
+    def valid_limit(value, cap):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 < value <= cap
     started = time.perf_counter()
     while time.perf_counter()-started < 10:
         if activation.is_file():
@@ -89,16 +93,27 @@ def _await_training_guard(pid_file, config_path):
             except json.JSONDecodeError:
                 time.sleep(.01)
                 continue
-            if (ticket.get('worker_pid') != os.getpid()
+            except FileNotFoundError:  # approval disappeared before the read
+                time.sleep(.01)
+                continue
+            except (UnicodeDecodeError, OSError) as error:
+                raise ValueError('Unreadable training resource guard approval') from error
+            if (not isinstance(ticket, dict)
+                    or not valid_pid(ticket.get('worker_pid'))
+                    or ticket.get('worker_pid') != os.getpid()
                     or ticket.get('config_sha256') != sha256(config_path)
-                    or not 0 < ticket.get('timeout_seconds', 0) <= 120
-                    or not 0 < ticket.get('memory_ceiling_bytes', 0) <= 1792*1024**2
+                    or not valid_limit(ticket.get('timeout_seconds'), 120)
+                    or not valid_limit(ticket.get('memory_ceiling_bytes'), 1792*1024**2)
+                    or not valid_pid(ticket.get('supervisor_pid'))
                     or ticket.get('supervisor_pid') == os.getpid()):
                 raise ValueError('Invalid training resource guard acknowledgment')
-            memory_snapshot(ticket['supervisor_pid'])  # refuse an exited supervisor
+            try:
+                memory_snapshot(ticket['supervisor_pid'])
+            except OSError as error:
+                raise ValueError('Training resource guard supervisor is not live') from error
             return ticket
         time.sleep(.01)
-    raise ValueError('No active resource guard acknowledged the training worker')
+    raise ValueError('Training resource guard handshake timed out without a valid approval')
 
 
 def _training_worker(config_path, output, pid_file=None):

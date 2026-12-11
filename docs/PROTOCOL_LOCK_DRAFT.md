@@ -52,7 +52,8 @@ Exclude/report cold users in every estimand. Do not hardcode validation's
   permutation tests. Deterministic Turbo-CF has no training-seed variation;
   bootstrap seeds are distinct from control permutation seeds.
 - Proposal iALS has a toy-tested direct solver and one passing guarded full-training
-  W0 profile; binary/log/W0-W3 validation experiments remain missing. The December 12 predeclaration sets
+  W0 profile; binary/log/W0-W3 validation experiments remain missing. The policy
+  was declared December 11, 2026 at 14:06:32 UTC, under the December 12 milestone label. It sets
   mean_observed as primary: c_ui=1+beta*w_ui/mean_owned_training(w), including
   owned zero weights. none is a separate fixed-setting sensitivity, not an outcome-
   selected replacement. iALS rejects weight_scale!=1 and W1_CAL before data access.

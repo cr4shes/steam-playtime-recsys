@@ -137,6 +137,11 @@ sensitivity, the December 23 demo and the final report; dates grant no data acce
 
 ## December 12 training-only feasibility evidence
 
+December 12 is the milestone label. The policy record was created December 11
+at 14:06:32 UTC; the profile's actual created_utc is
+`2026-12-11T14:08:17.585566+00:00`. Neither timestamp nor the original pre-profile
+record is rewritten by this clarification.
+
 The single full-training W0 profile is recorded in
 `results/ials_training_profile_dec12.json`: rank16, regularization1, beta20,
 two iterations, seed0, mean_observed, single-thread environment. Its 149,377
@@ -160,6 +165,46 @@ and revise the uniformly applied plan rather than relaxing one arm's limits.
 This first validation smoke is a feasibility check, excluded from model selection.
 If two iterations enter the comparison grid, every W arm must receive the same
 choice and selection budget; a favorable W0 smoke score cannot select the protocol.
+
+## Guarded-validation extension proposal — not implemented or executed
+
+Keep the existing benchmark supervisor and add one explicit, mutually exclusive
+iALS validation mode. Bind the startup approval to its purpose as well as actual
+worker PID, full configuration hash and limits; a training-only approval must
+not authorize validation. Reuse a shared guard check and a narrowly scoped
+internal capability for the existing run_validation path, rather than a public
+boolean bypass or a second loader/evaluator. Verify the capability before any
+real-data load; the unguarded fixture-only exemption remains unchanged.
+
+The authorized worker would load only the existing train/validation files, call
+the existing full-catalog evaluator and sidecar writer, and record actual scoring,
+evaluation and artifact-writing time. Keep binary masking, stable ties, cold-item
+misses, private user alignment, primary ownership and the predeclared confidence
+policy. Test missing/wrong-purpose approval, config/PID mismatch, failure,
+termination and actual file opens before authorizing a real validation smoke.
+No mode or capability is added in the present portability maintenance change.
+
+Cost estimates below use only `results/ials_training_profile_dec12.json`, especially
+benchmark.phase_seconds and resource_gate.parent_wall_seconds. They are arithmetic
+projections from one W0/rank16/two-iteration training profile, not new measurements:
+
+| Component | Evidence or conditional projection |
+|---|---|
+| Loading/preparation/non-fit overhead | Parent minus fit = 11.72 s; this includes the measured 7.60 s training load/integrity and 0.73 s preparation. Validation loading/mapping is additional and unmeasured. |
+| One user+item update pass | (user_updates+item_updates)/2 = 5.298 s in the saved configuration. |
+| One objective pass | objective_diagnostics/3 = 2.186 s, including the initial pass. |
+| Rank16, ten iterations | 29.0753 + 8*(5.298+2.186) = about 88.95 s before additional validation/scoring. About 31.05 s of the 120 s budget would remain, with substantial extrapolation uncertainty. |
+| Increasing rank16 to rank32 | Update matrix work contains rank-squared and rank-cubed terms: those terms grow 4x/8x, not a measured 4x/8x end-to-end slowdown. Python overhead, cache behavior and conditioning prevent a reliable wall-time prediction. Do not assume rank32 fits. |
+| Full-catalog scoring | 50,000*2,473*16 is about 1.98 billion multiply-accumulates at rank16, plus masking, stable ranking and metrics. Elapsed scoring time is unmeasured. |
+| Scoring memory | A 256-by-2,473 float64 batch is 4.83 MiB; the evaluator's score copy can add another batch, plus truth/mapping/output structures. This is not peak process memory. |
+
+Keep 120 s/1792 MiB and available-RAM preflight. Sampled memory monitoring is a
+safeguard, not an OS allocation quota. Do not increase limits or choose rank,
+iterations or policy from exploratory scores. Next gate: independent review,
+then implement/test the mode; only a separate authorization may launch one
+fixed-setting W0 validation smoke, excluded from selection. An observed timeout
+would stop work and require review of a uniformly applied plan. The full W0--W3
+campaign, other ranks and ten-iteration feasibility remain unexecuted.
 
 ## December 23 read-only demo scope (not implemented)
 

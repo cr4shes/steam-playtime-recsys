@@ -97,7 +97,10 @@ RQ2 denominators and Tail Share are unchanged. There is no new-user fold-in.
 
 ### Confidence scale: primary mapping and a separate sensitivity
 
-December 12 policy declaration, before any real-data iALS validation results:
+Policy declared on **December 11, 2026, 14:06:32 UTC** (17:06:32 in Istanbul),
+before any real-data iALS validation results. **December 12 is the milestone
+label**, not the actual declaration date. The original private pre-profile record
+(`2026-12-11T14:06:32.019628+00:00`) and its archived document hashes are preserved:
 **`confidence_calibration=mean_observed` is the primary scale-controlled iALS
 comparison.** It divides each original W weight by its mean over training-owned
 edges, including owned zero-weight edges and the declared training-only missing
@@ -142,11 +145,22 @@ The fixed budget must be <=half available physical RAM. After the first successf
 memory query, the supervisor activates a worker/PID/config-hash-bound startup
 channel. Direct training-worker launches without acknowledgment fail before loading;
 preflight refusal, termination and failures are recorded without relaxed limits.
+Memory checks poll at 50 ms intervals and inspect OS lifetime peak counters.
+This is a sampled monitoring/termination safeguard, **not a hard operating-system
+allocation quota**. An allocation may exceed the budget before observation and
+termination; a passing run is evidence about observed counters, not guaranteed
+future memory availability. No OS allocation quota or automatic limit increase
+is introduced.
 This protects accidental execution paths, not hostile Python/control-file tampering.
 
 Unguarded iALS validation is restricted to the exact bundled synthetic fixture
 location and verified file hashes; a run ID cannot grant access. Real-data iALS
 validation remains disabled until its guarded evaluation path is reviewed.
+Without Git metadata, an opt-in source-tree fallback recognizes this project's
+pyproject name, README and required gamerel source files. It does not fabricate a
+Git revision or Git membership for private-output checks. The exemption still
+requires the canonical tests/fixtures location and all four exact hashes;
+copied arbitrary datasets, altered fixtures and incomplete/unrelated layouts fail.
 `configs/ials_training_profile.json` declares the sole authorized real-training
 feasibility configuration for this milestone: W0, rank16, regularization1, beta20,
 two fixed iterations, seed0, mean_observed. This profile is not validation tuning.

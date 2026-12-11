@@ -133,7 +133,8 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
         'schema_version': 2,
         'created_utc': datetime.now(timezone.utc).isoformat(),
         'purpose': 'Fixed declared validation experiments; no test evaluation or automatic selection',
-        **public_configuration(config,repository=repository_root(package_dir) or repository_root(base_dir),
+        **public_configuration(config,repository=repository_root(base_dir, allow_source_layout=True)
+                               or repository_root(package_dir, allow_source_layout=True),
                                runtime_data_dir=data_dir),
         'input_files': input_files,
         'source_sha256': {p.name: sha256(p) for p in sorted(package_dir.glob('*.py'))},
@@ -305,7 +306,8 @@ def _bundled_ials_fixture(data_dir, base_dir):
     Location is checked BEFORE reading any dataset bytes; run IDs grant no access.
     Hashes prevent a real dataset substituted under a fixture name from qualifying.
     """
-    root = repository_root(base_dir) or repository_root(Path(__file__).parent)
+    root = repository_root(base_dir, allow_source_layout=True) or repository_root(
+        Path(__file__).parent, allow_source_layout=True)
     if root is None or data_dir.resolve() != (root/'tests/fixtures').resolve():
         return False
     expected = {
@@ -330,8 +332,29 @@ def code_revision(base_dir):
     return {'head': None, 'dirty': None, 'source_hashes_are_authoritative': True}
 
 
-def repository_root(path):
-    """Discover Git membership even when the requested destination is not created."""
+def _source_tree_root(path):
+    """Recognize this source distribution, not an arbitrary data directory."""
+    markers = ('README.md', 'src/gamerel/__init__.py', 'src/gamerel/validation.py',
+               'src/gamerel/data.py', 'src/gamerel/ials.py')
+    for candidate in (path, *path.parents):
+        if not all((candidate/name).is_file() for name in markers):
+            continue
+        try:
+            metadata = (candidate/'pyproject.toml').read_text(encoding='utf-8')
+        except OSError:
+            continue
+        project = re.search(r'(?ms)^\[project\][ \t]*\n(.*?)(?=^\[|\Z)', metadata)
+        if project and re.search(r'''(?m)^name\s*=\s*["']steam-playtime-recsys["'][ \t]*(?:#.*)?$''', project[1]):
+            return candidate
+    return None
+
+
+def repository_root(path, *, allow_source_layout=False):
+    """Find Git membership; opt-in layout fallback is for source ZIP metadata/fixtures.
+
+    Private-output Git checks retain the Git-only default. Layout recognition does
+    not invent a revision or waive the fixture location/content-hash checks.
+    """
     path = Path(path).resolve()
     while not path.exists():
         path = path.parent
@@ -342,7 +365,7 @@ def repository_root(path):
                                          'rev-parse', '--show-toplevel'], stderr=subprocess.DEVNULL, text=True)
         return Path(value.strip()).resolve()
     except (OSError, subprocess.CalledProcessError):
-        return None
+        return _source_tree_root(path) if allow_source_layout else None
 
 
 def validate_private_dir(directory):

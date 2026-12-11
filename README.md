@@ -165,6 +165,9 @@ The existing benchmark supports `--training-only` iALS profiling with a supervis
 startup channel, train-only loader and fixed 120 s / 1792 MiB limits. It never
 scores validation. Direct real-data iALS validation is blocked; the normal runner
 only permits the verified bundled synthetic fixture without a guard.
+Git-less source ZIPs use a checked source-layout fallback and the same exact
+fixture hashes; arbitrary dataset paths receive no exemption. Memory monitoring
+is sampled termination protection, not a hard OS allocation quota.
 The primary iALS comparison is mean_observed confidence calibration; none remains
 a separate fixed-setting sensitivity. iALS rejects W1_CAL and weight_scale!=1.
 See the protocol for the predeclared policy and run this profile only when a new
@@ -175,6 +178,8 @@ bounded measurement is explicitly intended (existing outputs are never overwritt
 ```
 
 No test access or W0--W3 tuning campaign is authorized by this profile.
+The December 12 milestone label is distinct from its actual December 11 policy
+declaration/execution timestamps; the original records remain unchanged.
 
 ## Repository layout
 
