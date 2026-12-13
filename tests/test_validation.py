@@ -12,11 +12,11 @@ FIXTURES = Path(__file__).parent / 'fixtures'
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.fixture
-def gitless_project(tmp_path, monkeypatch):
+@pytest.fixture(params=['source_zip', 'steam-playtime-recsys-main'])
+def gitless_project(tmp_path, monkeypatch, request):
     """A real temporary source-tree copy, with no Git metadata/binary available."""
     import gamerel.validation as validation
-    copied = tmp_path/'source_zip'; copied.mkdir()
+    copied = tmp_path/request.param; copied.mkdir()
     for name in ('pyproject.toml', 'README.md'):
         shutil.copy2(ROOT/name, copied/name)
     (copied/'src/gamerel').mkdir(parents=True)

@@ -100,11 +100,10 @@ def test_guard_acknowledgment_is_bound_to_worker_and_configuration(tmp_path):
     import os
     cfg = tmp_path/'config.json'; cfg.write_text(json.dumps(config()))
     pid = tmp_path/'worker.pid'
-    pid.with_suffix('.guard.json').write_text(json.dumps({
-        'worker_pid': os.getpid(), 'supervisor_pid': 1, 'config_sha256': 'wrong',
-        'timeout_seconds': 120, 'memory_ceiling_bytes': 1792*1024**2}))
+    ticket = approval(cfg); ticket['config_sha256'] = 'wrong'
+    pid.with_suffix('.guard.json').write_text(json.dumps(ticket))
     with pytest.raises(ValueError, match='guard'):
-        benchmark._await_training_guard(pid, cfg)
+        benchmark._await_training_guard(pid, cfg, supervisor_pid=os.getpid()+1)
 
 
 @pytest.mark.parametrize('reason', ['timeout', 'memory_ceiling', 'private_memory'])
@@ -149,7 +148,9 @@ def approval(config_path):
     import os
     return {'worker_pid': os.getpid(), 'supervisor_pid': os.getpid()+1,
             'config_sha256': validation.sha256(config_path), 'timeout_seconds': 120,
-            'memory_ceiling_bytes': 1792*1024**2}
+            'memory_ceiling_bytes': 1792*1024**2, 'purpose': 'training_only',
+            'resource_preflight': {'passed': True, 'available_physical_bytes': 4*1024**3,
+                                   'memory_ceiling_bytes': 1792*1024**2}}
 
 
 @pytest.mark.parametrize('field,value', [
@@ -166,7 +167,7 @@ def test_invalid_approval_fails_before_supervisor_or_data_access(tmp_path, monke
     monkeypatch.setattr(benchmark, 'memory_snapshot', forbidden)
     monkeypatch.setattr(data, 'load_training', forbidden)
     with pytest.raises(ValueError, match='guard'):
-        benchmark.worker(cfg, tmp_path/'out.json', pid, training_only=True)
+        benchmark.worker(cfg, tmp_path/'out.json', pid, training_only=True, supervisor_pid=os.getpid()+1)
 
 
 def test_supervisor_cannot_be_the_worker(tmp_path, monkeypatch):
@@ -177,7 +178,7 @@ def test_supervisor_cannot_be_the_worker(tmp_path, monkeypatch):
     def forbidden(*args, **kwargs):raise AssertionError('Self-supervision is invalid')
     monkeypatch.setattr(benchmark, 'memory_snapshot', forbidden)
     with pytest.raises(ValueError, match='guard'):
-        benchmark._await_training_guard(pid, cfg)
+        benchmark._await_training_guard(pid, cfg, supervisor_pid=os.getpid()+1)
 
 
 def test_terminated_supervisor_fails_closed_before_training(tmp_path, monkeypatch):
@@ -191,7 +192,7 @@ def test_terminated_supervisor_fails_closed_before_training(tmp_path, monkeypatc
     monkeypatch.setattr(benchmark, 'memory_snapshot', exited)
     monkeypatch.setattr(data, 'load_training', forbidden)
     with pytest.raises(ValueError, match='guard'):
-        benchmark.worker(cfg, tmp_path/'out.json', pid, training_only=True)
+        benchmark.worker(cfg, tmp_path/'out.json', pid, training_only=True, supervisor_pid=os.getpid()+1)
     assert queried == [ticket['supervisor_pid']]
 
 
@@ -205,7 +206,7 @@ def test_missing_or_malformed_approval_never_trains_or_waits_in_real_time(tmp_pa
     def forbidden(*args, **kwargs):raise AssertionError('No approval may authorize data access')
     monkeypatch.setattr(data, 'load_training', forbidden)
     with pytest.raises(ValueError, match='guard'):
-        benchmark.worker(cfg, tmp_path/'out.json', pid, training_only=True)
+        benchmark.worker(cfg, tmp_path/'out.json', pid, training_only=True, supervisor_pid=os.getpid()+1)
 
 
 def test_handshake_timeout_is_fail_closed_with_a_deterministic_clock(tmp_path, monkeypatch):
@@ -214,7 +215,7 @@ def test_handshake_timeout_is_fail_closed_with_a_deterministic_clock(tmp_path, m
     def forbidden(*args, **kwargs):raise AssertionError('No costly sleep is needed')
     monkeypatch.setattr(benchmark.time, 'sleep', forbidden)
     with pytest.raises(ValueError, match='guard'):
-        benchmark._await_training_guard(tmp_path/'worker.pid', cfg)
+        benchmark._await_training_guard(tmp_path/'worker.pid', cfg, supervisor_pid=os.getpid()+1)
 
 
 def test_complete_approval_checks_live_supervisor_and_returns_ticket(tmp_path, monkeypatch):
@@ -223,7 +224,7 @@ def test_complete_approval_checks_live_supervisor_and_returns_ticket(tmp_path, m
     pid.with_suffix('.guard.json').write_text(json.dumps(ticket))
     queried = []
     monkeypatch.setattr(benchmark, 'memory_snapshot', lambda value: queried.append(value) or {})
-    assert benchmark._await_training_guard(pid, cfg) == ticket
+    assert benchmark._await_training_guard(pid, cfg, supervisor_pid=os.getpid()+1) == ticket
     assert queried == [ticket['supervisor_pid']]
 
 
@@ -238,7 +239,7 @@ def test_partial_approval_write_can_complete_before_deadline(tmp_path, monkeypat
     ticks = iter([0., .1, .2]); monkeypatch.setattr(benchmark.time, 'perf_counter', lambda: next(ticks))
     sleeps = []; monkeypatch.setattr(benchmark.time, 'sleep', sleeps.append)
     monkeypatch.setattr(benchmark, 'memory_snapshot', lambda pid: {})
-    assert benchmark._await_training_guard(pid, cfg) == ticket
+    assert benchmark._await_training_guard(pid, cfg, supervisor_pid=os.getpid()+1) == ticket
     assert sleeps == [.01]
 
 

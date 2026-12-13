@@ -163,8 +163,8 @@ if an earlier smoke output exists:
 
 The existing benchmark supports `--training-only` iALS profiling with a supervised
 startup channel, train-only loader and fixed 120 s / 1792 MiB limits. It never
-scores validation. Direct real-data iALS validation is blocked; the normal runner
-only permits the verified bundled synthetic fixture without a guard.
+scores validation. Unsupervised real-data iALS validation is blocked; the normal
+runner only permits the verified bundled synthetic fixture without a guard.
 Git-less source ZIPs use a checked source-layout fallback and the same exact
 fixture hashes; arbitrary dataset paths receive no exemption. Memory monitoring
 is sampled termination protection, not a hard OS allocation quota.
@@ -180,6 +180,22 @@ bounded measurement is explicitly intended (existing outputs are never overwritt
 No test access or W0--W3 tuning campaign is authorized by this profile.
 The December 12 milestone label is distinct from its actual December 11 policy
 declaration/execution timestamps; the original records remain unchanged.
+
+The same supervisor also supports explicit `--ials-validation` with a distinct
+purpose-bound approval and a single-use internal capability. Its isolated
+end-to-end check uses only the tiny bundled fixture:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m gamerel.benchmark --ials-validation --config configs/ials_guarded_toy.json --output outputs/guarded_validation/synthetic_validation.json --private-dir results/private/guarded_validation_toy --timeout-seconds 120 --memory-limit-mib 1792
+```
+
+Choose unused output/private artifact names for a repetition. Only records with
+`status=completed`, `validation_result_valid=true` and a passing resource gate
+are complete. `selection_eligible=false`: these are feasibility runs, excluded
+from model selection. Pending/failed outputs and their private sidecars must not
+be consumed as successful comparisons.
+`configs/ials_validation_smoke.json` prepares the future Steam W0 smoke; it has
+**not been run** and needs separate authorization. No W0--W3 campaign is launched.
 
 ## Repository layout
 

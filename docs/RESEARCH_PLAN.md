@@ -166,23 +166,25 @@ This first validation smoke is a feasibility check, excluded from model selectio
 If two iterations enter the comparison grid, every W arm must receive the same
 choice and selection budget; a favorable W0 smoke score cannot select the protocol.
 
-## Guarded-validation extension proposal — not implemented or executed
+## Guarded-validation implementation — synthetic verification only
 
-Keep the existing benchmark supervisor and add one explicit, mutually exclusive
-iALS validation mode. Bind the startup approval to its purpose as well as actual
-worker PID, full configuration hash and limits; a training-only approval must
-not authorize validation. Reuse a shared guard check and a narrowly scoped
-internal capability for the existing run_validation path, rather than a public
-boolean bypass or a second loader/evaluator. Verify the capability before any
-real-data load; the unguarded fixture-only exemption remains unchanged.
+The existing benchmark supervisor now has explicit, mutually exclusive iALS
+validation mode with purpose/PID/supervisor/config/limit/preflight-bound approval.
+Training approval cannot authorize it. A single-use scoped capability enters
+the existing run_validation path; there is no public boolean bypass or second
+loader/evaluator. The unguarded fixture-only exemption remains unchanged.
 
-The authorized worker would load only the existing train/validation files, call
-the existing full-catalog evaluator and sidecar writer, and record actual scoring,
+The authorized worker loads only the existing train/validation files, calls
+the existing full-catalog evaluator and sidecar writer, and records actual scoring,
 evaluation and artifact-writing time. Keep binary masking, stable ties, cold-item
 misses, private user alignment, primary ownership and the predeclared confidence
 policy. Test missing/wrong-purpose approval, config/PID mismatch, failure,
 termination and actual file opens before authorizing a real validation smoke.
-No mode or capability is added in the present portability maintenance change.
+The complete isolated synthetic path was checked on 3 training users, 5 items,
+6 owned edges and 2 validation users: Recall@20=1, NDCG@20=.75, coverage=.8 and
+Tail Share@20=1/3. These are fixture plumbing checks, not Steam recommendation
+results. The passing 120 s/1792 MiB gate does not establish Steam feasibility;
+no real training or validation run is part of this implementation milestone.
 
 Cost estimates below use only `results/ials_training_profile_dec12.json`, especially
 benchmark.phase_seconds and resource_gate.parent_wall_seconds. They are arithmetic
@@ -201,10 +203,20 @@ projections from one W0/rank16/two-iteration training profile, not new measureme
 Keep 120 s/1792 MiB and available-RAM preflight. Sampled memory monitoring is a
 safeguard, not an OS allocation quota. Do not increase limits or choose rank,
 iterations or policy from exploratory scores. Next gate: independent review,
-then implement/test the mode; only a separate authorization may launch one
+then review the implemented mode; only a separate authorization may launch one
 fixed-setting W0 validation smoke, excluded from selection. An observed timeout
 would stop work and require review of a uniformly applied plan. The full W0--W3
 campaign, other ranks and ten-iteration feasibility remain unexecuted.
+
+The future single smoke is prepared in configs/ials_validation_smoke.json:
+W0/rank16/regularization1/beta20/two iterations/seed0/mean_observed, full catalog,
+batch256, private aligned metrics, unchanged 120 s/1792 MiB and one-thread setup.
+It remains excluded from selection and has not been executed. Before a campaign,
+use measured real end-to-end loading, scoring, writing and fit times to review
+one identical resource budget and one common parameter grid for every W0--W3 arm.
+The earlier eight-configuration-per-arm grid is an unapproved ceiling, not a
+feasibility-verified commitment. Retain all failures and do not select a smaller
+rank, iteration budget or confidence policy from exploratory accuracy results.
 
 ## December 23 read-only demo scope (not implemented)
 

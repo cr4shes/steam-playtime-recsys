@@ -13,6 +13,7 @@ import copy
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -92,9 +93,77 @@ def _effective_runs(config):
     return runs
 
 
-def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) -> dict:
-    _check_keys(config, {'data_dir', 'evaluation', 'runs'}, 'top-level')
-    runs = _effective_runs(config)
+_ACTIVE_IALS_EXECUTIONS = {}
+
+
+def _configuration_digest(config):
+    return hashlib.sha256(json.dumps(config, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+@contextmanager
+def _guarded_ials_validation(config_path, approval, *, supervisor_check):
+    """Issue one opaque, process/config-bound capability after supervisor approval.
+
+    Internal worker API, not a public real-data bypass or an adversarial sandbox.
+    No dataset is read here. The token expires on scope exit and on its first use.
+    """
+    config_path = Path(config_path).resolve()
+    raw_config = config_path.read_bytes()
+    if (not isinstance(approval, dict) or approval.get('purpose') != 'ials_validation'
+            or approval.get('worker_pid') != os.getpid()
+            or approval.get('config_sha256') != hashlib.sha256(raw_config).hexdigest()):
+        raise ValueError('Invalid validation guard capability approval')
+    preflight = approval.get('resource_preflight')
+    supervisor = approval.get('supervisor_pid')
+    timeout = approval.get('timeout_seconds')
+    ceiling = approval.get('memory_ceiling_bytes')
+    if (not isinstance(preflight, dict) or preflight.get('passed') is not True
+            or not isinstance(supervisor, int) or isinstance(supervisor, bool)
+            or not 0 < supervisor <= 2**32-1 or supervisor == os.getpid()
+            or not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or not 0 < timeout <= 120
+            or not isinstance(ceiling, (int, float)) or isinstance(ceiling, bool) or not 0 < ceiling <= 1792*1024**2
+            or not isinstance(preflight.get('available_physical_bytes'), int)
+            or isinstance(preflight.get('available_physical_bytes'), bool)
+            or preflight.get('memory_ceiling_bytes') != ceiling
+            or ceiling > preflight.get('available_physical_bytes', 0)//2):
+        raise ValueError('Validation guard requires successful bounded resource preflight')
+    value = json.loads(raw_config)
+    token = object()
+    context = {'config_path': config_path, 'raw_sha256': approval['config_sha256'],
+        'digest': _configuration_digest(value), 'base_dir': config_path.parent,
+        'data_dir': resolve_data_dir(value['data_dir'], config_path.parent),
+        'worker_pid': os.getpid(), 'supervisor_pid': approval['supervisor_pid'],
+        'supervisor_check': supervisor_check, 'approval': copy.deepcopy(approval)}
+    _ACTIVE_IALS_EXECUTIONS[token] = context
+    try:
+        yield value, token
+    finally:
+        _ACTIVE_IALS_EXECUTIONS.pop(token, None)
+
+
+def _consume_ials_execution(token, config, base_dir, data_dir):
+    try:
+        context = _ACTIVE_IALS_EXECUTIONS.pop(token, None)
+    except TypeError:
+        context = None
+    if (context is None or context['worker_pid'] != os.getpid()
+            or context['base_dir'] != Path(base_dir).resolve()
+            or context['data_dir'] != data_dir.resolve()
+            or context['digest'] != _configuration_digest(config)
+            or context['raw_sha256'] != sha256(context['config_path'])):
+        raise ValueError('Missing, expired or mismatched iALS validation guard capability')
+    try:
+        context['supervisor_check'](context['supervisor_pid'])
+    except OSError as error:
+        raise ValueError('Validation guard supervisor exited before data loading') from error
+    approval = context['approval']
+    return {'purpose': 'ials_validation', 'config_sha256': context['raw_sha256'],
+        'timeout_seconds': approval['timeout_seconds'],
+        'memory_ceiling_bytes': approval['memory_ceiling_bytes'],
+        'resource_preflight_passed': True, 'single_use_capability': True}
+
+
+def _evaluation_settings(config):
     evaluation = {'k_values': [10, 20], 'batch_size': 256, 'save_per_user': False,
                   'item_groups': False, 'save_targets': False, 'tail_share': False, **config.get('evaluation', {})}
     _check_keys(evaluation, {'k_values', 'batch_size', 'save_per_user', 'item_groups','save_targets','tail_share'}, 'evaluation')
@@ -111,11 +180,25 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
         raise ValueError('Target output requires per-user output, item groups and K=20')
     if evaluation['tail_share'] and 20 not in ks:
         raise ValueError('Tail Share requires K=20')
+    return evaluation
+
+
+def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False,
+                   _execution_capability=None) -> dict:
+    _check_keys(config, {'data_dir', 'evaluation', 'runs'}, 'top-level')
+    runs = _effective_runs(config)
+    evaluation = _evaluation_settings(config)
+    ks, batch = evaluation['k_values'], evaluation['batch_size']
     if 'data_dir' not in config:
         raise ValueError('data_dir is required')
     data_dir = resolve_data_dir(config['data_dir'],base_dir)
-    if any(run['model'] == 'ials' for run in runs) and not _bundled_ials_fixture(data_dir, base_dir):
-        raise ValueError('Real-data iALS requires a guard; only the guarded training-only profile is currently enabled')
+    execution_guard = None
+    if _execution_capability is not None:
+        execution_guard = _consume_ials_execution(_execution_capability, config, base_dir, data_dir)
+        if len(runs) != 1 or runs[0]['model'] != 'ials':
+            raise ValueError('Validation guard permits one iALS run only')
+    elif any(run['model'] == 'ials' for run in runs) and not _bundled_ials_fixture(data_dir, base_dir):
+        raise ValueError('Real-data iALS requires a purpose-bound validation guard')
     started = time.perf_counter()
     data = load_validation(data_dir)
     binary = matrix_from_train(data.train, data.users, data.items)
@@ -165,6 +248,8 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False) 
             'bands': ['n<30', '30<=n<100', 'n>=100'],
             'catalog_items': {name: len(members) for name, members in groups.items()},
             'assignment_sha256': hashlib.sha256(json.dumps(assignments, separators=(',', ':')).encode()).hexdigest()}
+    if execution_guard is not None:
+        result['execution_guard'] = execution_guard
     if tail_definition is not None:
         result['tail_definition'] = tail_definition
     result['cache_policy'] = 'one active weighted matrix and graph with polynomial powers; evict on key change'

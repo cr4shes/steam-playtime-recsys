@@ -155,7 +155,9 @@ This protects accidental execution paths, not hostile Python/control-file tamper
 
 Unguarded iALS validation is restricted to the exact bundled synthetic fixture
 location and verified file hashes; a run ID cannot grant access. Real-data iALS
-validation remains disabled until its guarded evaluation path is reviewed.
+validation is available only through the purpose-bound supervised worker, and
+requires separate execution authorization; the present implementation task uses
+synthetic data only.
 Without Git metadata, an opt-in source-tree fallback recognizes this project's
 pyproject name, README and required gamerel source files. It does not fabricate a
 Git revision or Git membership for private-output checks. The exemption still
@@ -164,6 +166,51 @@ copied arbitrary datasets, altered fixtures and incomplete/unrelated layouts fai
 `configs/ials_training_profile.json` declares the sole authorized real-training
 feasibility configuration for this milestone: W0, rank16, regularization1, beta20,
 two fixed iterations, seed0, mean_observed. This profile is not validation tuning.
+
+### Purpose-bound guarded validation
+
+The existing benchmark supervisor's mutually exclusive `--ials-validation` mode
+uses purpose `ials_validation`; `--training-only` uses `training_only`. Approval
+must match the actual worker PID, declared live supervisor PID, exact raw
+configuration SHA-256, exact timeout/memory limits and a successful RAM preflight.
+The supervisor supplies its PID and limits to the child and activates the channel
+only after monitoring starts. A training-only, missing or mismatched approval
+cannot authorize validation. Both modes retain the same <=120 s/1792 MiB caps.
+
+After acknowledgment, a private context issues an opaque token bound to process,
+config bytes, parsed configuration, base directory and resolved dataset path.
+run_validation consumes it once and checks supervisor liveness before loading;
+scope exit revokes it. A boolean, dictionary, expired token or altered config
+does not bypass the normal fixture-only restriction. This remains accidental-
+misuse protection, not a sandbox against privileged Python/control-file tampering.
+
+The worker calls the existing run_validation, loader, weighting, evaluator and
+private-artifact writer. The original ownership target, complete training catalog,
+independent B mask (including W1 zeros), train-fitted statistics, cold-item misses
+and stable catalog ties are unchanged. Instrumented synthetic tests trace actual
+train/valid opens and forbid test files; rank/mask/cold-policy reference checks
+also run through the capability path. Normal extracted source-ZIP directory
+names remain supported with exact fixture fingerprints.
+
+Aggregate phase times separate load/check/binary preparation, weight preparation,
+fit, model scoring, evaluation excluding scoring, and initial output writing.
+The output-writing timer includes the initial aggregate and private-sidecar save;
+the final metadata-only update is excluded. Training objective diagnostics stay
+inside fit and are separately available in per-run timing fields.
+
+Worker output is pending_resource_gate, never completed. Only the supervisor may
+mark completed/validation_result_valid after successful exit and final resource
+checks. A breach/nonzero exit moves any returned runs to rejected_worker_results;
+no successful runs remain. Exit zero with missing output also fails closed.
+Incomplete files remain failure diagnostics. Ignored sidecars from failed runs
+may remain for diagnosis and must not be paired as successful results.
+Every current guarded validation run has selection_eligible=false.
+
+configs/ials_guarded_toy.json is the synthetic verification case. The prepared
+configs/ials_validation_smoke.json is W0/rank16/regularization1/beta20/two fixed
+iterations/seed0/mean_observed, K=10/20, batch256. It has not accessed real data.
+Its eventual single run is feasibility evidence, not a candidate in the primary
+selection grid. No real-data run is authorized by documenting this configuration.
 
 From committed training counts (149,377 users, 2,473 games, 3,608,947 edges):
 a forbidden dense float64 confidence array needs 2,818.37 MiB; rank-16/32 factors
