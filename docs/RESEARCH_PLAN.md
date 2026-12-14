@@ -98,7 +98,8 @@ Measured records remain in the existing results and scientific summaries.
 | Dec 15 — E/F | Complete metrics and private aligned outputs; repeat selected configurations with seeds 1/2; fixed-setting confidence-scale control | No extra search for a losing arm; failures and objective traces remain recorded |
 | Dec 16 — G | Compare fixed settings and equally selected settings across backbones; summarize negative findings, missingness and convergence limits | Draft final protocol choices for review; Dec 17 is a tentative review target, not permission for held-out access |
 
-Proposed **ceiling**, conditional on profiling: rank {16,32}, regularization
+Earlier proposed **ceiling**, conditional on profiling (superseded by the
+December 14 proposal below): rank {16,32}, regularization
 {0.1,1}, beta {5,20}, ten fixed iterations, mean_observed confidence calibration, seed 0:
 eight configurations per arm, 32 total. This grid is not launched today.
 Select ownership validation NDCG@20; exact ties choose smaller rank, larger
@@ -125,7 +126,7 @@ rates may not scale linearly because row degrees, cache behavior and BLAS costs
 change; report a range and a real full-train sizing observation before committing
 to the campaign. Conditioned direct solves may require uniform parameter/budget
 revision, not hidden jitter or arm-specific regularization. The present worker's
-guarded real-data validation path remains an explicit implementation prerequisite;
+research-campaign eligibility guard remains an explicit implementation prerequisite;
 the training-only profile does not authorize loading validation records.
 
 Cross-backbone interpretation separates objective, capacity, training iterations,
@@ -186,9 +187,11 @@ Tail Share@20=1/3. These are fixture plumbing checks, not Steam recommendation
 results. The passing 120 s/1792 MiB gate does not establish Steam feasibility;
 no real training or validation run is part of this implementation milestone.
 
-Cost estimates below use only `results/ials_training_profile_dec12.json`, especially
+Historical cost estimates below use only `results/ials_training_profile_dec12.json`, especially
 benchmark.phase_seconds and resource_gate.parent_wall_seconds. They are arithmetic
-projections from one W0/rank16/two-iteration training profile, not new measurements:
+projections from one W0/rank16/two-iteration training profile, not new measurements.
+Validation/scoring was unmeasured when this table was written; the December 14
+section below now supplies that measurement and updated projections:
 
 | Component | Evidence or conditional projection |
 |---|---|
@@ -208,15 +211,186 @@ fixed-setting W0 validation smoke, excluded from selection. An observed timeout
 would stop work and require review of a uniformly applied plan. The full W0--W3
 campaign, other ranks and ten-iteration feasibility remain unexecuted.
 
-The future single smoke is prepared in configs/ials_validation_smoke.json:
+The subsequently authorized single smoke used configs/ials_validation_smoke.json:
 W0/rank16/regularization1/beta20/two iterations/seed0/mean_observed, full catalog,
 batch256, private aligned metrics, unchanged 120 s/1792 MiB and one-thread setup.
-It remains excluded from selection and has not been executed. Before a campaign,
+It completed on December 14, 2026 in results/ials_validation_smoke_W0.json and
+remains excluded from selection. Before a campaign,
 use measured real end-to-end loading, scoring, writing and fit times to review
 one identical resource budget and one common parameter grid for every W0--W3 arm.
 The earlier eight-configuration-per-arm grid is an unapproved ceiling, not a
 feasibility-verified commitment. Retain all failures and do not select a smaller
 rank, iteration budget or confidence policy from exploratory accuracy results.
+
+## December 14 equal-budget iALS design — PROPOSED
+
+**Not approved or executed.** The original dated schedule above records earlier
+intent, not completed daily experiments. The current next step is review of this
+design and a separately authorized resource checkpoint, not a campaign launch.
+The two-iteration smoke is valid feasibility evidence and is never a selectable
+candidate. Only its timing/memory/configuration evidence informed this proposal;
+its NDCG/Recall values were not used to choose parameters.
+
+### Exact candidate manifest and selection
+
+[configs/ials_equal_budget_proposed.json](../configs/ials_equal_budget_proposed.json)
+is the exact machine-readable design: status=PROPOSED, execution_authorized=false.
+It deliberately has primary_candidates instead of a top-level runs list; existing
+validation/benchmark configuration checks reject it before dataset access. It
+must not be passed to an experiment command or treated as execution approval.
+
+| Arm | Factors | Regularization | Beta | Fixed iterations | Search seed | Calibration | Eligible candidates if later approved |
+|---|---:|---|---|---:|---:|---|---:|
+| W0 | 16 | 0.1, 1.0 | 5, 20 | 10 | 0 | mean_observed | 4 |
+| W1 | 16 | 0.1, 1.0 | 5, 20 | 10 | 0 | mean_observed | 4 |
+| W2 | 16 | 0.1, 1.0 | 5, 20 | 10 | 0 | mean_observed | 4 |
+| W3 | 16 | 0.1, 1.0 | 5, 20 | 10 | 0 | mean_observed | 4 |
+
+All 16 rows explicitly declare tolerance=null, weight_scale=1, c_minutes=60,
+lambda=15 and epsilon=0.05. This removes rank32 from the earlier ceiling for
+resource reasons; ten iterations is a fixed budget, not demonstrated convergence.
+The order interleaves W0/W1/W2/W3 inside each regularization/beta block.
+
+Select within each arm by maximum **unrounded ownership validation NDCG@20**;
+exact ties retain smaller rank, larger regularization, then smaller beta. Rank
+is fixed here. Ranking score ties retain stable training-catalog order. Recall,
+coverage, Tail Share and RQ2 cannot break configuration ties opportunistically.
+
+Keep identical train/validation hashes, training maps, 50,000-user warm cohort,
+full 2,473-item training catalog, independent binary ownership masking, cold-item
+misses and K=10/20, batch256. All duration statistics and mean_owned confidence
+factors are training-only, including owned zero-weight edges. Keep original W1
+and missing-duration handling; no W1_CAL or implicit weight rescaling. Equal
+mean excess confidence does not equalize distributions or identify causality.
+RQ2 remains a separate W3-W2 relevant-target recall comparison on training-derived
+groups; reconcile the sparse denominator (516 targets, 273 distinct relevant
+games) and retain full-catalog ranking. Report all four parameter-matched W3-W2
+cells descriptively; do not select a cell by sparse recall. Ownership-selected
+arms may have different regularization/beta, so a comparison of those winners
+does not isolate shrinkage. Post-hoc engaged/disjoint-target analyses
+remain exploratory and cannot select the ownership winner.
+
+The **16 primary runs** exclude one proposed feasibility checkpoint. A separate
+fixed-setting none sensitivity adds four runs only if approved: all four arms at
+rank16/regularization1/beta20/ten iterations/seed0, with no sensitivity grid or
+primary winner selection. Later seeds1/2 repeat each seed0-selected primary
+configuration (eight additional runs only if approved). Thus the primary proposal
+is 16; checkpoint plus primary is 17; all conditional extensions would total 29.
+Neither the two-iteration smoke nor a future checkpoint may be reused as a
+selection-eligible primary result, even when parameters otherwise match.
+
+### Measured costs and conditional ten-iteration projection
+
+Sources are the committed results/ials_validation_smoke_W0.json and
+results/ials_training_profile_dec12.json. The design manifest records their Git
+blob SHA-256 values, avoiding checkout line-ending ambiguity. Relevant fields are
+benchmark.resource_gate, benchmark.phase_seconds and runs[0].timings_seconds.
+No ranking metric is used in the arithmetic below.
+
+| Quantity | Evidence | Status |
+|---|---:|---|
+| Two-iteration parent / worker wall time | 39.192622 / 36.172760 s | measured W0 validation smoke |
+| Load/check/binary matrix | 8.525842 s | measured |
+| Weight/matrix preparation | 0.355805 s | measured W0 only; W1-W3 unmeasured |
+| Fit | 13.074381 s | measured two iterations |
+| User / item updates | 6.920508 / 0.928606 s | measured total over two iterations |
+| Objective diagnostics | 5.033478 s | measured initial plus two post-update passes |
+| Scoring / evaluation excluding scoring | 0.215160 / 12.942929 s | measured full validation |
+| Initial aggregate/sidecar writing | 0.355388 s | measured; final metadata update excluded |
+| Peak working set / private commit | 692.10 / 750.46 MiB | measured W0 two iterations |
+| Available RAM at supervisor preflight | 20.919 GiB | measured launch condition, not a future guarantee |
+
+For the same rank/configuration, estimate one additional iteration by
+u=(user_updates+item_updates)/2 and o=objective_diagnostics/3. This gives
+u=3.924557 s and o=1.677826 s. Retaining the measured parent overhead:
+T10=39.192622+8*(u+o)=**84.011685 s**. Replacing u/o with the earlier, slower
+training-profile rates gives **99.062525 s**. These are two conditional point
+projections, not a confidence interval or an observed runtime range. The older
+88.95 s estimate covered training-only execution and omitted validation cost;
+it is not an independent ten-iteration validation measurement.
+
+If all arms took the projected W0 cost, 16 sequential primary fits would take
+about 22.4-26.4 minutes. This is conditional arithmetic, not a campaign forecast
+validated on W1-W3. Sixteen 120 s worker budgets sum to 32 minutes; preflight,
+orchestration, checks and termination overhead are additional, and any failure
+stops the incomplete campaign. Memory peaks are per run, not summed over 16 fits.
+
+The projections leave about 36.0 or 20.9 s below the 120 s cap. They assume fixed
+load/evaluation/output overhead and representative iteration rates. BLAS/cache,
+system load, confidence distributions and numerical behavior can change costs.
+W1 needs training-median/log preparation; W2 needs within-item percentiles; W3
+also needs global percentiles/shrinkage. None has a measured preparation/peak
+profile here. One W0 smoke does not certify all 16 candidates.
+
+At rank16 the measured factor storage is 19,436,800 bytes (18.54 MiB), independent
+of iteration count. A float64 256-by-2,473 score batch is 4.83 MiB. Ten iterations
+do not require five copies of the factor state; nevertheless future transient
+allocations and W1-W3 preprocessing peaks remain unmeasured. Observed W0 private
+commit headroom is 1,041.54 MiB below 1,792 MiB, not a guaranteed reserve. Avoid a
+dense user-item confidence matrix. Keep one worker and thread environment 1/1/1.
+
+### One future ten-iteration feasibility checkpoint
+
+Recommend exactly **one W3** feasibility run at rank16, regularization1, beta20,
+ten fixed iterations, seed0, mean_observed, unchanged weights, K=10/20, batch256,
+item_groups=true and private aligned metrics. The manifest contains its exact
+candidate. W3 is chosen before scores because its code includes the additional
+local/global percentile and shrinkage preparation; it is not proven to be the
+worst runtime or memory case. The existing ials_validation purpose can supervise
+this excluded feasibility fit, **after separate explicit authorization**.
+
+Require an unused aggregate/private destination, reviewed committed config/code,
+matching four input hashes/maps/cohort/policies, successful RAM preflight
+(>=3.5 GiB required, >=5 GiB preferred), 120 s/1792 MiB, one isolated worker and
+no automatic retry. Require completed/validation_result_valid=true,
+selection_eligible=false, all ten iterations, finite non-increasing objectives
+within the existing numerical tolerance, and verified private artifact hashes.
+Do not use its ranking metrics to revise the grid.
+
+For a conservative campaign-readiness recommendation, additionally require
+parent wall time <=100 s and both peak memory counters <=1,433.6 MiB (80% of the
+unchanged limit). These are proposed headroom checks, not relaxed guard limits.
+A hard failure or a headroom miss holds the campaign for review; do not launch
+another checkpoint, lower one arm's settings or increase limits automatically.
+Even a pass needs independent review and campaign authorization; every future
+candidate still gets its own fixed guard and the first failure stops the campaign.
+
+### Minimal future research-campaign capability — not implemented
+
+Current code cannot produce selection-eligible iALS runs: benchmark.py forces
+selection_eligible=false and validation.py accepts only the ials_validation
+capability. The Turbo-CF sweep is not an iALS campaign entry point: its helper
+does not request an iALS purpose and execute_bounded has a 15-run ceiling.
+Do not rename existing smoke output, edit eligibility by hand or split the
+16 candidates into unchecked sweep calls.
+
+- Extend the existing benchmark supervisor/worker with a distinct mutually
+  exclusive ials_research_validation purpose. Bind approval to the reviewed
+  approved-manifest hash, exact candidate membership/config hash, actual worker
+  and live supervisor PIDs, purpose, limits and successful preflight.
+- Extend the private single-use validation capability to preserve/verify that
+  purpose and manifest identity. Reuse the loader, confidence construction,
+  evaluator and private writer; no public skip-guard flag or second evaluator.
+- Only the parent may set selection_eligible=true after a successful resource
+  gate and approved-member/provenance checks. Proposed manifests, feasibility or
+  training tickets, changed configs, failed/pending records and orphan sidecars
+  remain ineligible. Runtime bound checks are safeguards, not an OS allocation quota.
+- Reuse existing sequential checkpoint/fingerprint/private-hash checks for exactly
+  the approved 16 members, one process per member. Keep the existing Turbo-CF
+  defaults/15-run boundary separate; do not globally raise them or inherit its
+  4096-MiB helper default. Compare input/source/environment/mapping/cohort and
+  evaluation identity before admitting each completed result; stop on first failure.
+- Before real execution, synthetic tests must reject cross-purpose tickets,
+  unapproved/changed manifests, nonmembers, PID/config/limit/preflight mismatches,
+  direct bypass, failures/timeouts/memory breaches and orphan artifacts. Trace
+  actual fixture opens (train/valid permitted, test forbidden), verify ownership
+  mask/full-catalog metrics and prove parent-only eligibility promotion.
+
+Implement/review that narrow extension separately, then freeze the approved
+manifest and source revision. Its testable targets are benchmark.py, the scoped
+capability in validation.py, bounded sweep orchestration and corresponding guard
+tests. No model mathematics or submitted manuscript change is needed. This
+design does not authorize implementation, a checkpoint, campaign or held-out access.
 
 ## December 23 read-only demo scope (not implemented)
 

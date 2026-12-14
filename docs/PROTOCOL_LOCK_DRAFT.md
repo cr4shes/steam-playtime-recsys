@@ -51,20 +51,32 @@ Exclude/report cold users in every estimand. Do not hardcode validation's
   Shuffles are assignment negative controls, not proposed recommenders or formal
   permutation tests. Deterministic Turbo-CF has no training-seed variation;
   bootstrap seeds are distinct from control permutation seeds.
-- Proposal iALS has a toy-tested direct solver and one passing guarded full-training
-  W0 profile and a synthetic-tested guarded validation path; real binary/log/W0-W3
-  validation experiments remain missing. The policy
+- Proposal iALS has a toy-tested direct solver, one passing guarded full-training
+  W0 profile and one passing two-iteration real W0 validation feasibility smoke
+  (results/ials_validation_smoke_W0.json, actual execution December 14, 2026).
+  The smoke is selection_eligible=false; controlled W0-W3 comparisons remain
+  unexecuted. Its NDCG/Recall values do not inform the proposed grid. The policy
   was declared December 11, 2026 at 14:06:32 UTC, under the December 12 milestone label. It sets
   mean_observed as primary: c_ui=1+beta*w_ui/mean_owned_training(w), including
   owned zero weights. none is a separate fixed-setting sensitivity, not an outcome-
   selected replacement. iALS rejects weight_scale!=1 and W1_CAL before data access.
   Raw/effective confidence summaries are retained; equal mean excess does not
   equalize distributions or identify causality. All four arms use the same rank,
-  beta, regularization, iterations and validation-selection budget. Three seeds
-  (proposed0/1/2) require independent arithmetic
-  tests, a representative resource profile and equal predeclared validation
-  budgets. Factors, regularization, beta, iterations/solver/stopping rule remain
-  **unlocked**. Complete them or obtain explicit scope revision; do not call
+  beta, regularization, iterations and validation-selection budget. The December 14
+  [proposed manifest](../configs/ials_equal_budget_proposed.json) narrows the earlier
+  ceiling to rank16, regularization {0.1,1.0}, beta {5,20}, ten fixed iterations,
+  seed0: four candidates per arm, 16 primary runs. It is **PROPOSED, not approved
+  or executed**. Select unrounded ownership validation NDCG@20; exact ties retain
+  smaller rank, larger regularization, then smaller beta. A separate proposed
+  W3 ten-iteration feasibility checkpoint remains excluded; its resource/headroom
+  gate and the required future campaign capability are in the
+  [research plan](RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed).
+  Seeds1/2 for selected configurations and the four fixed-setting none sensitivity
+  runs remain conditional additions, not extra primary search. Current feasibility
+  capabilities cannot authorize selection; an approved-manifest-bound distinct
+  research purpose and synthetic failure-path review are still prerequisites.
+  Factors, regularization, beta, iterations/solver/stopping rule therefore remain
+  **unlocked**. Complete review or obtain explicit scope revision; do not call
   this draft a complete project-wide final lock while they are unresolved.
 - Preserve train-only item/user maps, duration statistics, weights and graph
   normalization for first final evaluation. No train+validation refit without a

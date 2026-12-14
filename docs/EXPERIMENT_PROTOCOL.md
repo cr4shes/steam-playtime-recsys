@@ -208,9 +208,61 @@ Every current guarded validation run has selection_eligible=false.
 
 configs/ials_guarded_toy.json is the synthetic verification case. The prepared
 configs/ials_validation_smoke.json is W0/rank16/regularization1/beta20/two fixed
-iterations/seed0/mean_observed, K=10/20, batch256. It has not accessed real data.
-Its eventual single run is feasibility evidence, not a candidate in the primary
-selection grid. No real-data run is authorized by documenting this configuration.
+iterations/seed0/mean_observed, K=10/20, batch256. Its separately authorized real
+validation run completed on December 14, 2026 and is preserved in
+results/ials_validation_smoke_W0.json. It remains selection_eligible=false.
+The smoke's NDCG/Recall values are not used to choose this comparison design.
+No additional real-data run is authorized by documenting a configuration.
+
+### December 14 equal-budget design — PROPOSED, not approved or executed
+
+The exact non-executable manifest is
+[configs/ials_equal_budget_proposed.json](../configs/ials_equal_budget_proposed.json).
+It proposes W0/W1/W2/W3, rank16, regularization {0.1,1.0}, beta {5,20}, ten fixed
+iterations (tolerance=null), seed0 and mean_observed: four candidates per arm,
+16 primary runs. This narrows the earlier conditional rank16/32 ceiling using
+resource evidence only. It does not constitute a final protocol lock.
+
+Within each arm maximize the **unrounded ownership validation macro NDCG@20**.
+Preserve exact-tie precedence: smaller rank, larger regularization, smaller beta.
+Rank is constant in this proposal. Recall, coverage, Tail Share and sparse-group
+results cannot replace the primary selection criterion. Score ties still use
+stable training-catalog order. A failed or incomplete grid cannot support a
+four-arm winner table; preserve failures and review a uniform revision first.
+
+The original W definitions are fixed at c_minutes=60, lambda=15, epsilon=0.05,
+weight_scale=1. Owned W1 zeros retain preference 1 and confidence 1. All confidence
+means include every owned training edge, including zero-weight and declared
+missing-duration weights. Store calibration factors and raw/effective confidence
+summaries. Equal mean excess confidence does not equalize distributions or
+isolate a causal effect of weighting shape.
+
+Use identical train/validation inputs, first-occurrence training maps, warm-user
+cohort, binary ownership relevance/masking, full training catalog, K=10/20,
+batch256, cold-target misses and private aligned outputs. RQ2 remains separate
+W3-W2 sparse relevant-target Recall@20 (n<30 observed training durations); all
+groups rank the same catalog. Report the four parameter-matched W3-W2 cells
+without selecting a sparse-recall winner; ownership-selected arms may differ in
+regularization/beta and do not isolate shrinkage. Engagement/disjoint-target analyses remain post-hoc
+exploratory and cannot select a primary winner. No test access is authorized.
+
+Raw confidence (none) remains a separate proposed fixed-setting sensitivity:
+four arms, rank16/regularization1/beta20/ten iterations/seed0. It adds no primary
+search budget and cannot replace mean_observed after seeing validation scores.
+Seeds1/2 for each seed0-selected configuration are a separate conditional eight
+fits; report every seed, without selecting the best seed.
+
+The current ials_validation capability is feasibility-only, including a future
+ten-iteration checkpoint. **It cannot make selection-eligible campaign results.**
+A minimal future extension must bind a distinct ials_research_validation purpose
+to an explicitly approved manifest hash and candidate membership, in addition
+to the existing live PIDs, raw config hash, limits and RAM preflight. Only the
+supervisor may promote a successful approved member to selection_eligible=true.
+Proposed manifests, training/feasibility approvals, failures and orphan sidecars
+must never authorize that promotion. No public bypass flag or second evaluator
+is proposed. This mode is not implemented by the present design-only work.
+The [research plan](RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed)
+contains measured/extrapolated costs, the checkpoint and implementation review gates.
 
 From committed training counts (149,377 users, 2,473 games, 3,608,947 edges):
 a forbidden dense float64 confidence array needs 2,818.37 MiB; rank-16/32 factors
