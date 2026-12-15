@@ -54,8 +54,11 @@ Exclude/report cold users in every estimand. Do not hardcode validation's
 - Proposal iALS has a toy-tested direct solver, one passing guarded full-training
   W0 profile and one passing two-iteration real W0 validation feasibility smoke
   (results/ials_validation_smoke_W0.json, actual execution December 14, 2026).
-  The smoke is selection_eligible=false; controlled W0-W3 comparisons remain
-  unexecuted. Its NDCG/Recall values do not inform the proposed grid. The policy
+  A separate ten-iteration W3 checkpoint also completed; its 102.2308988 s parent
+  time missed the original 100 s readiness target, so readiness remains NO-GO.
+  Both feasibility records are selection_eligible=false; controlled W0-W3
+  comparisons remain unexecuted. Their ranking metrics do not inform the grid.
+  The policy
   was declared December 11, 2026 at 14:06:32 UTC, under the December 12 milestone label. It sets
   mean_observed as primary: c_ui=1+beta*w_ui/mean_owned_training(w), including
   owned zero weights. none is a separate fixed-setting sensitivity, not an outcome-
@@ -68,9 +71,12 @@ Exclude/report cold users in every estimand. Do not hardcode validation's
   seed0: four candidates per arm, 16 primary runs. It is **PROPOSED, not approved
   or executed**. Select unrounded ownership validation NDCG@20; exact ties retain
   smaller rank, larger regularization, then smaller beta. A separate proposed
-  W3 ten-iteration feasibility checkpoint remains excluded; its resource/headroom
-  gate and the required future campaign capability are in the
+  W3 ten-iteration feasibility checkpoint remains excluded; its original
+  resource/headroom gate and the required future campaign capability are in the
   [research plan](RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed).
+  The December 15 [resource-policy decision](IALS_CAMPAIGN_DECISION.md) recommends
+  a prospective uniform 150/120 s policy for review only; it does not revise the
+  original failure, executable caps, manifest or final protocol lock.
   Seeds1/2 for selected configurations and the four fixed-setting none sensitivity
   runs remain conditional additions, not extra primary search. Current feasibility
   capabilities cannot authorize selection; an approved-manifest-bound distinct

@@ -329,68 +329,54 @@ allocations and W1-W3 preprocessing peaks remain unmeasured. Observed W0 private
 commit headroom is 1,041.54 MiB below 1,792 MiB, not a guaranteed reserve. Avoid a
 dense user-item confidence matrix. Keep one worker and thread environment 1/1/1.
 
-### One future ten-iteration feasibility checkpoint
+### Predeclared ten-iteration feasibility checkpoint — completed December 14
 
-Recommend exactly **one W3** feasibility run at rank16, regularization1, beta20,
+The predeclared checkpoint was exactly **one W3** feasibility run at rank16, regularization1, beta20,
 ten fixed iterations, seed0, mean_observed, unchanged weights, K=10/20, batch256,
 item_groups=true and private aligned metrics. The manifest contains its exact
-candidate. W3 is chosen before scores because its code includes the additional
+candidate. W3 was chosen before scores because its code includes the additional
 local/global percentile and shrinkage preparation; it is not proven to be the
-worst runtime or memory case. The existing ials_validation purpose can supervise
-this excluded feasibility fit, **after separate explicit authorization**.
+worst runtime or memory case. The existing ials_validation purpose supervised
+that excluded fit after separate explicit authorization. Its committed record is
+[results/ials_W3_ten_iteration_feasibility.json](../results/ials_W3_ten_iteration_feasibility.json).
+The hard guard passed; parent wall time 102.2308988 s exceeded the original 100 s
+readiness target. **Readiness remains NO-GO**; selection_eligible=false. The original
+thresholds below and manifest remain unchanged. No rerun is authorized.
+The [December 15 decision record](IALS_CAMPAIGN_DECISION.md) compares prospective
+resource alternatives and specifies the future campaign capability/tests.
 
-Require an unused aggregate/private destination, reviewed committed config/code,
+The original checkpoint rules required an unused aggregate/private destination,
+reviewed committed config/code,
 matching four input hashes/maps/cohort/policies, successful RAM preflight
 (>=3.5 GiB required, >=5 GiB preferred), 120 s/1792 MiB, one isolated worker and
-no automatic retry. Require completed/validation_result_valid=true,
+no automatic retry. They required completed/validation_result_valid=true,
 selection_eligible=false, all ten iterations, finite non-increasing objectives
 within the existing numerical tolerance, and verified private artifact hashes.
 Do not use its ranking metrics to revise the grid.
 
-For a conservative campaign-readiness recommendation, additionally require
-parent wall time <=100 s and both peak memory counters <=1,433.6 MiB (80% of the
-unchanged limit). These are proposed headroom checks, not relaxed guard limits.
-A hard failure or a headroom miss holds the campaign for review; do not launch
+The original checkpoint's approved readiness rule additionally required parent
+wall time <=100 s and both peak memory counters <=1,433.6 MiB (80% of the unchanged
+hard limit). That rule was applied and the time condition failed. It has not been
+relaxed or replaced for this historical run. A hard failure or a headroom miss
+holds the campaign for review; do not launch
 another checkpoint, lower one arm's settings or increase limits automatically.
 Even a pass needs independent review and campaign authorization; every future
 candidate still gets its own fixed guard and the first failure stops the campaign.
 
 ### Minimal future research-campaign capability — not implemented
 
-Current code cannot produce selection-eligible iALS runs: benchmark.py forces
-selection_eligible=false and validation.py accepts only the ials_validation
-capability. The Turbo-CF sweep is not an iALS campaign entry point: its helper
-does not request an iALS purpose and execute_bounded has a 15-run ceiling.
-Do not rename existing smoke output, edit eligibility by hand or split the
-16 candidates into unchecked sweep calls.
+The December 14 design required a distinct approved-manifest-bound research
+purpose; that prerequisite remains unresolved. The authoritative narrowed design,
+resource alternatives, source review units and synthetic acceptance tests are now
+in [IALS_CAMPAIGN_DECISION.md](IALS_CAMPAIGN_DECISION.md). Current benchmark and
+scoped capability remain feasibility-only, capped at 120 s/1792 MiB, with
+selection_eligible=false. The Turbo-CF sweep's 15-member boundary and 4096-MiB
+helper default cannot be used for an unchecked 16-member iALS campaign.
 
-- Extend the existing benchmark supervisor/worker with a distinct mutually
-  exclusive ials_research_validation purpose. Bind approval to the reviewed
-  approved-manifest hash, exact candidate membership/config hash, actual worker
-  and live supervisor PIDs, purpose, limits and successful preflight.
-- Extend the private single-use validation capability to preserve/verify that
-  purpose and manifest identity. Reuse the loader, confidence construction,
-  evaluator and private writer; no public skip-guard flag or second evaluator.
-- Only the parent may set selection_eligible=true after a successful resource
-  gate and approved-member/provenance checks. Proposed manifests, feasibility or
-  training tickets, changed configs, failed/pending records and orphan sidecars
-  remain ineligible. Runtime bound checks are safeguards, not an OS allocation quota.
-- Reuse existing sequential checkpoint/fingerprint/private-hash checks for exactly
-  the approved 16 members, one process per member. Keep the existing Turbo-CF
-  defaults/15-run boundary separate; do not globally raise them or inherit its
-  4096-MiB helper default. Compare input/source/environment/mapping/cohort and
-  evaluation identity before admitting each completed result; stop on first failure.
-- Before real execution, synthetic tests must reject cross-purpose tickets,
-  unapproved/changed manifests, nonmembers, PID/config/limit/preflight mismatches,
-  direct bypass, failures/timeouts/memory breaches and orphan artifacts. Trace
-  actual fixture opens (train/valid permitted, test forbidden), verify ownership
-  mask/full-catalog metrics and prove parent-only eligibility promotion.
-
-Implement/review that narrow extension separately, then freeze the approved
-manifest and source revision. Its testable targets are benchmark.py, the scoped
-capability in validation.py, bounded sweep orchestration and corresponding guard
-tests. No model mathematics or submitted manuscript change is needed. This
-design does not authorize implementation, a checkpoint, campaign or held-out access.
+The prospective 150 s hard/120 s readiness recommendation is unapproved and
+unimplemented. It does not retroactively change W3 readiness or approve any grid,
+rerun, source change or held-out access. Preserve the 16 proposed candidates,
+confidence policy and primary selection/tie rules while reviewing that decision.
 
 ## December 23 read-only demo scope (not implemented)
 

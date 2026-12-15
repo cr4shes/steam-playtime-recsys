@@ -252,8 +252,8 @@ search budget and cannot replace mean_observed after seeing validation scores.
 Seeds1/2 for each seed0-selected configuration are a separate conditional eight
 fits; report every seed, without selecting the best seed.
 
-The current ials_validation capability is feasibility-only, including a future
-ten-iteration checkpoint. **It cannot make selection-eligible campaign results.**
+The current ials_validation capability is feasibility-only, including the
+completed ten-iteration W3 checkpoint. **It cannot make selection-eligible campaign results.**
 A minimal future extension must bind a distinct ials_research_validation purpose
 to an explicitly approved manifest hash and candidate membership, in addition
 to the existing live PIDs, raw config hash, limits and RAM preflight. Only the
@@ -263,6 +263,19 @@ must never authorize that promotion. No public bypass flag or second evaluator
 is proposed. This mode is not implemented by the present design-only work.
 The [research plan](RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed)
 contains measured/extrapolated costs, the checkpoint and implementation review gates.
+
+### December 15 resource-policy review — prospective, unapproved
+
+The committed W3 checkpoint in results/ials_W3_ten_iteration_feasibility.json
+completed under 120 s/1792 MiB but took 102.2308988 s against its original 100 s
+readiness threshold. Its readiness remains **NO-GO** and selection_eligible=false.
+The [decision record](IALS_CAMPAIGN_DECISION.md) compares a prospective uniform
+150 s hard/120 s readiness campaign policy, unchanged 120/100 with verified
+diagnostic optimization, and a uniformly smaller iteration budget as last resort.
+It recommends the first for independent approval, without adopting it. Existing
+caps, eleven objective diagnostics, W definitions, evaluation and the PROPOSED
+execution_authorized=false 16-candidate manifest remain unchanged. This task
+implements no campaign mode and authorizes no rerun, campaign or test access.
 
 From committed training counts (149,377 users, 2,473 games, 3,608,947 edges):
 a forbidden dense float64 confidence array needs 2,818.37 MiB; rank-16/32 factors

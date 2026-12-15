@@ -50,7 +50,7 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
 | Paired analysis, RQ2, W2_SHUF and W1_EPS | matched second-order validation evidence; exploratory intervals/tests and private target alignment |
 | Matched alpha and W3 lambda sensitivity | bounded grids completed; verified reuse, negative outcomes and two scientific figures |
-| iALS baseline and second-backbone check | toy-tested direct solver; guarded W0 training profile and two-iteration validation feasibility smoke passed; equal-budget comparison proposed, not approved/executed |
+| iALS baseline and second-backbone check | W0/W3 feasibility records preserved; W3 completed but missed runtime headroom; campaign remains NO-GO pending policy/guard review |
 | Sensitivity analyses, significance tests, demo | planned |
 
 ## Data
@@ -198,12 +198,17 @@ The authorized Steam W0 smoke completed on December 14, 2026; its original
 configuration is `configs/ials_validation_smoke.json` and its public record is
 [`results/ials_validation_smoke_W0.json`](results/ials_validation_smoke_W0.json).
 Its two-iteration metrics remain excluded from model selection.
+The [ten-iteration W3 checkpoint](results/ials_W3_ten_iteration_feasibility.json)
+also completed, but its 102.2309 s parent time missed the original 100 s readiness
+target. That readiness failure remains **NO-GO**, with selection_eligible=false.
 [`configs/ials_equal_budget_proposed.json`](configs/ials_equal_budget_proposed.json)
 is a **PROPOSED, non-executable design manifest**, not execution approval.
 The [research plan](docs/RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed)
-defines the 16-candidate grid, resource projections and a separate future
-ten-iteration feasibility checkpoint. A reviewed research-campaign guard purpose
-is still required for selection-eligible runs. No campaign has been executed.
+defines the unchanged 16-candidate grid. The
+[resource-policy decision and campaign design](docs/IALS_CAMPAIGN_DECISION.md)
+compares prospective alternatives; its 150/120-second recommendation is not
+approved or implemented. A reviewed research-campaign guard purpose is still
+required for selection-eligible runs. No campaign has been executed.
 
 ## Repository layout
 
