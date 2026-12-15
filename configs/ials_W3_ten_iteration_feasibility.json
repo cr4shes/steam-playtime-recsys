@@ -1,0 +1,32 @@
+{
+  "data_dir": "../data/raw/cpgrec_steam",
+  "evaluation": {
+    "k_values": [
+      10,
+      20
+    ],
+    "batch_size": 256,
+    "save_per_user": true,
+    "item_groups": true,
+    "save_targets": false,
+    "tail_share": true
+  },
+  "runs": [
+    {
+      "id": "ials_W3_ten_iteration_feasibility",
+      "model": "ials",
+      "weight": "W3",
+      "factors": 16,
+      "regularization": 1.0,
+      "beta": 20,
+      "iterations": 10,
+      "seed": 0,
+      "tolerance": null,
+      "confidence_calibration": "mean_observed",
+      "weight_scale": 1.0,
+      "c_minutes": 60.0,
+      "lambda": 15.0,
+      "epsilon": 0.05
+    }
+  ]
+}
