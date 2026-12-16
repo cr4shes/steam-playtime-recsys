@@ -204,7 +204,7 @@ checks. A breach/nonzero exit moves any returned runs to rejected_worker_results
 no successful runs remain. Exit zero with missing output also fails closed.
 Incomplete files remain failure diagnostics. Ignored sidecars from failed runs
 may remain for diagnosis and must not be paired as successful results.
-Every current guarded validation run has selection_eligible=false.
+Both legacy feasibility purposes retain selection_eligible=false.
 
 configs/ials_guarded_toy.json is the synthetic verification case. The prepared
 configs/ials_validation_smoke.json is W0/rank16/regularization1/beta20/two fixed
@@ -252,15 +252,16 @@ search budget and cannot replace mean_observed after seeing validation scores.
 Seeds1/2 for each seed0-selected configuration are a separate conditional eight
 fits; report every seed, without selecting the best seed.
 
-The current ials_validation capability is feasibility-only, including the
+The ials_validation capability is feasibility-only, including the
 completed ten-iteration W3 checkpoint. **It cannot make selection-eligible campaign results.**
-A minimal future extension must bind a distinct ials_research_validation purpose
+The separate ials_research_validation implementation binds its purpose
 to an explicitly approved manifest hash and candidate membership, in addition
 to the existing live PIDs, raw config hash, limits and RAM preflight. Only the
 supervisor may promote a successful approved member to selection_eligible=true.
 Proposed manifests, training/feasibility approvals, failures and orphan sidecars
 must never authorize that promotion. No public bypass flag or second evaluator
-is proposed. This mode is not implemented by the present design-only work.
+is provided. Its December 16 implementation is tested only on synthetic fixtures;
+no real approved manifest or execution scope exists in the repository.
 The [research plan](RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed)
 contains measured/extrapolated costs, the checkpoint and implementation review gates.
 
@@ -276,6 +277,32 @@ It recommends the first for independent approval, without adopting it. Existing
 caps, eleven objective diagnostics, W definitions, evaluation and the PROPOSED
 execution_authorized=false 16-candidate manifest remain unchanged. This task
 implements no campaign mode and authorizes no rerun, campaign or test access.
+
+### December 16 implementation — synthetic acceptance only
+
+The 150 s hard/120 s readiness policy is accepted for implementing and testing
+ials_research_validation only. Its memory hard/readiness limits are
+1792/1433.6 MiB for both worker peak counters. training_only and ials_validation
+stay at <=120 s/1792 MiB and never grant selection eligibility. The historical
+W3 readiness remains NO-GO against its original 100 s target.
+
+research.py verifies the approved manifest's raw SHA and a separate private
+execution-scope file's raw SHA, explicit authorization, all 16 original candidates,
+source/environment/input identities and pinned public/private destinations.
+PID/supervisor/purpose/config/resource/preflight-bound startup and the scoped
+single-use validation capability are reused. Loaded mapping/data/evaluation
+provenance is checked before fitting, and cohort/private metrics before admission.
+Only the parent may promote a member after hard/resource/readiness/provenance
+gates; even valid readiness misses remain ineligible and stop the serial registry.
+Complete registry re-verification is required before ownership NDCG selection.
+
+Research parent_wall_seconds includes worker supervision and parent admission
+checks; the separate components are recorded. Preflight precedes this timer and
+final metadata-only writing follows it. Legacy timing definitions are preserved.
+Monitoring remains a sampled worker-process safeguard, not an OS allocation quota.
+See [the implementation contract](IALS_CAMPAIGN_DECISION.md#december-16-implementation-contract--synthetic-only)
+for schema and review prerequisites. No real campaign, rerun or held-out access
+is authorized by this implementation; the PROPOSED manifest remains unchanged.
 
 From committed training counts (149,377 users, 2,473 games, 3,608,947 edges):
 a forbidden dense float64 confidence array needs 2,818.37 MiB; rank-16/32 factors

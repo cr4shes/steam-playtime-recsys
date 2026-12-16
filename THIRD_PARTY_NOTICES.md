@@ -29,3 +29,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## IEEEtran conference template — LPPL 1.3
+
+`report/IEEEtran.cls` (1.8b) and `report/IEEEtran.bst` (1.14) are unmodified
+upstream template files. Their copyright and LaTeX Project Public License 1.3
+notices remain in the files. Source archive, retrieval provenance and byte hashes
+are recorded in `report/template_provenance.json`; the package is distributed by
+[CTAN](https://ctan.org/pkg/ieeetran). This is a general IEEE conference template,
+not verification of a course-specific template or IEEE endorsement of the paper.
+
+## Scientific references and separately installed dependencies
+
+CPGRec supplies the external Steam data source; SCGRec motivates within-game
+percentiles; Hu, Koren and Volinsky define the implicit-feedback ALS objective.
+The manuscript's `report/references.bib` retains the bibliographic references.
+Citation is not a grant to redistribute another project's code or data.
+
+NumPy, SciPy, pandas and Matplotlib, plus the development dependencies pinned in
+`requirements-lock.txt`, are installed separately. They retain their own license
+and bundled-component notices; this source repository does not vendor their
+distributions. Consult those notices when redistributing an installed environment.
+
+## Scope of these notices
+
+No license for this project's original code or for the external Steam dataset
+is granted by this document. The author must separately decide the project license;
+dataset redistribution rights remain to be verified. AI-assistance provenance is
+retained in the README, manuscript acknowledgment and historical records.

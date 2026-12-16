@@ -1,5 +1,10 @@
 # iALS campaign resource-policy decision and authorization design
 
+> December 16 update: the 150/120 policy is accepted for implementation and
+> synthetic testing of a separate research purpose. The original December 15
+> decision below is retained as dated context. The implementation contract at the
+> end records what now exists; no real campaign or approved manifest is created.
+
 Status: **PROPOSED recommendation; not approved or implemented.** Review date:
 December 15, 2026. Baseline HEAD: ac3140b0640d46fa32985e1b790cb74c80b6d42a.
 No experiment, rerun, candidate selection or held-out access is authorized here.
@@ -217,3 +222,91 @@ item strength differ even after equal mean excess confidence. Objective magnitud
 across different confidence matrices are not ranking-quality comparisons.
 Validation-selected conclusions remain exploratory; H1 ownership, separate RQ2
 and the unapproved final protocol/test-isolation requirements are unchanged.
+
+## December 16 implementation contract — synthetic only
+
+Implementation is ready for independent code review, not real execution approval.
+The original PROPOSED manifest, candidate combinations, calibration, ten fixed
+iterations, ownership selection/tie rules and W3 NO-GO remain unchanged.
+No live Steam approval/scope record is generated. All test approvals identify
+synthetic_fixture and the exact existing tests/fixtures path/content.
+
+### Narrow source boundaries
+
+- research.py: pinned manifest/scope parsing, scientific membership, source/input/
+  environment checks, loaded-data/mapping fingerprints, private-artifact admission
+  and resource/readiness outcome verification. It contains no solver or evaluator.
+- benchmark.py: the existing supervisor has a mutually exclusive
+  --ials-research-validation route. It passes exact approval identities to its one
+  isolated worker and checks parent-only eligibility. Legacy purposes retain their
+  previous caps and forced selection exclusion.
+- validation.py: the existing single-use private capability now has separate
+  feasibility and research issuers. Research rechecks a live supervisor, exact
+  config and approval identities before the canonical loader, verifies loaded
+  provenance before ALS, then reuses the original evaluator and writer.
+- sweep.py: execute_research reuses sequential atomic checkpointing and stops on
+  the first failed admission. select_research independently verifies all 16 exact
+  approved members/public/private hashes before producing a winner table. Existing
+  Turbo-CF limits and its helper defaults remain unchanged.
+
+### Approval schema and four distinct digests
+
+A future independently reviewed manifest needs schema_version=1,
+status=APPROVED, execution_authorized=true, purpose=ials_research_validation,
+safe campaign_id, dataset_class, configuration_base, the 16 full candidates,
+the exact research policy and provenance. dataset_class is synthetic_fixture or
+cpgrec_train_valid; real approval additionally requires an identified reviewed
+Git revision. Synthetic grants cannot resolve to another dataset even if its
+bytes are copied. All four exact fixture fingerprints are retained.
+
+configuration_base contains data_dir and the original full evaluation settings.
+provenance freezes input_files, source_sha256, environment, data, mapping,
+evaluation, item_group_definition, tail_definition, code_head and cohort. Mean
+calibration still includes every owned training edge, including zero weights.
+The original W0-W3 weight definitions and numerical ALS objective are unchanged.
+
+The separate private execution scope needs safe scope_id, purpose, explicit
+execution_authorized=true, manifest_sha256, dataset_class, the ordered exact
+candidate_ids, registry_file and private_directory. Both output fields must be
+absolute paths, so relocating the scope file cannot change their meaning. The
+scope is outside Git or in an
+ignored private directory. It pins the exact registry and deterministic member
+output/private paths; a fresh path cannot silently reuse the same scope. Existing
+files cause refusal, and no automatic retry exists.
+
+The CLI requires --approved-manifest plus --manifest-sha256 and --execution-scope
+plus --scope-sha256 for an individual research member. The serial route uses
+--research-manifest and additionally requires --execute. The schema booleans and
+run IDs cannot independently authorize execution. Hashes must be independently
+reviewed/pinned; deliberately forging every local control file is outside this
+misuse-protection contract.
+
+Keep these digests distinct: manifest raw bytes, private scope raw bytes, actual
+execution-config raw bytes and existing normalized portable public configuration.
+Startup tickets bind both approval digests/member identity, actual worker/live
+supervisor PIDs, exact purpose, config digest, 150 s/1792 MiB and RAM preflight.
+The worker's initially pending result is never selectable. Parent checks then
+produce orthogonal hard-resource, provenance and readiness outcomes. A completed
+valid soft-readiness miss remains preserved/ineligible and stops the registry.
+Nonfinite/malformed worker output is retained as ignored .partial diagnosis and
+cannot leave a misleading successful public record.
+
+Research wall time includes worker supervision plus parent admission checks;
+both components are recorded. Preflight is before the timer and final metadata
+writing after it. This does not redefine historical feasibility timing. Worker
+peak monitoring remains sampled, not a hard OS quota or total-machine memory cap.
+
+### Synthetic verification and remaining execution gate
+
+tests/test_research_campaign.py exercises fixture-bound approvals, mutation and
+cross-purpose rejection, single-use capabilities, process/resource mocks,
+parent-only eligibility, readiness/hard-limit boundaries, nonfinite/missing/
+malformed/private-corrupt artifacts, actual train/valid file-open tracing and
+complete versus interrupted 16-member registries. No real dataset is opened.
+
+Before freezing a real APPROVED manifest: independently review/commit the exact
+implementation, verify the source revision/hashes and numerical environment,
+reconcile the four committed train/valid input identities, maps/cohort/groups/tail
+and full expanded configurations, and review the private output namespace. Only
+then can a separately hash-pinned manifest/scope be approved and real execution
+explicitly authorized. Dates and passing synthetic tests grant no data access.

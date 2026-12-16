@@ -11,6 +11,16 @@ Public Steam files released with CPGRec (WWW 2024), `steam_data/` folder of
 `data/raw/cpgrec_steam/` (ignored by git). File sizes and SHA-256 hashes are listed in
 `reports/data_audit.md`, so anyone can check they have the same files.
 
+### Access and redistribution
+
+The upstream root documentation does not establish a verified license permitting
+redistribution of the Steam files. Public access alone is not a redistribution
+grant. This repository distributes synthetic fixtures and aggregate evidence;
+raw files and individual-level derivatives must remain private until their rights
+and privacy implications are resolved. Dataset hashes identify inputs without
+granting permission to copy them. The optional downloader is not required for
+synthetic tests or aggregate-only report reproduction.
+
 ## Raw format
 
 | file | one line per user |

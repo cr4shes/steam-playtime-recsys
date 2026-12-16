@@ -80,7 +80,11 @@ Exclude/report cold users in every estimand. Do not hardcode validation's
   Seeds1/2 for selected configurations and the four fixed-setting none sensitivity
   runs remain conditional additions, not extra primary search. Current feasibility
   capabilities cannot authorize selection; an approved-manifest-bound distinct
-  research purpose and synthetic failure-path review are still prerequisites.
+  research purpose has now been implemented for synthetic testing only. Separate
+  independent code review, a frozen APPROVED manifest and explicit private scope
+  authorization are still prerequisites. The December 16 implementation policy
+  is uniform 150 s hard/120 s readiness, 1792/1433.6 MiB worker peaks, one worker
+  and one numerical thread; it does not alter the original 120/100 W3 failure.
   Factors, regularization, beta, iterations/solver/stopping rule therefore remain
   **unlocked**. Complete review or obtain explicit scope revision; do not call
   this draft a complete project-wide final lock while they are unresolved.

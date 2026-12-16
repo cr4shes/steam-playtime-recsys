@@ -101,7 +101,8 @@ def _configuration_digest(config):
 
 
 @contextmanager
-def _guarded_ials_validation(config_path, approval, *, supervisor_check):
+def _issue_ials_execution(config_path, approval, *, supervisor_check,
+                          purpose='ials_validation', research_approval=None):
     """Issue one opaque, process/config-bound capability after supervisor approval.
 
     Internal worker API, not a public real-data bypass or an adversarial sandbox.
@@ -109,7 +110,10 @@ def _guarded_ials_validation(config_path, approval, *, supervisor_check):
     """
     config_path = Path(config_path).resolve()
     raw_config = config_path.read_bytes()
-    if (not isinstance(approval, dict) or approval.get('purpose') != 'ials_validation'
+    research=purpose=='ials_research_validation'
+    if purpose not in ('ials_validation','ials_research_validation'):
+        raise ValueError('Invalid validation guard purpose')
+    if (not isinstance(approval, dict) or approval.get('purpose') != purpose
             or approval.get('worker_pid') != os.getpid()
             or approval.get('config_sha256') != hashlib.sha256(raw_config).hexdigest()):
         raise ValueError('Invalid validation guard capability approval')
@@ -120,7 +124,7 @@ def _guarded_ials_validation(config_path, approval, *, supervisor_check):
     if (not isinstance(preflight, dict) or preflight.get('passed') is not True
             or not isinstance(supervisor, int) or isinstance(supervisor, bool)
             or not 0 < supervisor <= 2**32-1 or supervisor == os.getpid()
-            or not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or not 0 < timeout <= 120
+            or not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or not 0 < timeout <= (150 if research else 120)
             or not isinstance(ceiling, (int, float)) or isinstance(ceiling, bool) or not 0 < ceiling <= 1792*1024**2
             or not isinstance(preflight.get('available_physical_bytes'), int)
             or isinstance(preflight.get('available_physical_bytes'), bool)
@@ -128,17 +132,42 @@ def _guarded_ials_validation(config_path, approval, *, supervisor_check):
             or ceiling > preflight.get('available_physical_bytes', 0)//2):
         raise ValueError('Validation guard requires successful bounded resource preflight')
     value = json.loads(raw_config)
+    if research:
+        from .research import _Approval
+        if not isinstance(research_approval,_Approval) or timeout!=150 or ceiling!=1792*1024**2:
+            raise ValueError('Research guard requires pinned approval and exact research limits')
+        try:supervisor_check(supervisor)
+        except OSError as error:raise ValueError('Research guard supervisor is not live') from error
+        try:member=value['runs'][0]['id']
+        except (KeyError,IndexError,TypeError) as error:raise ValueError('Invalid research member') from error
+        if any(approval.get(k)!=v for k,v in research_approval.identity(member).items()):
+            raise ValueError('Research guard manifest/scope/member identity mismatch')
+        research_approval.verify_member(value,config_path.parent,worker=True)
     token = object()
     context = {'config_path': config_path, 'raw_sha256': approval['config_sha256'],
         'digest': _configuration_digest(value), 'base_dir': config_path.parent,
         'data_dir': resolve_data_dir(value['data_dir'], config_path.parent),
         'worker_pid': os.getpid(), 'supervisor_pid': approval['supervisor_pid'],
-        'supervisor_check': supervisor_check, 'approval': copy.deepcopy(approval)}
+        'supervisor_check': supervisor_check, 'approval': copy.deepcopy(approval),
+        'purpose':purpose,'research_approval':research_approval}
     _ACTIVE_IALS_EXECUTIONS[token] = context
     try:
         yield value, token
     finally:
         _ACTIVE_IALS_EXECUTIONS.pop(token, None)
+
+
+@contextmanager
+def _guarded_ials_validation(config_path, approval, *, supervisor_check):
+    with _issue_ials_execution(config_path,approval,supervisor_check=supervisor_check) as value:
+        yield value
+
+
+@contextmanager
+def _guarded_ials_research(config_path, approval, grant, *, supervisor_check):
+    with _issue_ials_execution(config_path,approval,supervisor_check=supervisor_check,
+            purpose='ials_research_validation',research_approval=grant) as value:
+        yield value
 
 
 def _consume_ials_execution(token, config, base_dir, data_dir):
@@ -157,10 +186,15 @@ def _consume_ials_execution(token, config, base_dir, data_dir):
     except OSError as error:
         raise ValueError('Validation guard supervisor exited before data loading') from error
     approval = context['approval']
-    return {'purpose': 'ials_validation', 'config_sha256': context['raw_sha256'],
+    identity={}
+    if context['research_approval'] is not None:
+        grant=context['research_approval']
+        member=grant.verify_member(config,base_dir,worker=True)
+        identity={**grant.identity(member),'worker_pid':os.getpid(),'supervisor_pid':context['supervisor_pid']}
+    return {'purpose': context['purpose'], 'config_sha256': context['raw_sha256'],
         'timeout_seconds': approval['timeout_seconds'],
         'memory_ceiling_bytes': approval['memory_ceiling_bytes'],
-        'resource_preflight_passed': True, 'single_use_capability': True}
+        'resource_preflight_passed': True, 'single_use_capability': True,**identity},context['research_approval']
 
 
 def _evaluation_settings(config):
@@ -183,6 +217,16 @@ def _evaluation_settings(config):
     return evaluation
 
 
+def environment_metadata():
+    """The same numerical-environment identity for approval and saved results."""
+    return {'python': platform.python_version(), 'platform': platform.platform(),
+            'cpu_count': os.cpu_count(), 'processor': platform.processor(),
+            'thread_environment': {name: os.environ.get(name) for name in
+                ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS')},
+            'packages': {name: importlib.metadata.version(name) for name in
+                ('steam-playtime-recsys', 'numpy', 'scipy', 'pandas')}}
+
+
 def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False,
                    _execution_capability=None) -> dict:
     _check_keys(config, {'data_dir', 'evaluation', 'runs'}, 'top-level')
@@ -193,8 +237,9 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False,
         raise ValueError('data_dir is required')
     data_dir = resolve_data_dir(config['data_dir'],base_dir)
     execution_guard = None
+    research_approval = None
     if _execution_capability is not None:
-        execution_guard = _consume_ials_execution(_execution_capability, config, base_dir, data_dir)
+        execution_guard,research_approval = _consume_ials_execution(_execution_capability, config, base_dir, data_dir)
         if len(runs) != 1 or runs[0]['model'] != 'ials':
             raise ValueError('Validation guard permits one iALS run only')
     elif any(run['model'] == 'ials' for run in runs) and not _bundled_ials_fixture(data_dir, base_dir):
@@ -222,12 +267,7 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False,
         'input_files': input_files,
         'source_sha256': {p.name: sha256(p) for p in sorted(package_dir.glob('*.py'))},
         'code_revision': code_revision(base_dir),
-        'environment': {'python': platform.python_version(), 'platform': platform.platform(),
-                        'cpu_count': os.cpu_count(), 'processor': platform.processor(),
-                        'thread_environment': {name: os.environ.get(name) for name in
-                                               ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS')},
-                        'packages': {name: importlib.metadata.version(name) for name in
-                                     ('steam-playtime-recsys', 'numpy', 'scipy', 'pandas')}},
+        'environment': environment_metadata(),
         'data': {'train_users': len(data.users), 'train_items': len(data.items),
                  'train_interactions': len(data.train), 'valid_users': int(data.valid.user_id.nunique()),
                  'valid_interactions': len(data.valid),
@@ -252,6 +292,8 @@ def run_validation(config: dict, *, base_dir: str | Path = '.', progress=False,
         result['execution_guard'] = execution_guard
     if tail_definition is not None:
         result['tail_definition'] = tail_definition
+    if research_approval is not None:
+        research_approval.verify_loaded(result)
     result['cache_policy'] = 'one active weighted matrix and graph with polynomial powers; evict on key change'
     matrix_key = graph_key = None
     matrix = graph = powers = None

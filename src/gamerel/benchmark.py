@@ -84,7 +84,7 @@ def _validation_run(config):
 
 
 def _await_guard(pid_file, config_path, *, purpose, supervisor_pid,
-                 timeout_seconds=120, memory_limit_mib=1792):
+                 timeout_seconds=120, memory_limit_mib=1792, research_identity=None):
     """Require the live supervisor's post-monitoring startup acknowledgment.
 
     This prevents accidental direct-worker launches; it is not a security boundary
@@ -98,10 +98,14 @@ def _await_guard(pid_file, config_path, *, purpose, supervisor_pid,
         return isinstance(value, int) and not isinstance(value, bool) and 0 < value <= 2**32-1
     def valid_limit(value, cap):
         return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 < value <= cap
-    if (purpose not in ('training_only', 'ials_validation') or not valid_pid(supervisor_pid)
-            or supervisor_pid == os.getpid() or not valid_limit(timeout_seconds, 120)
+    research=purpose=='ials_research_validation'
+    max_seconds=150 if research else 120
+    if (purpose not in ('training_only', 'ials_validation','ials_research_validation') or not valid_pid(supervisor_pid)
+            or supervisor_pid == os.getpid() or not valid_limit(timeout_seconds, max_seconds)
             or not valid_limit(memory_limit_mib, 1792)):
         raise ValueError('Invalid declared resource guard purpose, supervisor or limits')
+    if research and (timeout_seconds!=150 or memory_limit_mib!=1792 or not isinstance(research_identity,dict)):
+        raise ValueError('Research guard requires exact research limits and pinned member identity')
     expected_ceiling = int(memory_limit_mib*1024**2)
     started = time.perf_counter()
     while time.perf_counter()-started < 10:
@@ -122,7 +126,7 @@ def _await_guard(pid_file, config_path, *, purpose, supervisor_pid,
                     or ticket.get('worker_pid') != os.getpid()
                     or ticket.get('config_sha256') != sha256(config_path)
                     or ticket.get('purpose') != purpose
-                    or not valid_limit(ticket.get('timeout_seconds'), 120)
+                    or not valid_limit(ticket.get('timeout_seconds'), max_seconds)
                     or not valid_limit(ticket.get('memory_ceiling_bytes'), 1792*1024**2)
                     or not valid_pid(ticket.get('supervisor_pid'))
                     or ticket.get('supervisor_pid') != supervisor_pid
@@ -132,7 +136,8 @@ def _await_guard(pid_file, config_path, *, purpose, supervisor_pid,
                     or not isinstance(preflight.get('available_physical_bytes'), int)
                     or isinstance(preflight.get('available_physical_bytes'), bool)
                     or preflight.get('memory_ceiling_bytes') != expected_ceiling
-                    or expected_ceiling > preflight.get('available_physical_bytes', 0)//2):
+                    or expected_ceiling > preflight.get('available_physical_bytes', 0)//2
+                    or (research and any(ticket.get(k)!=v for k,v in research_identity.items()))):
                 raise ValueError('Invalid purpose-bound resource guard acknowledgment')
             try:
                 memory_snapshot(ticket['supervisor_pid'])
@@ -213,17 +218,27 @@ def _training_worker(config_path, output, pid_file=None, timeout_seconds=120,
         'benchmark': {'worker_wall_seconds': time.perf_counter()-started, 'phase_seconds': phase,
             'prediction_batches': 0, 'os_memory': memory_snapshot(),
             'memory_definition': 'absolute Windows process peak working set and private commit, bytes'}}
+    result['selection_eligible']=False
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n', encoding='utf-8')
 
 
 def _validation_worker(config_path, output, pid_file, private_dir, *, supervisor_pid,
-                       timeout_seconds, memory_limit_mib):
-    approval = _await_guard(pid_file, config_path, purpose='ials_validation',
-        supervisor_pid=supervisor_pid, timeout_seconds=timeout_seconds, memory_limit_mib=memory_limit_mib)
+                       timeout_seconds, memory_limit_mib, research_approval=None):
+    purpose='ials_research_validation' if research_approval is not None else 'ials_validation'
+    identity=None
+    if research_approval is not None:
+        member=json.loads(config_path.read_text(encoding='utf-8'))['runs'][0]['id']
+        identity=research_approval.identity(member)
+    approval = _await_guard(pid_file, config_path, purpose=purpose,
+        supervisor_pid=supervisor_pid, timeout_seconds=timeout_seconds, memory_limit_mib=memory_limit_mib,
+        research_identity=identity)
     from . import validation
     started = time.perf_counter()
-    with validation._guarded_ials_validation(config_path, approval, supervisor_check=memory_snapshot) as (config, capability):
+    context=(validation._guarded_ials_validation(config_path,approval,supervisor_check=memory_snapshot)
+             if research_approval is None else validation._guarded_ials_research(
+                 config_path,approval,research_approval,supervisor_check=memory_snapshot))
+    with context as (config, capability):
         _validation_run(config)
         evaluation = validation._evaluation_settings(config)
         if evaluation['save_per_user'] and private_dir is None:
@@ -237,7 +252,7 @@ def _validation_worker(config_path, output, pid_file, private_dir, *, supervisor
         **{name: row['timings_seconds'][name] for name in ('prepare_weights_and_matrix', 'fit',
             'scoring', 'evaluation_excluding_scoring')}}
     result.update(status='pending_resource_gate', training_only=False, evaluation_performed=True,
-                  execution_purpose='ials_validation', selection_eligible=False, validation_result_valid=False)
+                  execution_purpose=purpose, selection_eligible=False, validation_result_valid=False)
     result['benchmark'] = {'worker_wall_seconds': time.perf_counter()-started,
         'phase_seconds': phase, 'prediction_batches': row['ials_diagnostics']['prediction_batches'],
         'os_memory': memory_snapshot(),
@@ -253,8 +268,9 @@ def _validation_worker(config_path, output, pid_file, private_dir, *, supervisor
 
 
 def worker(config_path, output, pid_file=None, private_dir=None, *, training_only=False,
-           ials_validation=False, timeout_seconds=120, memory_limit_mib=1792, supervisor_pid=None):
-    if training_only and ials_validation:
+           ials_validation=False, timeout_seconds=120, memory_limit_mib=1792, supervisor_pid=None,
+           ials_research_validation=False, research_approval=None):
+    if sum((training_only,ials_validation,ials_research_validation))>1:
         raise ValueError('Guard execution purposes are mutually exclusive')
     if pid_file is not None:
         pid_file.write_text(str(os.getpid()), encoding='ascii')
@@ -263,6 +279,12 @@ def worker(config_path, output, pid_file=None, private_dir=None, *, training_onl
     if ials_validation:
         return _validation_worker(config_path, output, pid_file, private_dir,
             supervisor_pid=supervisor_pid, timeout_seconds=timeout_seconds, memory_limit_mib=memory_limit_mib)
+    if ials_research_validation:
+        from .research import _Approval
+        if not isinstance(research_approval,_Approval):
+            raise ValueError('Research worker requires independently pinned approval')
+        return _validation_worker(config_path,output,pid_file,private_dir,supervisor_pid=supervisor_pid,
+            timeout_seconds=timeout_seconds,memory_limit_mib=memory_limit_mib,research_approval=research_approval)
     # Timing observers retain the canonical implementation and its numerical output.
     from . import validation
     original = validation.TurboCF
@@ -302,41 +324,67 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--timeout-seconds', type=float, default=120)
+    parser.add_argument('--timeout-seconds', type=float)
     parser.add_argument('--memory-limit-mib', type=float)
     parser.add_argument('--private-dir', type=Path)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--training-only', action='store_true', help='Guard one iALS fit without any held-out loading/scoring')
     modes.add_argument('--ials-validation', action='store_true', help='Guard one iALS validation feasibility run')
+    modes.add_argument('--ials-research-validation',action='store_true',help='Guard one explicitly approved research member')
+    parser.add_argument('--approved-manifest',type=Path)
+    parser.add_argument('--manifest-sha256')
+    parser.add_argument('--execution-scope',type=Path)
+    parser.add_argument('--scope-sha256')
     parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--pid-file', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--supervisor-pid', type=int, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    research=args.ials_research_validation
+    if args.timeout_seconds is None:args.timeout_seconds=150 if research else 120
     if not math.isfinite(args.timeout_seconds) or args.timeout_seconds <= 0:
         raise ValueError('Timeout must be finite and positive')
     if args.memory_limit_mib is not None and (not math.isfinite(args.memory_limit_mib) or not 0 < args.memory_limit_mib <= 4096):
         raise ValueError('Memory limit must be finite, positive and at most 4096 MiB')
     if args.output.exists():
         raise FileExistsError('Benchmark output already exists; choose a new output path')
-    guarded = args.training_only or args.ials_validation
-    purpose = 'training_only' if args.training_only else 'ials_validation' if args.ials_validation else None
+    guarded = args.training_only or args.ials_validation or research
+    purpose = 'training_only' if args.training_only else 'ials_research_validation' if research else 'ials_validation' if args.ials_validation else None
+    approval_args=(args.approved_manifest,args.manifest_sha256,args.execution_scope,args.scope_sha256)
+    if (research and not all(approval_args)) or (not research and any(approval_args)):
+        raise ValueError('Research requires independently pinned manifest and explicit scope hashes')
+    grant=None
     if guarded:
         if args.memory_limit_mib is None:
             args.memory_limit_mib = 1792
-        if args.timeout_seconds > 120 or args.memory_limit_mib > 1792 or (args.training_only and args.private_dir is not None):
-            raise ValueError('iALS guard requires <=120 s, <=1792 MiB; training-only forbids evaluation outputs')
+        if args.timeout_seconds > (150 if research else 120) or args.memory_limit_mib > 1792 or (args.training_only and args.private_dir is not None):
+            raise ValueError('Research guard requires <=150 s /1792 MiB' if research else
+                             'iALS guard requires <=120 s, <=1792 MiB; training-only forbids evaluation outputs')
+        if research and (args.timeout_seconds!=150 or args.memory_limit_mib!=1792):
+            raise ValueError('Research requires exact 150 s /1792 MiB policy')
         validator = _training_run if args.training_only else _validation_run
         validator(json.loads(args.config.read_text(encoding='utf-8')))
+    if research:
+        from .research import _parse_approval
+        grant=_parse_approval(*approval_args)
+        if not args.worker:
+            grant.verify_member(json.loads(args.config.read_text(encoding='utf-8')),args.config.parent)
+        if args.private_dir is None:
+            raise ValueError('Research requires protected private output')
+        grant.verify_destinations(args.output,args.private_dir,
+                                  json.loads(args.config.read_text(encoding='utf-8'))['runs'][0]['id'])
     if args.worker:
         return worker(args.config, args.output, args.pid_file, args.private_dir, training_only=args.training_only,
             ials_validation=args.ials_validation, timeout_seconds=args.timeout_seconds,
-            memory_limit_mib=args.memory_limit_mib, supervisor_pid=args.supervisor_pid)
+            memory_limit_mib=args.memory_limit_mib, supervisor_pid=args.supervisor_pid,
+            ials_research_validation=research,research_approval=grant)
     from .validation import validate_private_dir
     config = json.loads(args.config.read_text(encoding='utf-8'))
     if config.get('evaluation', {}).get('save_per_user') and args.private_dir is None:
         raise ValueError('Per-user benchmark output requires an external private directory')
     if args.private_dir is not None:
         validate_private_dir(args.private_dir)
+        if research and args.private_dir.exists():
+            raise FileExistsError('Research private destination already exists')
     machine = available_memory()
     ceiling = min(4 * 1024**3, machine['available_physical_bytes'] // 2)
     if args.memory_limit_mib is not None:
@@ -348,7 +396,7 @@ def main(argv=None):
                     'machine_memory_before': machine, 'worker_started': False}
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 args.output.write_text(json.dumps(_failed_result(args.config, gate, training_only=args.training_only,
-                                                  ials_validation=args.ials_validation),
+                                                  ials_validation=args.ials_validation,ials_research_validation=research),
                                                   indent=2, allow_nan=False)+'\n', encoding='utf-8')
                 print(json.dumps({'resource_gate': gate}), flush=True)
                 raise SystemExit(1)
@@ -363,11 +411,15 @@ def main(argv=None):
             command += ['--private-dir', str(args.private_dir)]
         child_options = {}
         if guarded:
-            command += ['--training-only' if args.training_only else '--ials-validation',
+            command += ['--training-only' if args.training_only else '--ials-research-validation' if research else '--ials-validation',
                         '--supervisor-pid', str(os.getpid()), '--timeout-seconds', str(args.timeout_seconds),
                         '--memory-limit-mib', str(args.memory_limit_mib)]
             child_options['env'] = {**os.environ, **{name: '1' for name in
                 ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS')}}
+            if research:
+                command += ['--approved-manifest',str(args.approved_manifest.resolve()),
+                            '--manifest-sha256',args.manifest_sha256,'--execution-scope',str(args.execution_scope.resolve()),
+                            '--scope-sha256',args.scope_sha256]
         process = subprocess.Popen(command, creationflags=subprocess.CREATE_NO_WINDOW, **child_options)
         try:
             while process.poll() is None:
@@ -395,7 +447,8 @@ def main(argv=None):
                                     'memory_ceiling_bytes': ceiling, 'purpose': purpose,
                                     'resource_preflight': {'passed': True,
                                         'available_physical_bytes': machine['available_physical_bytes'],
-                                        'memory_ceiling_bytes': ceiling}}), encoding='utf-8')
+                                        'memory_ceiling_bytes': ceiling},
+                                    **(grant.identity(config['runs'][0]['id']) if research else {})}), encoding='utf-8')
                     except OSError as error:
                         # The worker may exit just before its launcher reports completion.
                         if not args.output.exists():
@@ -442,6 +495,21 @@ def main(argv=None):
                         partial_diagnostic=partial.name)
     if result is None and gate['passed']:
         gate.update(passed=False, failure_reason='missing_worker_output')
+    if research and result is not None:
+        try:
+            from .research import _finite_tree
+            _finite_tree(result)
+            if not isinstance(result,dict) or not isinstance(result['benchmark']['os_memory'],dict):
+                raise ValueError('Malformed research worker output')
+            for key in ('peak_working_set_bytes','private_bytes'):
+                value=result['benchmark']['os_memory'][key]
+                if not isinstance(value,(int,float)) or isinstance(value,bool) or not math.isfinite(value) or value<0:
+                    raise ValueError('Malformed research worker memory')
+        except (KeyError,TypeError,ValueError):
+            partial=args.output.with_suffix(args.output.suffix+'.partial')
+            if args.output.exists():args.output.rename(partial)
+            gate.update(passed=False,failure_reason='malformed_worker_output',partial_diagnostic=partial.name)
+            result=None
     if result is not None:
         if max(result['benchmark']['os_memory']['peak_working_set_bytes'],
                result['benchmark']['os_memory'].get('peak_pagefile_usage_bytes', 0),
@@ -450,21 +518,43 @@ def main(argv=None):
         result['benchmark']['resource_gate'] = gate
     else:
         result = _failed_result(args.config, gate, training_only=args.training_only,
-                                ials_validation=args.ials_validation)
+                                ials_validation=args.ials_validation,ials_research_validation=research)
+    if args.training_only:
+        result['selection_eligible']=False
     if args.ials_validation:
         result.update(status='completed' if gate['passed'] else 'benchmark_failed',
                       execution_purpose='ials_validation', training_only=False,
                       selection_eligible=False, validation_result_valid=bool(gate['passed']))
         if not gate['passed'] and 'runs' in result:
             result['rejected_worker_results'] = result.pop('runs')
+    if research:
+        from .research import finalize_result
+        from .validation import sha256
+        finalize_result(grant,result,config,args.config.parent,args.output,args.private_dir,
+                        worker_pid=worker_pid,supervisor_pid=os.getpid(),config_sha256=sha256(args.config))
+        # Research admission is part of its measured budget; legacy timings keep
+        # their original definition. Preflight is still before worker supervision.
+        gate['worker_supervision_wall_seconds']=elapsed
+        gate['parent_wall_seconds']=time.perf_counter()-started
+        gate['parent_admission_seconds']=gate['parent_wall_seconds']-elapsed
+        if gate['parent_wall_seconds']>150:
+            gate.update(passed=False,failure_reason=gate['failure_reason'] or 'timeout')
+            result.update(status='benchmark_failed',validation_result_valid=False,selection_eligible=False)
+        elif result['validation_result_valid']:
+            from .research import readiness_gate
+            result['readiness_gate']=readiness_gate(result)
+            result['selection_eligible']=result['readiness_gate']['passed']
+        result['research_authorization']=grant.identity(config['runs'][0]['id'])
+        if not result['validation_result_valid'] and 'runs' in result:
+            result['rejected_worker_results']=result.pop('runs')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     print(json.dumps({'resource_gate': gate}), flush=True)
-    if not gate['passed']:
+    if not gate['passed'] or (research and not result['selection_eligible']):
         raise SystemExit(1)
 
 
-def _failed_result(config_path, gate, *, training_only=False, ials_validation=False):
+def _failed_result(config_path, gate, *, training_only=False, ials_validation=False,ials_research_validation=False):
     from .validation import code_revision, sha256, repository_root
     from .paths import public_configuration
     config = json.loads(config_path.read_text(encoding='utf-8'))
@@ -473,10 +563,11 @@ def _failed_result(config_path, gate, *, training_only=False, ials_validation=Fa
         'code_revision': code_revision(config_path.parent),
         'source_sha256': {p.name: sha256(p) for p in Path(__file__).parent.glob('*.py')}}
     if training_only:
-        result.update(training_only=True, evaluation_performed=False)
-    if ials_validation:
+        result.update(training_only=True, evaluation_performed=False,selection_eligible=False)
+    if ials_validation or ials_research_validation:
         result.update(training_only=False, evaluation_performed=False if gate.get('worker_started') is False else None,
-                      execution_purpose='ials_validation', selection_eligible=False, validation_result_valid=False)
+                      execution_purpose='ials_research_validation' if ials_research_validation else 'ials_validation',
+                      selection_eligible=False, validation_result_valid=False)
     return result
 
 
@@ -508,6 +599,19 @@ def run_guarded(config_path, output, private_dir, timeout_seconds=120, memory_li
         main(args)
     except SystemExit as error:
         return int(error.code or 0)
+    return 0
+
+
+def run_research_guarded(config_path,output,private_dir,grant):
+    """The same supervisor, explicitly bound to one approved research member."""
+    from .research import _Approval
+    if not isinstance(grant,_Approval):raise ValueError('Pinned research approval required')
+    args=['--ials-research-validation','--config',str(config_path),'--output',str(output),
+          '--private-dir',str(private_dir),'--approved-manifest',str(grant.path),
+          '--manifest-sha256',grant.manifest_sha256,'--execution-scope',str(grant.scope_path),
+          '--scope-sha256',grant.scope_sha256,'--timeout-seconds','150','--memory-limit-mib','1792']
+    try:main(args)
+    except SystemExit as error:return int(error.code or 0)
     return 0
 
 

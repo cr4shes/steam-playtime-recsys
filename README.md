@@ -1,10 +1,11 @@
 # Game-Relative Playtime Weighting for Steam Game Recommendation
 
 M.Sc. term project, Recommendation Systems (Asst. Prof. Resul Tugay), Atatürk University.
-Author: Dinç Çelik.
+Author: **Hacı Dinç Çelik**, Computer Engineering, Atatürk University.
 
-Development of the scaffold, code and documentation used AI assistance. Automated
-tests and saved validation records document the verified behavior.
+AI tools assisted software development, experimental analysis, manuscript drafting
+and language editing. Automated tests and saved validation records document checked
+behavior; they do not substitute for the author's academic review.
 
 Total Steam playtime is an implicit-feedback signal, but the same number of hours means different
 things in different games: in the released data, ten hours sits at about the **87th percentile for
@@ -21,17 +22,41 @@ log-scaled weights.
 | scheme | input weight |
 |---|---|
 | W0 | binary interaction (1) |
-| W1 | globally log-scaled playtime |
-| W2 | game-relative mid-rank percentile (as in SCGRec, WWW 2022) |
+| W1 | original logarithmic playtime transformation |
+| W2 | game-relative mid-rank percentile, motivated by SCGRec (WWW 2022) |
 | W3 | shrinkage-stabilized game-relative percentile (proposed) |
+
+For an owned training edge, let $h_{ui}$ be observed minutes, $n_i$ the number
+of observed training durations for game $i$, $p_i(h)$ its empirical mid-rank
+percentile, and $p_{\mathrm{all}}(h)$ the pooled training percentile. The definitions are
+
+$$
+w^{(0)}_{ui}=1,\qquad w^{(1)}_{ui}=\log(1+h_{ui}/c),\qquad
+w^{(2)}_{ui}=\epsilon+(1-\epsilon)p_i(h_{ui}),
+$$
+
+$$
+q_{ui}=\frac{n_i p_i(h_{ui})+\lambda p_{\mathrm{all}}(h_{ui})}{n_i+\lambda},\qquad
+w^{(3)}_{ui}=\epsilon+(1-\epsilon)q_{ui}.
+$$
+
+Defaults are $c=60$ minutes, $\epsilon=0.05$, $\lambda=15$. Observed zeros
+participate in percentile statistics. Missing durations remain unknown: W1
+imputes the observed training median; W2/W3 assign neutral percentile 0.5.
+The all-missing W1 fallback is weight 1. Original W1 gives observed zero minutes
+weight 0; independent binary ownership still supplies preferences and masking.
+All statistics are fitted on training only; $\lambda=0$ reproduces W2.
+See [weight construction](src/gamerel/weighting.py) for tied ranks and edge cases.
 
 Sensitivity variant `W1_EPS` applies a declared positive floor to original W1.
 Original W1 remains the primary logarithmic baseline. `W1_CAL` remains a separate
 scale control; it is excluded from the Turbo-CF filter sweep because a constant
 positive rescaling leaves the normalized graph/rankings unchanged in exact arithmetic.
 
-Baselines: MostPop, binary Turbo-CF, implicit ALS. Metrics: Recall@10/20 and NDCG@10/20 over the
-full catalog with a binary seen-item mask, plus coverage, tail share and paired significance tests.
+Backbones/baselines: MostPopular, diagnostic ItemKNN, Turbo-CF and developing
+implicit ALS. Metrics: Recall@10/20 and NDCG@10/20 over the full training catalog
+with a binary seen-item mask, plus coverage and tail share. Saved validation
+bootstrap/Wilcoxon analyses are exploratory, including after model selection.
 
 ## Status
 
@@ -50,13 +75,20 @@ Planned research is described in [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md
 | Controlled filter comparison | fixed alpha/power, three filters per primary scheme; isolated per-run resource guards |
 | Paired analysis, RQ2, W2_SHUF and W1_EPS | matched second-order validation evidence; exploratory intervals/tests and private target alignment |
 | Matched alpha and W3 lambda sensitivity | bounded grids completed; verified reuse, negative outcomes and two scientific figures |
-| iALS baseline and second-backbone check | W0/W3 feasibility records preserved; W3 completed but missed runtime headroom; campaign remains NO-GO pending policy/guard review |
-| Sensitivity analyses, significance tests, demo | planned |
+| iALS baseline and second-backbone check | W0/W3 feasibility preserved; separate research guard implemented for synthetic review; no real campaign approval/execution; original W3 readiness remains NO-GO |
+| Validation sensitivity and paired inference | recorded; exploratory, with negative findings retained |
+| Final protocol, held-out evaluation and read-only demo | pending separate review/authorization; no final-test performance claim |
 
 ## Data
 
 Public Steam files released with CPGRec (WWW 2024), derived from the 2013–2014 crawl of
 O'Neill et al. (IMC 2016). The data is not stored in this repository.
+
+The [upstream CPGRec repository](https://github.com/CPGRec2024/CPGRec) does not
+provide a verified dataset redistribution license in its root documentation.
+Public availability is not permission to redistribute. Obtain appropriate rights
+before sharing raw files or individual-level derivatives. The commands below need
+only bundled synthetic fixtures; no Steam download is needed.
 
 | split | users | games | interactions | > 0 min | 0 min | missing |
 |---|---:|---:|---:|---:|---:|---:|
@@ -77,12 +109,18 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
 .\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider
 .\.venv\Scripts\python.exe -B -m gamerel.privacy
-.\.venv\Scripts\python.exe -B -m gamerel.validation --config configs/day1_validation.json --output results/day1_validation.json
+.\.venv\Scripts\python.exe -B -m gamerel.validation --config configs/ials_toy.json --output outputs/instructor_toy.json --private-dir results/private/instructor_toy
 ```
 
 Use the environment executable directly; activation and execution-policy changes
 are unnecessary. No system-wide packages are required. The lock records the validated Windows
 CPython 3.13 environment; other platforms/Python versions are not yet verified.
+
+**Reproduction limitation:** existing public result-file SHA-256 references depend
+on CRLF Windows checkout bytes. Aggregate evidence replay from exact committed LF
+blobs fails integrity checks. Historical JSON is preserved; a separately reviewed
+byte-stability/metadata correction is needed before claiming fresh-checkout report
+reproduction or archiving a portable research-campaign registry.
 
 The validation runner requires the four existing train/validation files under
 `data/raw/cpgrec_steam`. It does not open or require test files. Dataset download
@@ -108,7 +146,8 @@ New validation configs may set `save_per_user` and `item_groups` in `evaluation`
 Indexed metric sidecars contain no raw user identifiers; pair models only after
 checking identical cohort and input hashes. New sidecars must stay untracked;
 pass `--private-dir` when saving them. Ignored `results/private/` is also supported
-for new research outputs; forced tracking is rejected. Historical committed sidecars are preserved.
+for new research outputs; forced tracking is rejected. Historical per-user sidecars
+were removed from HEAD; old commits still require a separate public-release review.
 See [the protocol](docs/EXPERIMENT_PROTOCOL.md).
 The planning command performs no data loading or experiments:
 
@@ -148,8 +187,9 @@ The submitted intermediate report is closed. The separate second-backbone work
 uses Hu--Koren--Volinsky implicit ALS: binary ownership supplies preference,
 duration weights supply confidence, and unobserved pairs remain in the objective.
 The float64 direct solver and runner integration have independent small-matrix
-tests. One rank-16/two-iteration full-training W0 profile passed its resource gate;
-other settings, convergence and validation accuracy remain unverified. No new
+tests. The W0 two-iteration validation smoke and W3 ten-iteration checkpoint are
+feasibility evidence only, excluded from selection; no equal-budget iALS accuracy
+comparison has been executed. Ten fixed iterations do not establish convergence. No new
 dependency is required. See [the contract](docs/EXPERIMENT_PROTOCOL.md) and
 [the December 12--16 plan](docs/RESEARCH_PLAN.md).
 
@@ -170,6 +210,10 @@ fixture hashes; arbitrary dataset paths receive no exemption. Memory monitoring
 is sampled termination protection, not a hard OS allocation quota.
 The primary iALS comparison is mean_observed confidence calibration; none remains
 a separate fixed-setting sensitivity. iALS rejects W1_CAL and weight_scale!=1.
+With binary ownership $B$, $p_{ui}=B_{ui}$ and owned confidence is
+$1+\beta w_{ui}/\overline{w}_{\mathrm{owned}}$; unobserved pairs have $p=0,c=1$.
+The mean includes owned zero-weight edges. An owned W1 zero therefore has $p=1,c=1$.
+Equal mean excess confidence controls scale, not confidence shape or causality.
 See the protocol for the predeclared policy and run this profile only when a new
 bounded measurement is explicitly intended (existing outputs are never overwritten):
 
@@ -206,9 +250,56 @@ is a **PROPOSED, non-executable design manifest**, not execution approval.
 The [research plan](docs/RESEARCH_PLAN.md#december-14-equal-budget-ials-design--proposed)
 defines the unchanged 16-candidate grid. The
 [resource-policy decision and campaign design](docs/IALS_CAMPAIGN_DECISION.md)
-compares prospective alternatives; its 150/120-second recommendation is not
-approved or implemented. A reviewed research-campaign guard purpose is still
-required for selection-eligible runs. No campaign has been executed.
+preserves the December 15 alternatives and specifies the December 16 synthetic-only
+implementation. The 150/120-second policy is accepted for this separate research
+mode; real execution still requires independently reviewed pinned manifest and
+private scope hashes. No live approval artifacts or campaign execution are supplied.
+
+`ials_research_validation` reuses the same supervisor, canonical evaluator and
+private writer. Workers always save pending, non-selectable output; only the parent
+can admit a completed member after hard-resource, readiness, source/data/cohort and
+private-artifact checks. The approved scope pins the exact output namespace, so a
+new path cannot silently reuse execution approval. `sweep.select_research` verifies
+all 16 unique members and their artifacts before producing any winner table.
+The existing Turbo-CF limits and both iALS feasibility purposes remain unchanged.
+See `tests/test_research_campaign.py` for temporary fixture-only approval examples;
+these are not Steam approvals or permission to run a campaign.
+
+## Scientific architecture and evidence
+
+```mermaid
+flowchart LR
+    T[Training interactions] --> L[Parser and integrity checks]
+    V[Validation interactions] --> L
+    L -->|training only| B[Binary ownership and stable catalog]
+    L -->|training only| W[Train-fitted W0-W3 weights]
+    L -->|validation targets| E[Full-catalog evaluator]
+    W --> G[Turbo-CF graph filters]
+    W --> C[iALS confidence construction]
+    B --> C
+    C --> A[Sparse implicit ALS]
+    G --> E
+    A --> E
+    B --> E
+    E --> R[Public aggregate results]
+    E --> P[Ignored aligned private artifacts]
+```
+
+The supervisor/manifest gates surround iALS execution; they reuse this scientific
+pipeline. Test data is outside development. Start with the
+[verified numerical evidence index](reports/report_numbers.md) and its source-field
+links. Fixed second-order Turbo-CF at alpha=0.5 retains W0's ownership NDCG advantage;
+W2 increases catalog coverage. Positive shrinkage did not improve the measured
+sparse-target recall in the bounded fixed-alpha analysis. Median-engaged findings
+are post-hoc and use an outcome-defined validation cohort; they do not replace
+ownership RQ1. GLOBAL is a separate endpoint control, and shuffles are negative
+controls, not new proposed methods.
+
+The [December 30 presentation outline](docs/PRESENTATION_OUTLINE.md) links evidence,
+diagrams, explainable code entry points and the pending demo. Public aggregate
+evidence can be checked without private data using the report reproduction
+commands in [report/README.md](report/README.md); model reruns require separate data
+setup and resource/execution approval.
 
 ## Repository layout
 
@@ -234,8 +325,17 @@ The earlier [Markdown manuscript](docs/intermediate_report_skeleton.md) and
 [ReportLab PDF](docs/intermediate_report_draft.pdf) are preserved
 historical/provisional fallbacks; edit the canonical LaTeX source for current work.
 
-Proposal Nov 4 · Intermediate report December 11, 2026 · Demo, presentation
-and all code Dec 23 · Presentations Dec 23–30 · Final report Jan 2.
+Submitted intermediate report: December 11, 2026 (closed milestone).
+Read-only demo preparation target: December 23. Confirmed final project
+presentation: **December 30, 2026**. Remaining protocol/campaign gates are in
+[the research plan](docs/RESEARCH_PLAN.md).
+
+## Citation and rights
+
+Use [CITATION.cff](CITATION.cff) to cite this research software.
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records upstream method/template
+attribution. A license for this project's original code has not yet been chosen;
+third-party notices do not license the whole repository or the Steam dataset.
 
 ## References
 

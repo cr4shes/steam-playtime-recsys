@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research software when referring to its code or reproducible analyses."
+type: software
+title: "Game-Relative Playtime Weighting for Steam Game Recommendation"
+authors:
+  - family-names: "Çelik"
+    given-names: "Hacı Dinç"
+    affiliation: "Computer Engineering, Atatürk University"
+version: "0.1.0"
+repository-code: "https://github.com/cr4shes/steam-playtime-recsys"
+url: "https://github.com/cr4shes/steam-playtime-recsys"
+abstract: "Research software for validation-only comparisons of playtime weighting in Steam recommendation, with Turbo-CF and an independently tested implicit ALS development pipeline."

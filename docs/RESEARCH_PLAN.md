@@ -363,20 +363,25 @@ another checkpoint, lower one arm's settings or increase limits automatically.
 Even a pass needs independent review and campaign authorization; every future
 candidate still gets its own fixed guard and the first failure stops the campaign.
 
-### Minimal future research-campaign capability — not implemented
+### Research-campaign capability — synthetic implementation, December 16
 
 The December 14 design required a distinct approved-manifest-bound research
-purpose; that prerequisite remains unresolved. The authoritative narrowed design,
+purpose. The implementation now exists, with synthetic-only acceptance testing.
+The authoritative narrowed design,
 resource alternatives, source review units and synthetic acceptance tests are now
-in [IALS_CAMPAIGN_DECISION.md](IALS_CAMPAIGN_DECISION.md). Current benchmark and
-scoped capability remain feasibility-only, capped at 120 s/1792 MiB, with
-selection_eligible=false. The Turbo-CF sweep's 15-member boundary and 4096-MiB
+in [IALS_CAMPAIGN_DECISION.md](IALS_CAMPAIGN_DECISION.md). Legacy benchmark purposes
+remain feasibility-only, capped at 120 s/1792 MiB, with selection_eligible=false.
+The new research purpose alone uses 150/120 s and 1792/1433.6 MiB, bound to a
+separate approved manifest plus explicit pinned private execution scope. The
+Turbo-CF sweep's 15-member boundary and 4096-MiB
 helper default cannot be used for an unchecked 16-member iALS campaign.
 
-The prospective 150 s hard/120 s readiness recommendation is unapproved and
-unimplemented. It does not retroactively change W3 readiness or approve any grid,
-rerun, source change or held-out access. Preserve the 16 proposed candidates,
-confidence policy and primary selection/tie rules while reviewing that decision.
+The policy is accepted for implementation/testing only. No real approved manifest,
+live execution scope or real campaign is created. It does not retroactively change
+W3 readiness or approve a grid, rerun or held-out access. Next gate: independent
+code review, freeze exact reviewed source/config/data/environment identities, then
+separate approval and execution authorization. Preserve the 16 proposed candidates,
+confidence policy and primary selection/tie rules throughout that review.
 
 ## December 23 read-only demo scope (not implemented)
 
