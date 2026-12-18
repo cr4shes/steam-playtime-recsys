@@ -88,7 +88,10 @@ def test_bounded_sweep_preserves_aligned_external_artifacts(tmp_path, monkeypatc
 def test_temporary_configuration_records_source_revision(tmp_path):
     from gamerel.validation import code_revision
     revision = code_revision(tmp_path)
-    assert revision['head'] and len(revision['head']) == 40
+    if (Path(__file__).resolve().parents[1]/'.git').exists():
+        assert revision['head'] and len(revision['head']) == 40
+    else:
+        assert revision['head'] is None and revision['dirty'] is None
     assert revision['source_hashes_are_authoritative'] is True
 
 

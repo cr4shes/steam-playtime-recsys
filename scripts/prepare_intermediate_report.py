@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from gamerel.manuscript import check_structure, resolve_numbers
+from gamerel.jsonio import write_json
 from gamerel.report_evidence import build_index, require
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +38,7 @@ def main():
         report = dict(summary, source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                       evidence_index_sha256=hashlib.sha256((ROOT/'reports/report_numbers.md').read_bytes()).hexdigest(),
                       source_json_sha256=index.book.hashes, numerical_references=references)
-        (output/'reconciliation.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+        write_json(output/'reconciliation.json', report)
     print(json.dumps(summary))
 
 

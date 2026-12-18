@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from gamerel.jsonio import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ('results/dec06_prepare.json', 'results/dec06_ranks/W0.json',
@@ -170,8 +171,7 @@ def main():
     if path.exists():
         assert load(path) == evidence, 'Saved evidence changed; investigate without overwriting'
     elif not args.check:
-        with path.open('x', encoding='utf-8') as f:
-            json.dump(evidence, f, indent=2, allow_nan=False); f.write('\n')
+        write_json(path, evidence, exclusive=True)
     if args.check:
         print('Mechanism aggregate records, partitions, rank counts and hashes reconcile; no files written')
     else:

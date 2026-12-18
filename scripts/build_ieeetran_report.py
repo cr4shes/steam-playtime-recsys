@@ -13,10 +13,11 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--aggregate-only',action='store_true',help='Explicit source-ZIP mode: retain exact public hashes without requiring Git HEAD')
     parser.add_argument('--export-overleaf',action='store_true')
     args=parser.parse_args()
     directory=ROOT/'report'
-    index=build_index(ROOT)
+    index=build_index(ROOT,committed=not args.aggregate_only)
     points={e.arm:e.value for e in index.figure1}
     require(points['W0']>points['W2']>points['W3']>points['GLOBAL']>points['W1'],
             'Saved fixed-ownership ordering contradicts the manuscript statement')

@@ -13,6 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 from gamerel.validation import sha256, code_revision
+from gamerel.jsonio import write_json
 
 
 def collect():
@@ -188,7 +189,7 @@ if __name__=='__main__':
     else:
         result,core,best=collect()
         if output.exists():raise FileExistsError('Consolidated output already exists')
-        output.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+        write_json(output, result)
     plots(result);(ROOT/'reports/early_dec05_sensitivity.md').write_text(report(result,core,best),encoding='utf-8')
     print('Regenerated figures/report from saved evidence; no model execution' if args.render_only
           else 'Saved consolidated sensitivity evidence and two figures; no model execution')

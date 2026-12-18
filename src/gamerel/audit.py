@@ -15,6 +15,7 @@ import pandas as pd
 
 from .data import ITEM, SPLIT_FILES, TIME, USER, check_integrity, read_all, read_game_names
 from .stats import gini, midrank_percentile, top_share
+from .jsonio import write_json
 
 # Two well-known games used to illustrate why the same number of hours means different things.
 EXAMPLE_GAMES = {"400": "Portal", "72850": "The Elder Scrolls V: Skyrim"}
@@ -252,6 +253,6 @@ def run(data_dir: str | Path, report_dir: str | Path = "reports") -> dict:
     report_dir = Path(report_dir)
     audit, tables = compute_audit(data_dir)
     figures = make_figures(audit, tables, report_dir / "figures")
-    (report_dir / "data_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+    write_json(report_dir / 'data_audit.json', audit)
     (report_dir / "data_audit.md").write_text(render_markdown(audit, figures), encoding="utf-8")
     return audit

@@ -13,6 +13,7 @@ from datetime import datetime,timezone
 import numpy as np
 
 from gamerel import benchmark
+from gamerel.jsonio import write_json
 from gamerel.data import load_validation,matrix_from_train,SPLIT_FILES
 from gamerel.report_checks import disjoint_targets,observability_strata,recommendation_length,rank_movement
 from gamerel.targets import metric_values,bootstrap_means
@@ -184,7 +185,7 @@ def worker(args):
     else:result=analyze(cfg,private)
     result={**config_context(cfg,job),**result,'worker_seconds':time.perf_counter()-start,'benchmark':{'os_memory':benchmark.memory_snapshot()}}
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    with args.output.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2,allow_nan=False);f.write('\n')
+    write_json(args.output, result, exclusive=True)
     print('Completed '+job,flush=True)
 
 
@@ -209,7 +210,7 @@ def main():
             output=ROOT/(f'results/dec06_ranks/{job}.json' if args.phase=='ranks' else f'results/dec06_{job}.json')
             active['log']=args.log_dir/(job+'.log')
             with tempfile.TemporaryDirectory(prefix='dec06-') as tmp:
-                config_path=Path(tmp)/'job.json';config_path.write_text(json.dumps({'configuration':cfg,'job':job}),encoding='utf-8')
+                config_path=Path(tmp)/'job.json';write_json(config_path, {'configuration':cfg,'job':job})
                 result=benchmark.run_guarded(config_path,output,args.private_dir,120,1792)
                 if result:raise RuntimeError('Guarded job failed; evidence preserved; stopped')
             print('Passed '+job,flush=True)

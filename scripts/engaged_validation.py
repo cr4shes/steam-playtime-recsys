@@ -15,6 +15,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 from gamerel import benchmark
+from gamerel.jsonio import write_json
 from gamerel.data import load_validation, matrix_from_train, SPLIT_FILES
 from gamerel.targets import build_targets, metric_values, bootstrap_means, global_shuffle, DEFINITIONS, METRICS
 from gamerel.turbocf import TurboCF
@@ -188,7 +189,7 @@ def worker(args):
     else:result=analyze(cfg,job,private_dir)
     result={**context(cfg,job),**result,'worker_seconds':time.perf_counter()-start,'benchmark':{'os_memory':benchmark.memory_snapshot()}}
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    with args.output.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2,allow_nan=False);f.write('\n')
+    write_json(args.output, result, exclusive=True)
     print('Completed '+job['id'],flush=True)
 
 
@@ -220,7 +221,7 @@ def main():
                          f'results/engaged_{"models" if args.phase=="models" else "paired"}/{job["id"]}.json')
             active['log']=args.log_dir/(job['id']+'.log')
             with tempfile.TemporaryDirectory(prefix='engaged-') as tmp:
-                single=Path(tmp)/'job.json';single.write_text(json.dumps({'configuration':cfg,'job':job}),encoding='utf-8')
+                single=Path(tmp)/'job.json';write_json(single, {'configuration':cfg,'job':job})
                 result=benchmark.run_guarded(single,output,args.private_dir,120,1792)
                 if result:raise RuntimeError('Guarded job failed; output/log evidence preserved; stopped')
             print('Passed '+job['id'],flush=True)

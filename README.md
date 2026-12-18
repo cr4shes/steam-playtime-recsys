@@ -116,11 +116,23 @@ Use the environment executable directly; activation and execution-policy changes
 are unnecessary. No system-wide packages are required. The lock records the validated Windows
 CPython 3.13 environment; other platforms/Python versions are not yet verified.
 
-**Reproduction limitation:** existing public result-file SHA-256 references depend
-on CRLF Windows checkout bytes. Aggregate evidence replay from exact committed LF
-blobs fails integrity checks. Historical JSON is preserved; a separately reviewed
-byte-stability/metadata correction is needed before claiming fresh-checkout report
-reproduction or archiving a portable research-campaign registry.
+**Byte contract:** future JSON results/sidecars/registries use explicit UTF-8/LF
+binary writes and exact SHA-256 checks. The 110 frozen historical JSONs comprise
+93 CRLF files and 17 LF files. Explicit `text eol=crlf` rules restore only the 93
+CRLF checkout representations; the other paths retain LF. Disposable Windows
+checkouts under Windows-style and Linux-style Git settings pass all 110 recorded
+hashes and preserve all 110 existing Git blob identities. No historical JSON,
+recorded hash or scientific value was migrated, and no live renormalization is needed.
+
+**Remaining reproducibility limits:** a raw blob/Git archive export can still
+contain stored LF bytes rather than the required historical checkout bytes; use a
+normal Git clone/checkout for faculty review. Native Linux rechecking is pending
+independent review. Report-derived floating-point display and Matplotlib PDF-byte
+portability are separate unresolved follow-ups. The resource-monitoring backend
+remains Windows-specific; portable launch flags do not authorize Linux real-data
+profiling. See [the byte guide](docs/BYTE_STABILITY.md). The original repository and
+history will remain private for authorized collaborator inspection; public-release
+and previous snapshot-verifier issues are outside this correction.
 
 The validation runner requires the four existing train/validation files under
 `data/raw/cpgrec_steam`. It does not open or require test files. Dataset download
@@ -336,6 +348,16 @@ Use [CITATION.cff](CITATION.cff) to cite this research software.
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records upstream method/template
 attribution. A license for this project's original code has not yet been chosen;
 third-party notices do not license the whole repository or the Steam dataset.
+
+If `snapshot_manifest.json` is present, this is the prepared history-free inspection
+copy. It contains reviewed source/tests, scientific documentation and aggregate
+evidence; original private history and user-level artifacts are absent. Verify it
+with `scripts/prepare_public_snapshot.py --verify .`. In a Git-less extraction,
+use that command instead of the Git-index-based `gamerel.privacy` command above,
+and use the explicit aggregate-only report checks in the byte-stability guide.
+The software citation still identifies the originating project; the author will
+confirm the separate public repository URL before release. No real campaign or
+held-out evaluation is authorized by downloading or testing this snapshot.
 
 ## References
 

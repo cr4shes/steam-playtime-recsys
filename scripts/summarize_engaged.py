@@ -7,6 +7,7 @@ import numpy as np
 
 from gamerel.targets import DEFINITIONS,METRICS
 from gamerel.validation import sha256
+from gamerel.jsonio import write_json
 
 ROOT=Path(__file__).resolve().parents[1]
 def load(p):return json.loads(p.read_text(encoding='utf-8'))
@@ -202,7 +203,7 @@ def main():
         e,models,paired,prep=collect()
         if path.exists():assert load(path)==e,'Evidence changed; preserve and investigate'
         elif not args.check:
-            with path.open('x',encoding='utf-8') as f:json.dump(e,f,indent=2,allow_nan=False);f.write('\n')
+            write_json(path, e, exclusive=True)
     if args.check:print('All engaged evidence reconciles; no files written');return
     (ROOT/'reports/engaged_validation.md').write_text(report(e,models,paired,prep),encoding='utf-8')
     print('Saved reconciled post-hoc results summary; no new model evaluation')

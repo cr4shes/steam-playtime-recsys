@@ -13,6 +13,7 @@ import tempfile
 import time
 import math
 import hashlib
+from .jsonio import write_json
 
 
 class MemoryCounters(ctypes.Structure):
@@ -220,7 +221,7 @@ def _training_worker(config_path, output, pid_file=None, timeout_seconds=120,
             'memory_definition': 'absolute Windows process peak working set and private commit, bytes'}}
     result['selection_eligible']=False
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n', encoding='utf-8')
+    write_json(output, result)
 
 
 def _validation_worker(config_path, output, pid_file, private_dir, *, supervisor_pid,
@@ -264,7 +265,7 @@ def _validation_worker(config_path, output, pid_file, private_dir, *, supervisor
     saved['benchmark']['phase_seconds']['output_writing'] = writing_seconds
     saved['benchmark']['worker_wall_seconds'] = time.perf_counter()-started
     saved['benchmark']['os_memory'] = memory_snapshot()
-    output.write_text(json.dumps(saved, indent=2, allow_nan=False)+'\n', encoding='utf-8')
+    write_json(output, saved)
 
 
 def worker(config_path, output, pid_file=None, private_dir=None, *, training_only=False,
@@ -395,9 +396,8 @@ def main(argv=None):
                     'timeout_seconds': args.timeout_seconds, 'memory_ceiling_bytes': ceiling,
                     'machine_memory_before': machine, 'worker_started': False}
                 args.output.parent.mkdir(parents=True, exist_ok=True)
-                args.output.write_text(json.dumps(_failed_result(args.config, gate, training_only=args.training_only,
-                                                  ials_validation=args.ials_validation,ials_research_validation=research),
-                                                  indent=2, allow_nan=False)+'\n', encoding='utf-8')
+                write_json(args.output, _failed_result(args.config, gate, training_only=args.training_only,
+                    ials_validation=args.ials_validation,ials_research_validation=research))
                 print(json.dumps({'resource_gate': gate}), flush=True)
                 raise SystemExit(1)
             raise ValueError('Requested fixed memory budget exceeds half the available RAM')
@@ -420,7 +420,7 @@ def main(argv=None):
                 command += ['--approved-manifest',str(args.approved_manifest.resolve()),
                             '--manifest-sha256',args.manifest_sha256,'--execution-scope',str(args.execution_scope.resolve()),
                             '--scope-sha256',args.scope_sha256]
-        process = subprocess.Popen(command, creationflags=subprocess.CREATE_NO_WINDOW, **child_options)
+        process = subprocess.Popen(command, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), **child_options)
         try:
             while process.poll() is None:
                 if pid_file.exists():
@@ -441,14 +441,14 @@ def main(argv=None):
                             activation = pid_file.with_suffix('.guard.json')
                             if not activation.exists():
                                 from .validation import sha256
-                                activation.write_text(json.dumps({'worker_pid': worker_pid,
+                                write_json(activation, {'worker_pid': worker_pid,
                                     'supervisor_pid': os.getpid(), 'config_sha256': sha256(args.config),
                                     'timeout_seconds': args.timeout_seconds,
                                     'memory_ceiling_bytes': ceiling, 'purpose': purpose,
                                     'resource_preflight': {'passed': True,
                                         'available_physical_bytes': machine['available_physical_bytes'],
                                         'memory_ceiling_bytes': ceiling},
-                                    **(grant.identity(config['runs'][0]['id']) if research else {})}), encoding='utf-8')
+                                    **(grant.identity(config['runs'][0]['id']) if research else {})})
                     except OSError as error:
                         # The worker may exit just before its launcher reports completion.
                         if not args.output.exists():
@@ -548,7 +548,7 @@ def main(argv=None):
         if not result['validation_result_valid'] and 'runs' in result:
             result['rejected_worker_results']=result.pop('runs')
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    write_json(args.output, result)
     print(json.dumps({'resource_gate': gate}), flush=True)
     if not gate['passed'] or (research and not result['selection_eligible']):
         raise SystemExit(1)
@@ -588,7 +588,7 @@ def terminate_worker(pid):
 def terminate_process_tree(pid):
     subprocess.run(['taskkill', '/PID', str(pid), '/T', '/F'],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                   timeout=5, check=False, creationflags=subprocess.CREATE_NO_WINDOW)
+                   timeout=5, check=False, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
 
 
 def run_guarded(config_path, output, private_dir, timeout_seconds=120, memory_limit_mib=4096):

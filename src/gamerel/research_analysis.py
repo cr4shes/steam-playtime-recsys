@@ -7,6 +7,7 @@ import os
 import time
 import hashlib
 from pathlib import Path
+from .jsonio import write_json
 
 import numpy as np
 
@@ -124,8 +125,7 @@ def analyze_rq1(registry_path,settings,output):
                           'user_clusters_assumed_independent_conditional_on_fixed_catalog','pointwise_CIs_not_simultaneous']}
     result['elapsed_seconds']=time.perf_counter()-started
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x',encoding='utf-8') as stream:
-        json.dump(result,stream,indent=2,allow_nan=False);stream.write('\n')
+    write_json(output, result, exclusive=True)
     return result
 
 
@@ -223,8 +223,7 @@ def analyze(config, base_dir, output, private_dir):
             'values':{key:reference[key] for key in ('evaluation_index','target_item_index','group')}}
     merged['values'].update({f'hit@20_{arm}':values['hit@20'] for arm,values in targets.items()})
     private_dir.mkdir(parents=True,exist_ok=True)
-    with merged_path.open('x',encoding='utf-8') as stream:
-        json.dump(merged,stream,separators=(',',':'),allow_nan=False)
+    write_json(merged_path, merged, exclusive=True, indent=None, separators=(',', ':'))
     results['rq2_private_merged_artifact']={**_reference(merged_path,output),'storage':validate_private_dir(private_dir)}
     eps_row=next(row for row in new['runs'] if row['configuration']['weight']=='W1_EPS')
     eps=load_users(new_path,new,eps_row)
@@ -239,8 +238,7 @@ def analyze(config, base_dir, output, private_dir):
                                 'user_clusters_assumed_independent_conditional_on_fixed_catalog',
                                 'pointwise_CIs_not_simultaneous','three_shuffle_seeds_are_not_a_formal_permutation_test'])
     output.parent.mkdir(parents=True,exist_ok=True)
-    with output.open('x',encoding='utf-8') as stream:
-        json.dump(results,stream,indent=2,allow_nan=False);stream.write('\n')
+    write_json(output, results, exclusive=True)
     return results
 
 

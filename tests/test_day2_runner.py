@@ -56,7 +56,11 @@ def test_sidecars_are_self_describing_aligned_and_contain_no_user_identifiers(tm
     output = tmp_path / 'result.json'
     save_validation_result(result, output)
     saved = json.loads(output.read_text())
-    assert saved['code_revision']['head']
+    if (Path(__file__).resolve().parents[1]/'.git').exists():
+        assert saved['code_revision']['head']
+    else:
+        assert saved['code_revision']['head'] is None
+        assert saved['code_revision']['source_hashes_are_authoritative']
     cohorts = []
     for row in saved['runs']:
         payload = json.loads((output.parent / row['per_user_artifact']['file']).read_text())

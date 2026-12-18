@@ -26,6 +26,7 @@ from .ials import ImplicitALS
 from .weighting import VARIANTS, weight_summary, weights, shuffle_w2_weights
 from .grouping import observed_playtime_groups, popularity_tail
 from .paths import is_local_absolute_path, public_configuration, resolve_data_dir
+from .jsonio import write_json
 
 
 def sha256(path: Path) -> str:
@@ -479,8 +480,9 @@ def _source_tree_root(path):
 def repository_root(path, *, allow_source_layout=False):
     """Find Git membership; opt-in layout fallback is for source ZIP metadata/fixtures.
 
-    Private-output Git checks retain the Git-only default. Layout recognition does
-    not invent a revision or waive the fixture location/content-hash checks.
+    The Git-only default does not invent membership. Private-output code also
+    recognizes source layouts as a privacy boundary, without inventing a revision
+    or waiving the fixture location/content-hash checks.
     """
     path = Path(path).resolve()
     while not path.exists():
@@ -500,7 +502,25 @@ def validate_private_dir(directory):
     directory = Path(directory).resolve()
     root = repository_root(directory)
     if root is None:
-        return 'external_private'
+        source = _source_tree_root(directory)
+        if source is None:
+            return 'external_private'
+        if not directory.is_relative_to(source/'results/private'):
+            raise ValueError('Private artifacts must be outside the source tree or in ignored results/private')
+        ignore = source/'.gitignore'
+        lines = [line.strip() for line in ignore.read_text(encoding='utf-8').splitlines()] if ignore.is_file() else []
+        # Without Git, require a narrow, provable policy rather than approximating
+        # all Gitignore patterns. Unrelated fixture exceptions remain permitted.
+        private_rule = '/' + Path('results', 'private').as_posix() + '/'
+        if (private_rule not in lines
+                or any(line.startswith('!') and not line.startswith('!tests/fixtures/') for line in lines)):
+            raise ValueError('Source distribution private directory must be explicitly Git-ignored')
+        manifest = source/'snapshot_manifest.json'
+        if manifest.is_file():
+            published = json.loads(manifest.read_bytes())['files']
+            if any(row['file'].lower().startswith('results/private/') for row in published):
+                raise ValueError('Private destination contains exported files')
+        return 'source_distribution_private'
     if not directory.is_relative_to(root/'results/private'):
         raise ValueError('Private artifacts must be outside Git or in ignored results/private')
     relative = directory.relative_to(root).as_posix()
@@ -527,7 +547,8 @@ def save_validation_result(result, output: Path, *, private_dir: Path | None = N
         sidecar_dir = Path(private_dir).resolve()
         storage = validate_private_dir(sidecar_dir)
     else:
-        if has_users and repository_root(output.parent) is not None:
+        if has_users and (repository_root(output.parent) is not None
+                          or _source_tree_root(output.parent.resolve()) is not None):
             raise ValueError('Results inside Git require an external private sidecar directory')
         sidecar_dir = output.parent / (output.stem + '_users')
         storage = 'adjacent_non_git'
@@ -555,15 +576,12 @@ def save_validation_result(result, output: Path, *, private_dir: Path | None = N
                                   if field=='user_metrics' else anonymous['values'])}
             if field == 'target_metrics':
                 payload['target_identity'] = anonymous['target_identity']
-            with target.open('x', encoding='utf-8') as stream:
-                json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
-                stream.write('\n')
+            write_json(target, payload, exclusive=True, indent=None, separators=(',', ':'))
             row[artifact_key] = {'file': Path(os.path.relpath(target, output.parent.resolve())).as_posix(),
                                 'storage': storage, 'sha256': sha256(target), 'cohort': anonymous['cohort']}
             if field == 'target_metrics':
                 row[artifact_key]['target_identity'] = anonymous['target_identity']
-    with output.open('x', encoding='utf-8') as stream:
-        json.dump(result, stream, indent=2, allow_nan=False); stream.write('\n')
+    write_json(output, result, exclusive=True)
 
 
 def main(argv=None):

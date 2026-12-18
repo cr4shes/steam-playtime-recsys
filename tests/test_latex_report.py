@@ -9,6 +9,16 @@ from gamerel.report_evidence import EvidenceError, build_index
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def test_explicit_aggregate_only_check_supports_a_history_free_source_export():
+    import subprocess
+    import sys
+    before=(ROOT/'report/numbers.tex').read_bytes()
+    result=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/build_ieeetran_report.py'),
+                           '--check','--aggregate-only'],capture_output=True,text=True,cwd=ROOT)
+    assert result.returncode==0, result.stderr
+    assert (ROOT/'report/numbers.tex').read_bytes()==before
+
+
 @pytest.fixture(scope='module')
 def evidence():
     return build_index(ROOT, committed=False)

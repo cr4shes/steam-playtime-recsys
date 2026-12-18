@@ -15,6 +15,7 @@ import copy
 from .validation import _effective_runs, validate_private_dir, sha256, repository_root
 from .benchmark import run_guarded,run_research_guarded
 from .paths import public_configuration, resolve_data_dir
+from .jsonio import json_bytes, write_json
 
 
 def expand_grid(grid):
@@ -49,9 +50,9 @@ def expand_grid(grid):
 def _checkpoint(summary, output):
     # The initial exclusive creation establishes ownership; later replacements are
     # checkpoints for this invocation, never replacements of older experiments.
-    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=output.parent,
+    with tempfile.NamedTemporaryFile(mode='wb', dir=output.parent,
                                      prefix=output.name+'.', suffix='.tmp', delete=False) as stream:
-        json.dump(summary, stream, indent=2, allow_nan=False); stream.write('\n')
+        stream.write(json_bytes(summary))
         temporary = Path(stream.name)
     os.replace(temporary, output)
 
@@ -75,8 +76,7 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
                'limits': {'per_run_timeout_seconds': timeout_seconds, 'per_run_memory_limit_mib': memory_limit_mib},
                'execution_policy': 'fresh guarded subprocess per run, includes data loading; stop on first failure',
                'completed_runs': 0, 'runs': []}
-    with output.open('x', encoding='utf-8') as stream:
-        json.dump(summary, stream, indent=2)
+    write_json(output, summary, exclusive=True)
     started = time.perf_counter();cohort = None;requested = None;row_path = None
     try:
         with tempfile.TemporaryDirectory(prefix='gamerel-sweep-') as temporary:
@@ -87,7 +87,7 @@ def execute_bounded(config, output, *, private_dir, base_dir='.', timeout_second
                 single['runs'] = [requested]
                 # Inputs are temporary; canonical requested configuration stays portable in the summary.
                 config_path = Path(temporary) / (requested['id'] + '.json')
-                config_path.write_text(json.dumps(single, indent=2), encoding='utf-8')
+                write_json(config_path, single)
                 exit_code = run_guarded(config_path, row_path, private_dir, timeout_seconds, memory_limit_mib)
                 measured = json.loads(row_path.read_text(encoding='utf-8')) if row_path.exists() else None
                 if exit_code or measured is None or not measured['benchmark']['resource_gate']['passed']:
@@ -188,7 +188,7 @@ def execute_research(grant,output,*,private_dir):
              'scope_sha256':grant.scope_sha256,'policy':dict(research.POLICY),
              'execution_policy':'one isolated worker; stop on first failed admission; no automatic retry',
              'members':[]}
-    with output.open('x',encoding='utf-8') as stream:json.dump(summary,stream,indent=2)
+    write_json(output, summary, exclusive=True)
     member=None;row_path=None
     try:
         with tempfile.TemporaryDirectory(prefix='gamerel-research-') as temporary:

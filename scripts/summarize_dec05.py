@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from gamerel.validation import sha256
+from gamerel.jsonio import write_json
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -45,7 +46,7 @@ def main():
               'configurations':{n:sha256(ROOT/'configs'/n) for n in ('dec05_spectral.json','dec05_controls.json')}}
     if output.exists():assert json.loads(output.read_text(encoding='utf-8'))==registry,'Saved registry differs; preserve it and investigate'
     elif not args.check:
-        with output.open('x',encoding='utf-8') as f:json.dump(registry,f,indent=2,allow_nan=False);f.write('\n')
+        write_json(output, registry, exclusive=True)
     if args.check:
         assert output.exists();print('Saved December5 evidence reconciles; no files written');return
     lines=['# December5 spectral diagnosis and percentile controls','','All results below are local measurements. No held-out test input, broad tuning,',

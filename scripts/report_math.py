@@ -4,6 +4,7 @@ import json
 import os
 import re
 from pathlib import Path
+from gamerel.jsonio import write_json
 
 ROOT=Path(__file__).resolve().parents[1]
 os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'outputs/matplotlib-cache'))
@@ -30,5 +31,5 @@ if __name__=='__main__':
             math_to_image('$'+equation+'$',str(args.output_dir/name),prop=FontProperties(family='serif',size=11),dpi=240,format='png')
             assets.append(name)
         manifest.append(assets)
-    (args.output_dir/'math_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    write_json(args.output_dir/'math_manifest.json', manifest)
     print(f'Rendered {sum(map(len,manifest))} equation lines from {len(manifest)} blocks')

@@ -1,6 +1,9 @@
 # Reproducibility and verification
 
 The package operates independently of external starter projects or working notes.
+Future JSON byte rules and the history-free inspection export are specified in
+[BYTE_STABILITY.md](BYTE_STABILITY.md). Earlier counts and maintenance-stage wording
+below are dated verification history, not a current public-release clearance.
 Installation and the standard validation invocation are in [README](../README.md).
 Use each virtual environment's Python executable directly; activation and Windows
 execution-policy changes are unnecessary.
@@ -19,7 +22,7 @@ py -3.13 -m venv .venv-check
 .\.venv-check\Scripts\python.exe -I -B -m pip check
 ```
 
-The current suite contains 291 tests, including parsing, leakage/duplicates,
+The December 6 suite contained 291 tests, including parsing, leakage/duplicates,
 weight definitions, exact metric calculations, independent ownership masking,
 privacy checks, aligned per-user output, RQ2 denominators, cache invalidation,
 benchmark timeout/private-peak/startup cleanup paths, bounded comparison identity

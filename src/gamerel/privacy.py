@@ -10,7 +10,13 @@ from .paths import is_local_absolute_path
 # Exclude decimal fractions and substrings of hashes; do not echo matching text.
 IDENTIFIER = re.compile(r'(?<![\w.])\d{17}(?!\w)')
 TEXT_SUFFIXES = {'.py', '.md', '.json', '.toml', '.txt', '.ps1', '.yml', '.yaml', '.cfg',
-                 '.tex', '.bib', '.cls', '.bst'}
+                 '.tex', '.bib', '.cls', '.bst', '.cff'}
+CREDENTIAL = re.compile(
+    r'\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,}'
+    r'|(?:AKIA|ASIA)[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}'
+    r'|xox[baprs]-[A-Za-z0-9-]{15,}|AIza[A-Za-z0-9_-]{30,})\b'
+    r'|-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'
+    r'|https?://[^\s/@:]+:[^\s/@]+@')
 ABSOLUTE_IN_TEXT = re.compile(
     r'''(?<![\w./:\\}$~-])(?:[A-Za-z]:[\\/][^\s`"'<>]*'''
     r'''|\\\\[A-Za-z0-9_.-]+\\[A-Za-z0-9_.-][A-Za-z0-9_.$-]+'''
@@ -61,6 +67,8 @@ def scan_public_files(root: Path, paths: list[Path], *, historical_paths=frozens
         for n, line in enumerate(full.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
             if IDENTIFIER.search(line):
                 findings.append({'file': path.as_posix(), 'line': n, 'kind': 'possible_private_identifier'})
+            if CREDENTIAL.search(line):
+                findings.append({'file': path.as_posix(), 'line': n, 'kind': 'possible_credential'})
             if path.suffix != '.json' and path.name not in {'.gitignore', '.gitattributes'} and ABSOLUTE_IN_TEXT.search(line):
                 findings.append({'file': path.as_posix(), 'line': n, 'kind': 'absolute_local_path'})
         if path.suffix=='.json':

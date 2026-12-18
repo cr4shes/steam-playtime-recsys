@@ -12,6 +12,7 @@ import json
 import math
 import re
 from pathlib import Path
+from .jsonio import json_bytes
 
 PURPOSE = 'ials_research_validation'
 POLICY = {'timeout_seconds':150, 'readiness_seconds':120,
@@ -250,7 +251,7 @@ def readiness_gate(result):
 
 
 def execution_bytes(config):
-    return (json.dumps(config,sort_keys=True,indent=2,allow_nan=False)+'\n').encode('utf-8')
+    return json_bytes(config)
 
 
 def finalize_result(grant,result,config,base_dir,output,private_dir,*,worker_pid,supervisor_pid,config_sha256):

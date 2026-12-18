@@ -11,6 +11,7 @@ from gamerel.benchmark import available_memory, memory_snapshot
 from gamerel.data import load_validation
 from gamerel.validation import sha256, code_revision
 from gamerel.weighting import weights
+from gamerel.jsonio import write_json
 
 
 def main():
@@ -61,7 +62,7 @@ def main():
                   'missing_policy':'neutral_percentile_0.5_for_both','anchor_run':'dec04_W2'},
             'timings_seconds':elapsed,'peak_memory':peak,'memory_before':memory,
             'scope':'train_validation_integrity_and_weight_invariant_only_no_scoring'}
-    with output.open('x',encoding='utf-8') as stream:json.dump(result,stream,indent=2);stream.write('\n')
+    write_json(output, result, exclusive=True)
     print(json.dumps({'status':'passed','reused_core_runs':4,'training_weight_rows_equal':len(data.train),'seconds':elapsed}),flush=True)
 
 

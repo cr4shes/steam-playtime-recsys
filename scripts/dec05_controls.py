@@ -21,6 +21,7 @@ from scipy.linalg import eigvalsh
 from scipy.stats import spearmanr
 
 from gamerel import benchmark, validation
+from gamerel.jsonio import write_json
 from gamerel.data import load_validation, matrix_from_train, SPLIT_FILES
 from gamerel.grouping import popularity_tail
 from gamerel.paths import public_configuration
@@ -146,7 +147,7 @@ def worker(args):
     print('Starting '+cfg['runs'][0]['id'],flush=True)
     if cfg['mode']=='spectrum':
         result=spectrum_worker(cfg);result['benchmark']={'os_memory':benchmark.memory_snapshot()}
-        with args.output.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2,allow_nan=False);f.write('\n')
+        write_json(args.output, result, exclusive=True)
     else:
         result=control_worker(cfg,args.private_dir)
         validation.save_validation_result(result,args.output,private_dir=args.private_dir.resolve())
@@ -176,7 +177,7 @@ def main():
             single=copy.deepcopy(cfg);single['runs']=[run]
             active['log']=args.log_dir/(run['id']+'.log')
             with tempfile.TemporaryDirectory(prefix='gamerel-dec05-') as temp:
-                config_path=Path(temp)/'config.json';config_path.write_text(json.dumps(single),encoding='utf-8')
+                config_path=Path(temp)/'config.json';write_json(config_path, single)
                 exit_code=benchmark.run_guarded(config_path,args.output_dir/(run['id']+'.json'),args.private_dir,120,1792)
                 if exit_code:raise RuntimeError('Stopped after failed guarded diagnostic; preserve output/logs')
             print('Passed '+run['id'],flush=True)
