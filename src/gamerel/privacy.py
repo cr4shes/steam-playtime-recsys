@@ -38,6 +38,11 @@ def _absolute_locations(value,location='$'):
 
 def _has_private_user_metrics(value):
     if isinstance(value, dict):
+        if value.get('artifact_type') == 'private_demo_user_selection':
+            return True
+        selected = value.get('selected')
+        if isinstance(selected, list) and any(isinstance(row, dict) and 'training_row' in row for row in selected):
+            return True
         values = value.get('values')
         if isinstance(values, dict) and isinstance(values.get('evaluation_index'), list):
             return True

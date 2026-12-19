@@ -402,3 +402,54 @@ Use game titles only after verifying an item-name mapping; otherwise stable item
 IDs. Keep user-level caches in ignored private storage; public aggregate evidence
 and demo examples have different purposes. Three examples do not establish model
 superiority. The demo itself is deferred.
+
+### December 19 G1 implementation for the December 30 presentation
+
+The December 23 date above records the original plan. The current presentation
+date is December 30. Only G1 is implemented and synthetically tested: no real
+users have been selected, and no cached demo/scoring stage is executed.
+
+`gamerel.demo.select_demo_users(history_lengths, warm_user_mask)` is a pure
+function. Its first argument is a one-dimensional nonnegative integer vector of
+binary training-ownership counts over **all** training users, in the existing
+first-occurrence training-row order. The second is an independently supplied
+Boolean mask in exactly that order: training users present in validation, using
+membership only. An integer index vector is deliberately not accepted as a mask.
+Future preparation must count independent binary ownership edges, including
+owned zero-minute and missing-duration interactions; weighted nonzeros are not
+history lengths. G1 does not implement a data loader or derive this membership.
+
+For q={0.25,0.5,0.75}, linear quantiles interpolate sorted training lengths at
+(N-1)q. Process thresholds in that order; choose the remaining warm row minimizing
+(absolute distance to threshold, training row), remove it, and label A/B/C.
+Fewer than three warm rows, empty populations, noninteger/negative counts or
+misaligned/non-Boolean masks fail. No hit, target-duration or score input exists.
+
+All returned selections are private user-level data. `save_demo_selection` accepts
+the same two inputs plus an explicit output path and provenance. It reuses the
+existing private-directory validator: storage must be external or an ignored,
+untracked `results/private/` subtree. Writes are UTF-8/LF and exclusive; an existing
+record is never overwritten. Public privacy scans reject selection records,
+including selected training-row fields if their artifact marker is removed.
+No selection artifact, row indices or user lookup table belongs in Git/reports.
+
+The version-1 record contains labels, private training rows, selected lengths,
+population sizes, thresholds, quantile/tie/replacement rules and canonical hashes
+of the full normalized lengths and Boolean mask. Required caller provenance is:
+`input_files` (file names/SHA-256), `source_sha256`, `configuration`, `mapping`
+(including `users_sha256`), `cohort` (including `sha256`), `code_revision` (HEAD),
+and `environment`. These are supplied identities, not a claim that G1 has read
+or authenticated source datasets. G3 must verify the exact bytes, cohort and
+mapping before real selection. Code hashes must describe the reviewed G1 source.
+
+`configuration_sha256` hashes the existing `jsonio.json_bytes(configuration)`;
+`selection_sha256` hashes `json_bytes(record)` **excluding** its own hash field.
+These definitions differ from a final file SHA-256 and from older configuration
+hash conventions. Canonical sorted-key JSON, normalized integer/Boolean inputs,
+and absence of timestamps/runtime paths make identical inputs and provenance
+byte-reproducible. Changing provenance or any input changes the bound record.
+
+Next gates remain independent G2 review and explicit G3 authorization for real
+selection. Freeze input/source/config/cohort/mapping identities and a protected,
+unused private destination before G3. A G1/G3 selection approval never authorizes
+G4 recommendation scoring, model fitting, campaign execution or test access.
