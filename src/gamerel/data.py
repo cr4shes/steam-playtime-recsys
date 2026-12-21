@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import io
 
 import numpy as np
 import pandas as pd
@@ -54,9 +55,14 @@ class DataIntegrityError(ValueError):
     """The splits break the data contract (duplicates, leakage or negative durations)."""
 
 
-def _read_complete_lines(path: Path) -> tuple[list[str], bool]:
+def _read_complete_lines(path: Path, *, _read_bytes=None) -> tuple[list[str], bool]:
     """Return the complete lines of a file and whether its last line was cut off."""
-    raw = path.read_text(encoding="utf-8", errors="replace")
+    if _read_bytes is None:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+    else:
+        # Same decoding/universal-newline policy for an authenticated byte snapshot.
+        with io.TextIOWrapper(io.BytesIO(_read_bytes(path)), encoding='utf-8', errors='replace') as stream:
+            raw = stream.read()
     truncated = len(raw) > 0 and not raw.endswith("\n")
     lines = raw.split("\n")
     lines = lines[:-1]  # either the empty string after the final newline, or the cut-off line
@@ -70,15 +76,19 @@ def _parse_duration(token: str) -> float | None:
     return float(token)
 
 
-def read_split(data_dir: str | Path, split: str) -> tuple[pd.DataFrame, ParseReport]:
+def read_split(data_dir: str | Path, split: str, *, _read_bytes=None) -> tuple[pd.DataFrame, ParseReport]:
     """Read one split into a long table ``user_id, item_id, playtime_minutes``.
 
     ``playtime_minutes`` is NaN where the duration is missing (``\\N``); 0 stays 0.
     """
     data_dir = Path(data_dir)
     game_name, time_name = SPLIT_FILES[split]
-    game_lines, game_trunc = _read_complete_lines(data_dir / game_name)
-    time_lines, time_trunc = _read_complete_lines(data_dir / time_name)
+    if _read_bytes is None:
+        game_lines, game_trunc = _read_complete_lines(data_dir / game_name)
+        time_lines, time_trunc = _read_complete_lines(data_dir / time_name)
+    else:
+        game_lines, game_trunc = _read_complete_lines(data_dir / game_name, _read_bytes=_read_bytes)
+        time_lines, time_trunc = _read_complete_lines(data_dir / time_name, _read_bytes=_read_bytes)
 
     rep = ParseReport(split=split, game_lines=len(game_lines), time_lines=len(time_lines),
                       game_file_truncated=game_trunc, time_file_truncated=time_trunc)
@@ -215,10 +225,14 @@ class ValidationData:
     integrity: dict
 
 
-def load_validation(data_dir: str | Path) -> ValidationData:
+def load_validation(data_dir: str | Path, *, _read_bytes=None) -> ValidationData:
     """Load only train/valid; do not inspect, open, or require the test split."""
-    train, tr_report = read_split(data_dir, 'train')
-    valid, va_report = read_split(data_dir, 'valid')
+    if _read_bytes is None:
+        train, tr_report = read_split(data_dir, 'train')
+        valid, va_report = read_split(data_dir, 'valid')
+    else:
+        train, tr_report = read_split(data_dir, 'train', _read_bytes=_read_bytes)
+        valid, va_report = read_split(data_dir, 'valid', _read_bytes=_read_bytes)
     if va_report.game_file_truncated or va_report.time_file_truncated or va_report.unpaired_lines:
         raise DataIntegrityError('Validation files must be complete and fully paired')
     integrity = check_integrity({'train': train, 'valid': valid})

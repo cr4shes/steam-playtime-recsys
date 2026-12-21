@@ -453,3 +453,63 @@ Next gates remain independent G2 review and explicit G3 authorization for real
 selection. Freeze input/source/config/cohort/mapping identities and a protected,
 unused private destination before G3. A G1/G3 selection approval never authorizes
 G4 recommendation scoring, model fitting, campaign execution or test access.
+
+### December 20 G3a preparation — synthetic only; G3b NOT APPROVED
+
+G1 remains unchanged at reviewed commit
+`2767e682f61c736978a669e0e437f3387e05970b`. The new
+`gamerel.demo_preparation` module has no CLI, default grant or import-time data
+access. `preparation_requirements()` reads only the committed public aggregate
+`results/ials_validation_smoke_W0.json` at that revision. It obtains the complete
+four input sizes/digests, training mappings, counts and evaluator-cohort identity
+directly from Git; neither review-PDF prefixes nor mutable working JSON are used.
+
+Future `prepare_demo_selection(configuration, authorization_path=...,
+authorization_sha256=...)` requires separate explicit G3b review/authorization.
+An independently supplied raw authorization SHA-256 must bind the clean reviewed
+HEAD, complete runtime package source hashes, original G1 Git-blob identity,
+environment, exact configuration, input authority, mapping/cohort identities,
+resolved data directory and repository storage identity. A Boolean or run ID
+alone cannot enable it. No live authorization is created by G3a development.
+
+The sole configuration has `data_dir` and the fixed relative output
+`results/private/demo_abc/selection.json`. The authorization file must itself be
+`results/private/demo_abc/g3b_authorization.json`. Both must pass
+`validate_private_dir` as `ignored_repository_private`; external folders and
+redirected outputs are rejected. Known cloud-provider paths/environment roots
+are rejected. Independent confirmation that this exact repository is not cloud
+synchronised is also required in the pinned private authorization; heuristic
+provider detection is not proof against an unrecognised sync service.
+
+Before parsing, G3b reads exactly the four predeclared train/validation files,
+rejects redirected paths, checks full byte sizes and SHA-256 values, and holds
+the verified bytes in memory. The canonical loader has an optional internal
+byte-reader hook so the same parser/integrity rules consume that snapshot.
+Ordinary loader calls retain their prior file-reading behavior. The scoped
+reader rejects test/private-sidecar paths; changing files after verification
+cannot substitute unverified parse inputs. This is a data-provider boundary,
+not a sandbox against arbitrary code with filesystem privileges.
+
+Preparation derives integer counts from the independent binary ownership CSR,
+including owned zero/missing-duration edges, and a Boolean mask solely from
+validation user presence in training-row order. No caller-supplied mixed
+Boolean/integer vector enters G1. Training duplicates are rejected; 149,377
+users, 2,473 items, 3,608,947 unique edges, validation dimensions and the 50,000
+warm-user cohort/mapping hashes must match the authority. Validation items/times
+are parsed for existing integrity checks but do not enter selection inputs.
+No evaluator, recommendation score or model is called.
+
+The derived normalized-array hashes are checked against G1, then source/scope
+identities are rechecked before invoking the unchanged exclusive G1 writer.
+The private record's provenance, configuration digest, selection, canonical
+record digest and final file digest are verified. Only a status/hash receipt is
+returned; no IDs or selected rows are printed. The immutable private
+`selection.g3b_attempt.json` marker admits one attempt and prevents concurrent
+execution/retry, including after a failure. Preserve failures for review; no
+automatic cleanup/retry or promotion to success occurs.
+
+G3a's extra memory includes the four verified input byte strings as well as the
+canonical parser/dataframe allocations. No real-data peak/runtime measurement
+is claimed. G3b still requires independent G3a PASS, a committed clean source,
+frozen identities/storage and explicit selection-only authorization. G4 scoring,
+the iALS campaign and held-out evaluation remain outside that authorization.
