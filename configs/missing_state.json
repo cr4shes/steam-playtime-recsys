@@ -1,0 +1,81 @@
+{
+  "data_dir": "data/raw/cpgrec_steam",
+  "model": {
+    "method": "turbocf",
+    "alpha": 0.5,
+    "power": 1,
+    "filter_order": 2,
+    "batch_size": 256
+  },
+  "arms": [
+    {"id": "W0", "coding": "original", "family": "CONST", "seed": null, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "W2/original", "coding": "original", "family": "W2", "seed": null, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "GLOBAL/original", "coding": "original", "family": "GLOBAL", "seed": null, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "SHUF0/original", "coding": "original", "family": "W2_SHUF", "seed": 0, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "SHUF1/original", "coding": "original", "family": "W2_SHUF", "seed": 1, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "SHUF2/original", "coding": "original", "family": "W2_SHUF", "seed": 2, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "W2@0.525", "coding": "unified", "family": "W2", "seed": null, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "W2@0.05", "coding": "unified", "family": "W2", "seed": null, "unplayed_weight": 0.05, "games": "all"},
+    {"id": "W2@1", "coding": "unified", "family": "W2", "seed": null, "unplayed_weight": 1.0, "games": "all"},
+    {"id": "W2@0", "coding": "unified", "family": "W2", "seed": null, "unplayed_weight": 0, "games": "all"},
+    {"id": "CONST@0.05", "coding": "unified", "family": "CONST", "seed": null, "unplayed_weight": 0.05, "games": "all"},
+    {"id": "CONST@1", "coding": "unified", "family": "CONST", "seed": null, "unplayed_weight": 1.0, "games": "all"},
+    {"id": "GLOBAL@0.525", "coding": "unified", "family": "GLOBAL", "seed": null, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "GLOBAL@0.05", "coding": "unified", "family": "GLOBAL", "seed": null, "unplayed_weight": 0.05, "games": "all"},
+    {"id": "SHUF0@0.525", "coding": "unified", "family": "W2_SHUF", "seed": 0, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "SHUF1@0.525", "coding": "unified", "family": "W2_SHUF", "seed": 1, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "SHUF2@0.525", "coding": "unified", "family": "W2_SHUF", "seed": 2, "unplayed_weight": 0.525, "games": "all"},
+    {"id": "SHUF0@0.05", "coding": "unified", "family": "W2_SHUF", "seed": 0, "unplayed_weight": 0.05, "games": "all"},
+    {"id": "SHUF1@0.05", "coding": "unified", "family": "W2_SHUF", "seed": 1, "unplayed_weight": 0.05, "games": "all"},
+    {"id": "SHUF2@0.05", "coding": "unified", "family": "W2_SHUF", "seed": 2, "unplayed_weight": 0.05, "games": "all"},
+    {"id": "W2@0.05/often_unplayed", "coding": "unified", "family": "W2", "seed": null, "unplayed_weight": 0.05, "games": "often_unplayed"},
+    {"id": "W2@0.05/other_games", "coding": "unified", "family": "W2", "seed": null, "unplayed_weight": 0.05, "games": "other"}
+  ],
+  "often_unplayed_rate": 0.5,
+  "first_change_account": 80000000,
+  "splits": [
+    {"id": "coding", "new": "W2@0.525", "old": "W2/original"},
+    {"id": "weight", "new": "W2@0.05", "old": "W2@0.525"}
+  ],
+  "primary": [
+    {"id": "C1", "cohort": "all", "metric": "ownership/ndcg@20", "a": "W2@0.525", "b": "W2/original"},
+    {"id": "C2", "cohort": "h60", "metric": "h60/ndcg@20", "a": "W2@0.05", "b": "W2@0.525"},
+    {"id": "C3", "cohort": "h60", "metric": "h60/ndcg@20", "a": "W2@0.05", "b": "CONST@0.05"},
+    {"id": "C4", "cohort": "relative", "metric": "pair/relative", "a": "W2@0.05", "b": "GLOBAL@0.05"}
+  ],
+  "secondary": [
+    {"a": "W2/original", "b": "W0"},
+    {"a": "W2@0.525", "b": "W0"},
+    {"a": "W2@0.525", "b": "W2/original"},
+    {"a": "GLOBAL@0.525", "b": "GLOBAL/original"},
+    {"a": "W2@0.05", "b": "W0"},
+    {"a": "W2@0.05", "b": "W2@0.525"},
+    {"a": "W2@1", "b": "W2@0.525"},
+    {"a": "W2@0", "b": "W2@0.05"},
+    {"a": "W2@0", "b": "W2@0.525"},
+    {"a": "CONST@0.05", "b": "W0"},
+    {"a": "CONST@1", "b": "W0"},
+    {"a": "GLOBAL@0.05", "b": "GLOBAL@0.525"},
+    {"a": "W2@0.05", "b": "CONST@0.05"},
+    {"a": "W2@0.05", "b": "GLOBAL@0.05"},
+    {"a": "W2@0.525", "b": "GLOBAL@0.525"},
+    {"a": "W2@0.05", "b": "SHUF0@0.05"},
+    {"a": "W2@0.05", "b": "SHUF1@0.05"},
+    {"a": "W2@0.05", "b": "SHUF2@0.05"},
+    {"a": "W2@0.525", "b": "SHUF0@0.525"},
+    {"a": "W2@0.525", "b": "SHUF1@0.525"},
+    {"a": "W2@0.525", "b": "SHUF2@0.525"},
+    {"a": "W2@0.05/often_unplayed", "b": "W2@0.525"},
+    {"a": "W2@0.05/other_games", "b": "W2@0.525"}
+  ],
+  "margin": {
+    "ndcg": 0.002,
+    "pair": 0.01
+  },
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261231,
+    "batch_size": 16
+  },
+  "reference_tolerance": 1e-06
+}
